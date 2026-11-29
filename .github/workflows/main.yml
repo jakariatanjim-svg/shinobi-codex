@@ -1,4 +1,8 @@
-name: Build & Release
+# Builds the Shinobi Codex web app for Cloudflare Pages and uploads the flat
+# `dist/` output directly as a GitHub Actions artifact for manual deployment.
+# Does NOT create a GitHub Release, push tags, or deploy automatically.
+
+name: Build & Upload Artifact
 
 on:
   push:
@@ -6,28 +10,40 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-release:
+  build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract project version from RELEASE_NOTES.md
-        id: ver
+      - name: Prepare artifact metadata
+        id: meta
         shell: bash
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REPO_NAME: ${{ github.event.repository.name }}
         run: |
-          VERSION="unknown"
-          if [ -f RELEASE_NOTES.md ]; then
-            VERSION=$(grep -m1 -oE 'v[0-9]+\.[0-9]+(\.[0-9]+)?' RELEASE_NOTES.md \
-              || echo "unknown")
+          # Clean branch name so the artifact name only contains safe characters.
+          SAFE_BRANCH=$(printf '%s' "$REF_NAME" | LC_ALL=C tr -cs 'A-Za-z0-9._-' '-' | sed 's/^-//;s/-$//')
+          if [ -z "$SAFE_BRANCH" ]; then
+            SAFE_BRANCH="branch"
           fi
-          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-          echo "zip_name=${{ github.event.repository.name }}-${VERSION}-pages.zip" >> "$GITHUB_OUTPUT"
-          echo "release_name=Shinobi Codex ${VERSION} — Build #${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          ARTIFACT_NAME="${REPO_NAME}-${SAFE_BRANCH}-${SHORT_SHA}-pages"
+
+          {
+            echo "branch=${REF_NAME}"
+            echo "short_sha=${SHORT_SHA}"
+            echo "artifact_name=${ARTIFACT_NAME}"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -41,34 +57,54 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Package dist for Cloudflare Pages
+      - name: Verify Cloudflare Pages build output
         shell: bash
         run: |
-          cd dist
-          zip -r "../${{ steps.ver.outputs.zip_name }}" . -x '.*'
-          cd ..
-          unzip -l "${{ steps.ver.outputs.zip_name }}"
+          # Fail early with actionable errors if required Cloudflare Pages files are missing.
+          if [ ! -f dist/index.html ]; then
+            echo "::error::Build succeeded but dist/index.html is missing. Check vite.config.ts and index.html."
+            exit 1
+          fi
+          for file in _redirects _headers; do
+            if [ ! -f "dist/${file}" ]; then
+              echo "::error::dist/${file} is missing. Ensure public/${file} exists so Cloudflare Pages routing and headers work."
+              exit 1
+            fi
+          done
+          ls -la dist
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      - name: Upload Cloudflare Pages artifact
+        id: upload
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ steps.ver.outputs.version }}-build-${{ github.run_number }}
-          name: ${{ steps.ver.outputs.release_name }}
-          generate_release_notes: true
-          body: |
-            ## ✦ ${{ steps.ver.outputs.version }}
+          # Upload dist/ directly so files sit flat at the root of the downloaded .zip
+          # and can be uploaded straight to Cloudflare Pages without re-packing.
+          name: ${{ steps.meta.outputs.artifact_name }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
 
-            **Cloudflare Pages deploy:** download **${{ steps.ver.outputs.zip_name }}** and drag it
-            into Cloudflare Pages → *Create/Upload assets*. The archive contains the `dist` output
-            directly (index.html, _redirects, _headers, manifest, icon), so no folder nesting.
-
-            **Single-file preview:** `index.html` is also attached for quick local viewing.
-
-            - **Version:** ${{ steps.ver.outputs.version }} (from RELEASE_NOTES.md)
-            - **Run:** [#${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
-            - **Commit:** ${{ github.sha }} — `${{ github.event.head_commit.message }}`
-          files: |
-            ${{ steps.ver.outputs.zip_name }}
-            dist/index.html
-          draft: false
-          prerelease: false
+      - name: Write run summary
+        shell: bash
+        env:
+          BRANCH: ${{ steps.meta.outputs.branch }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+          ARTIFACT_NAME: ${{ steps.meta.outputs.artifact_name }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          {
+            echo "### Build Artifact Ready"
+            echo ""
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Branch | \`${BRANCH}\` |"
+            echo "| Commit | \`${SHORT_SHA}\` |"
+            if [ -n "$ARTIFACT_URL" ]; then
+              echo "| Artifact | [\`${ARTIFACT_NAME}\`](${ARTIFACT_URL}) |"
+            else
+              echo "| Artifact | \`${ARTIFACT_NAME}\` |"
+            fi
+            echo "| Retention | 7 days |"
+            echo ""
+            echo "Download **${ARTIFACT_NAME}** and drag the downloaded \`.zip\` directly into **Cloudflare Pages → Upload assets** (the archive contains \`dist/\` files flat at root, with no nested folder)."
+          } >> "$GITHUB_STEP_SUMMARY"
