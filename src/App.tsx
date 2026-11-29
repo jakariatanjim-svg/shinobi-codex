@@ -8,7 +8,6 @@ import { CharactersView } from "./components/CharactersView";
 import { CharacterDetail } from "./components/CharacterDetail";
 import { ClansView } from "./components/ClansView";
 import { BeastsView, KekkeiView, OrgView, TeamsView, VillagesView } from "./components/CollectiveViews";
-import { CompareView } from "./components/CompareView";
 import { VersionsView } from "./components/VersionsView";
 import { useDatabook } from "./hooks/useDatabook";
 import type { CodexActions } from "./lib/actions";
@@ -240,15 +239,6 @@ export default function App() {
                 members={data.kara}
                 findCharacter={databook.findCharacter}
                 actions={actions}
-              />
-            )}
-
-            {view === "compare" && (
-              <CompareView
-                characters={data.characters}
-                powerById={databook.powerById}
-                ranked={databook.ranked}
-                onOpen={openCharacter}
               />
             )}
 
