@@ -3,9 +3,9 @@
 import type { Character, CollectionKey, Dataset, Group } from "./types";
 
 export const BASE_URL = "https://dattebayo-api.onrender.com";
-/** Bumping this invalidates every cached snapshot — required in v2.0 so the
- *  image-casing fix and new fields reach users who already have a cache. */
-export const CACHE_VERSION = "codex-v3.5";
+/** Bumping this invalidates old IndexedDB snapshots when the archive schema or
+ *  refresh contract changes. */
+export const CACHE_VERSION = "codex-v4";
 
 const DB_NAME = "shinobi-codex";
 const DB_STORE = "collections";
@@ -165,16 +165,15 @@ export async function fetchCollection<T extends { id: number }>(
   const pagesTotal = Math.max(1, Math.ceil(total / PER_PAGE));
   if (pagesTotal > 1) {
     const pages = Array.from({ length: pagesTotal - 1 }, (_, i) => i + 2);
-    const responses = await mapPool(pages, CONCURRENCY, async (page) => {
+    await mapPool(pages, CONCURRENCY, async (page) => {
       try {
-        return await fetchPage<T>(collection, page);
+        const res = await fetchPage<T>(collection, page);
+        if (res.total) total = Math.max(total, res.total);
+        res.items.forEach((item) => collected.set(item.id, item));
+        onProgress?.(collected.size, total);
       } catch {
-        return { items: [], currentPage: page, total } as PageResponse<T>;
+        // Keep streaming remaining pages even if one page fails
       }
-    });
-    responses.forEach((res) => {
-      if (res.total) total = Math.max(total, res.total);
-      res.items.forEach((item) => collected.set(item.id, item));
     });
   }
   onProgress?.(collected.size, total);
@@ -248,24 +247,36 @@ export async function getCacheAge(): Promise<number | null> {
 }
 
 export interface LoadOptions {
+  /** Bypass the freshness window and force a live API re-sync. */
+  force?: boolean;
   onPhase?: (message: string, progress: number) => void;
+  onCount?: (collection: CollectionKey, loaded: number) => void;
   onDataset?: (dataset: Dataset) => void;
 }
 
 /**
  * Loads the full databook. Cache-first (instant paint), then revalidates in the
- * background when the snapshot is older than `STALE_AFTER`.
+ * background when the snapshot is older than `STALE_AFTER` (or immediately when
+ * `force` is true).
  */
-export async function loadDataset({ onPhase, onDataset }: LoadOptions = {}): Promise<Dataset> {
+export async function loadDataset({ force = false, onPhase, onCount, onDataset }: LoadOptions = {}): Promise<Dataset> {
   const cached = await readCached();
   let cacheAge: number | null = null;
-  if (cached) {
+  if (cached && !force) {
     onPhase?.("Restoring scroll archives…", 0.06);
+    onCount?.("characters", cached.characters.length);
+    onCount?.("clans", cached.clans.length);
+    onCount?.("villages", cached.villages.length);
+    onCount?.("kekkei-genkai", cached.kekkeiGenkai.length);
+    onCount?.("tailed-beasts", cached.tailedBeasts.length);
+    onCount?.("teams", cached.teams.length);
+    onCount?.("akatsuki", cached.akatsuki.length);
+    onCount?.("kara", cached.kara.length);
     cacheAge = await getCacheAge();
     onDataset?.(cached);
   }
 
-  const stale = cacheAge === null || Date.now() - cacheAge > STALE_AFTER;
+  const stale = force || cacheAge === null || Date.now() - cacheAge > STALE_AFTER;
   if (cached && !stale) {
     onPhase?.("Databook online", 1);
     return cached;
@@ -283,15 +294,17 @@ export async function loadDataset({ onPhase, onDataset }: LoadOptions = {}): Pro
   };
 
   const done: Partial<Record<CollectionKey, number>> = {};
-  let base = cached ? 0.1 : 0;
-  const scale = cached ? 0.9 : 1;
+  const base = cached && !force ? 0.1 : 0;
+  const scale = cached && !force ? 0.9 : 1;
 
   const run = async <T extends { id: number }>(key: CollectionKey, label: string) => {
     const data = await fetchCollection<T>(key, (loaded, total) => {
+      onCount?.(key, loaded);
       done[key] = weights[key] * (total ? Math.min(1, loaded / total) : 0);
       const sum = COLLECTIONS.reduce((acc, k) => acc + (done[k] ?? 0), 0);
       onPhase?.(label, base + sum * scale);
     });
+    onCount?.(key, data.length);
     done[key] = weights[key];
     return data;
   };

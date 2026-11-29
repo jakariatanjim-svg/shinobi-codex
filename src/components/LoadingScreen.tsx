@@ -45,7 +45,9 @@ export function LoadingScreen({ state, onRetry }: { state: LoadState; onRetry: (
       <p className="mt-2 max-w-md text-sm text-slate-400">
         {failed
           ? state.error ?? "The Dattebayo archive could not be reached."
-          : `${state.message} ${formatNumber(state.counts.characters)} shinobi recorded so far.`}
+          : state.counts.characters > 0
+            ? `${state.message} ${formatNumber(state.counts.characters)} shinobi recorded so far.`
+            : state.message}
       </p>
 
       {!failed && (

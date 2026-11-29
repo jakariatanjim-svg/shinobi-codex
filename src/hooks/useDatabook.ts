@@ -80,32 +80,76 @@ export function useDatabook(): Databook {
   const [data, setData] = useState<Dataset>(EMPTY_DATASET);
   const [state, setState] = useState<LoadState>(INITIAL_STATE);
   const started = useRef(false);
+  const hasData = useRef(false);
 
   const run = useCallback(async (force: boolean) => {
     if (force) {
+      hasData.current = false;
       setData(EMPTY_DATASET);
-      setState({ ...INITIAL_STATE, phase: "fetching", message: `Re-summoning the databook ${APP_VERSION_LABEL}…` });
+      setState({
+        ...INITIAL_STATE,
+        counts: { ...INITIAL_STATE.counts },
+        phase: "fetching",
+        message: `Re-summoning the databook ${APP_VERSION_LABEL}…`,
+      });
     }
     setState((prev) => ({ ...prev, phase: "fetching", error: null }));
     try {
       const dataset = await loadDataset({
+        force,
         onPhase: (message, progress) =>
           setState((prev) => ({ ...prev, message, progress, phase: "fetching" })),
+        onCount: (collection, loaded) =>
+          setState((prev) => ({
+            ...prev,
+            counts: { ...prev.counts, [collection]: loaded },
+          })),
         onDataset: (partial) => {
+          hasData.current = partial.characters.length > 0;
           setData(partial);
-          setState((prev) => ({ ...prev, phase: "fetching", fromCache: true }));
+          setState((prev) => ({
+            ...prev,
+            phase: "fetching",
+            fromCache: !force,
+            counts: {
+              characters: partial.characters.length || prev.counts.characters,
+              clans: partial.clans.length || prev.counts.clans,
+              villages: partial.villages.length || prev.counts.villages,
+              "kekkei-genkai": partial.kekkeiGenkai.length || prev.counts["kekkei-genkai"],
+              "tailed-beasts": partial.tailedBeasts.length || prev.counts["tailed-beasts"],
+              teams: partial.teams.length || prev.counts.teams,
+              akatsuki: partial.akatsuki.length || prev.counts.akatsuki,
+              kara: partial.kara.length || prev.counts.kara,
+            },
+          }));
         },
       });
+      hasData.current = dataset.characters.length > 0;
       setData(dataset);
-      setState((prev) => ({ ...prev, phase: "ready", progress: 1, message: `Databook ${APP_VERSION_LABEL} online`, fromCache: false }));
+      setState((prev) => ({
+        ...prev,
+        phase: "ready",
+        progress: 1,
+        message: `Databook ${APP_VERSION_LABEL} online`,
+        fromCache: false,
+        counts: {
+          characters: dataset.characters.length,
+          clans: dataset.clans.length,
+          villages: dataset.villages.length,
+          "kekkei-genkai": dataset.kekkeiGenkai.length,
+          "tailed-beasts": dataset.tailedBeasts.length,
+          teams: dataset.teams.length,
+          akatsuki: dataset.akatsuki.length,
+          kara: dataset.kara.length,
+        },
+      }));
     } catch (err) {
       setState((prev) => ({
         ...prev,
-        phase: data.characters.length ? "ready" : "error",
+        phase: hasData.current ? "ready" : "error",
         error: err instanceof Error ? err.message : "Unknown error",
       }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
