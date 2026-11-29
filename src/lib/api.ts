@@ -1,5 +1,6 @@
 /* Shinobi Codex v1.0 — Dattebayo API client with an IndexedDB offline cache */
 
+import { sanitizeCharacter } from "./apiFixes";
 import type { Character, CollectionKey, Dataset, Group } from "./types";
 
 export const BASE_URL = "https://dattebayo-api.onrender.com";
@@ -206,6 +207,13 @@ export const EMPTY_DATASET: Dataset = {
   kara: [],
 };
 
+/** Every character-shaped collection funnels through here on every load path
+ *  (cache read, partial sync, final sync), so scraped wiki artifacts from the
+ *  Dattebayo API never reach the UI — even for snapshots cached earlier. */
+function cleanCharacterCollection(items: Character[]): Character[] {
+  return items.map(sanitizeCharacter);
+}
+
 function shape(
   characters: Character[],
   clans: Group[],
@@ -216,7 +224,16 @@ function shape(
   akatsuki: Character[],
   kara: Character[],
 ): Dataset {
-  return { characters, clans, villages, kekkeiGenkai, tailedBeasts, teams, akatsuki, kara };
+  return {
+    characters: cleanCharacterCollection(characters),
+    clans,
+    villages,
+    kekkeiGenkai,
+    tailedBeasts: cleanCharacterCollection(tailedBeasts),
+    teams,
+    akatsuki: cleanCharacterCollection(akatsuki),
+    kara: cleanCharacterCollection(kara),
+  };
 }
 
 async function readCached(): Promise<Dataset | null> {
@@ -312,7 +329,8 @@ export async function loadDataset({ force = false, onPhase, onCount, onDataset }
   try {
     const characters = await run<Character>("characters", "Summoning every shinobi on record…");
     const partial = shape(cached?.characters ?? characters, cached?.clans ?? [], cached?.villages ?? [], cached?.kekkeiGenkai ?? [], cached?.tailedBeasts ?? [], cached?.teams ?? [], cached?.akatsuki ?? [], cached?.kara ?? []);
-    partial.characters = characters;
+    // Scrub the freshly streamed page before painting the partial dataset.
+    partial.characters = cleanCharacterCollection(characters);
     onDataset?.(partial);
 
     const [clans, villages, kekkeiGenkai, tailedBeasts, teams, akatsuki, kara] = await Promise.all([
