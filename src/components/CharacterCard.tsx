@@ -79,6 +79,11 @@ export function CharacterCard({ character, index, onOpen, compact }: CharacterCa
               Deceased
             </span>
           )}
+          {status && status.toLowerCase().includes("incapacitat") && (
+            <span className="rounded-full border border-chakra-500/50 bg-chakra-500/20 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-[0.16em] text-chakra-400 backdrop-blur-sm">
+              Incapacitated
+            </span>
+          )}
         </div>
 
         <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5">

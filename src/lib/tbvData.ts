@@ -127,7 +127,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     ],
     personal: {
       species: "Divine Tree (Shinju)",
-      status: "Alive",
+      status: "Deceased",
       kekkeiGenkai: ["Rinnegan", "Wood Release"],
       classification: ["S-rank", "Two Blue Vortex"],
       affiliation: ["Shinju"],
@@ -166,7 +166,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     ],
     personal: {
       species: "Divine Tree (Shinju)",
-      status: "Alive",
+      status: "Deceased",
       kekkeiGenkai: ["Rinnegan", "Magnet Release", "Wood Release"],
       classification: ["S-rank", "Two Blue Vortex"],
       affiliation: ["Shinju", "Sunagakure"],
@@ -206,7 +206,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     ],
     personal: {
       species: "Divine Tree (Shinju)",
-      status: "Alive",
+      status: "Deceased",
       kekkeiGenkai: ["Rinnegan", "Wood Release"],
       classification: ["S-rank", "Two Blue Vortex"],
       affiliation: ["Shinju", "Kara"],
@@ -368,6 +368,7 @@ export const TBV_CHARACTER_UPDATES: Record<
     ageUpdate?: Record<string, string>;
     rankUpdate?: Record<string, string>;
     titlesUpdate?: string[];
+    statusUpdate?: string;
   }
 > = {
   "Boruto Uzumaki": {
@@ -471,6 +472,7 @@ export const TBV_CHARACTER_UPDATES: Record<
       "After Amado disrupted his foresight and Hidari diverged from all foreseen futures, reached out directly to Kawaki as a safeguard against Momoshiki taking over Boruto (Ch. 36–39)",
     ],
     rankUpdate: { "Two Blue Vortex": "Kage" },
+    statusUpdate: "Alive",
   },
   Code: {
     extraJutsu: [
@@ -500,5 +502,35 @@ export const TBV_CHARACTER_UPDATES: Record<
     ],
     ageUpdate: { "Part I": "12", "Two Blue Vortex": "15" },
     rankUpdate: { "Two Blue Vortex": "Jōnin" },
+  },
+  "Naruto Uzumaki": {
+    statusUpdate: "Incapacitated",
+  },
+  "Hinata Hyūga": {
+    statusUpdate: "Incapacitated",
+  },
+  "Sasuke Uchiha": {
+    statusUpdate: "Incapacitated",
+  },
+  Kurama: {
+    statusUpdate: "Alive",
+  },
+  "Moegi Kazamatsuri": {
+    statusUpdate: "Alive",
+  },
+  Moegi: {
+    statusUpdate: "Alive",
+  },
+  Shinki: {
+    statusUpdate: "Alive",
+  },
+  Gaara: {
+    statusUpdate: "Alive",
+  },
+  Yodo: {
+    statusUpdate: "Deceased",
+  },
+  Bug: {
+    statusUpdate: "Deceased",
   },
 };
