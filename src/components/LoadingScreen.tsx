@@ -1,6 +1,7 @@
 /* Shinobi Codex v1.0 — summoning sequence */
 
 import { formatNumber } from "../lib/derive";
+import { APP_VERSION_LABEL } from "../lib/version";
 import type { LoadState } from "../lib/types";
 
 const TIPS = [
@@ -36,7 +37,7 @@ export function LoadingScreen({ state, onRetry }: { state: LoadState; onRetry: (
       </div>
 
       <p className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.5em] text-chakra-500">
-        Shinobi Codex · v4.0
+        Shinobi Codex · {APP_VERSION_LABEL}
       </p>
       <h1 className="mt-3 font-display text-3xl font-bold uppercase tracking-[0.12em] text-white sm:text-4xl">
         {failed ? "Summoning failed" : "Unsealing the databook"}
