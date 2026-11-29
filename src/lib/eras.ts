@@ -37,7 +37,8 @@ const ERA_BLURB: Record<string, string> = {
   "Boruto Anime": "The New Era as depicted in the Boruto anime.",
   "Boruto Movie": "The events of Boruto: Naruto the Movie.",
   "New Era": "Active service in the New Era generation.",
-  "Two Blue Vortex": "The Boruto: Two Blue Vortex timeskip era — post-Omnipotence and the rise of the sentient Divine Trees (Shinju).",
+  "Two Blue Vortex":
+    "The Boruto: Two Blue Vortex timeskip era — post-Omnipotence, the battles against the sentient Divine Trees (Shinju) from the Land of Wind through Mamushi's invasion of Konoha, and the escalating clash with Jura, Hidari, Code, and Momoshiki's looming return.",
 };
 
 function blurbFor(label: string): string | null {
