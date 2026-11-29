@@ -370,6 +370,9 @@ const LEGENDARY_BOOSTS: Record<string, { boost: number; overrideTier?: string }>
   "Killer Bee": { boost: 22, overrideTier: "Legendary" },
   "Nagato": { boost: 38, overrideTier: "Legendary" },
   "Konan": { boost: 18, overrideTier: "Elite Jōnin" },
+  "Delta": { boost: 34, overrideTier: "Kage Level" },
+  "Shikamaru Nara": { boost: 16, overrideTier: "Legendary" },
+  "Konohamaru Sarutobi": { boost: 16, overrideTier: "Elite Jōnin" },
 };
 
 export function powerOf(character: Character): PowerBreakdown {
