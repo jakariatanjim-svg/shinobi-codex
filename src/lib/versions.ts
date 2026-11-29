@@ -376,7 +376,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       eraLabel: "Child Prodigy",
       ageValue: "5–13",
       powerIndex: 48,
-      imageUrl: "https://static.wikia.nocookie.net/naruto/images/7/75/Eight_Man_Squad.png",
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/3/3c/Kakashi_Hatake_full_%28Younger%29.png",
       description:
         "Graduated the Academy at five and made Chūnin at six. Son of the White Fang, he lived by the rulebook until Obito's death taught him that abandoning comrades makes you worse than trash.",
       powerContext: "Chakra-flow tantō, early Chidori development, no Sharingan yet.",
@@ -386,7 +386,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       eraLabel: "Part I — Team 7 Sensei",
       ageValue: "26–27",
       powerIndex: 70,
-      imageUrl: "https://static.wikia.nocookie.net/naruto/images/7/75/Eight_Man_Squad.png",
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/2/27/Kakashi_Hatake.png",
       description:
         "The Copy Ninja, credited with over a thousand techniques. Leads Team 7 through the bell test, the Land of Waves and the Chūnin Exams while hiding chronic Sharingan fatigue.",
       powerContext: "Sharingan copy, Raikiri, Summoning: Ninken tracking pack.",
@@ -396,7 +396,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       eraLabel: "Part II — Mangekyō",
       ageValue: "29–31",
       powerIndex: 82,
-      imageUrl: "https://static.wikia.nocookie.net/naruto/images/7/75/Eight_Man_Squad.png",
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/8/8f/Kakashi_vs_Kakuzu.png",
       description:
         "Awakens the Mangekyō Sharingan and masters Kamui, warping targets into another dimension. Fights Pain, Obito and the Ten-Tails as a war-front division commander.",
       powerContext: "Kamui long-range and short-range, chakra-limited to a handful of uses.",
@@ -406,7 +406,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       eraLabel: "Sixth Hokage",
       ageValue: "32+",
       powerIndex: 66,
-      imageUrl: "https://static.wikia.nocookie.net/naruto/images/2/27/Kakashi_Hatake.png",
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/4/42/HokageKakashi.png",
       description:
         "Takes the hat after the war, rebuilding Konoha and eventually handing leadership to Naruto. Loses both Sharingan permanently but invents Purple Lightning.",
       powerContext: "Purple Lightning, tactics and decades of Kage-level command experience.",
@@ -419,7 +419,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       eraLabel: "Part I — Genin",
       ageValue: "12–13",
       powerIndex: 22,
-      imageUrl: "https://static.wikia.nocookie.net/naruto/images/3/30/Sakura_Part_I.png",
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/6/64/Sakura_Part_1.png",
       description:
         "Top of the class in written theory with flawless chakra control, but the weakest of Team 7 in the field. Cuts her hair during the Forest of Death to defend her teammates.",
       powerContext: "Perfect chakra control, genjutsu resistance, minimal offence.",
@@ -429,7 +429,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       eraLabel: "Part II — Tsunade's Apprentice",
       ageValue: "15–17",
       powerIndex: 62,
-      imageUrl: "https://static.wikia.nocookie.net/naruto/images/6/64/Sakura_Part_1.png",
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/b/ba/Sakurap2.png",
       description:
         "Trains under the Fifth Hokage to become a medical ninja whose chakra-enhanced strength shatters the ground. Poisons and kills Sasori of the Red Sand alongside Chiyo.",
       powerContext: "Cherry Blossom Impact, Chakra Scalpel, antidote synthesis.",
@@ -466,7 +466,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       eraLabel: "Part II — Fifth Kazekage",
       ageValue: "15–17",
       powerIndex: 84,
-      imageUrl: "https://static.wikia.nocookie.net/naruto/images/e/e2/Gaara_Part_II.png",
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/0/0f/Gaara_Part_II.png",
       description:
         "Becomes the youngest Kazekage in Sunagakure's history. Captured by Deidara and killed by the Akatsuki's extraction, then revived by Chiyo's life-transfer technique.",
       powerContext: "Kage-level sand control across an entire battlefield; Shukaku extracted.",
