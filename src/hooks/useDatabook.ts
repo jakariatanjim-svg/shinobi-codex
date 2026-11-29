@@ -5,6 +5,7 @@ import { EMPTY_DATASET, loadDataset } from "../lib/api";
 import { EXTRA_IMAGES } from "../lib/fallbackImages";
 import { TBV_CHARACTER_UPDATES, TBV_NEW_CHARACTERS } from "../lib/tbvData";
 import { affiliations, clansOf, kekkeiOf, powerOf, primaryVillage, toList, uniq } from "../lib/derive";
+import { APP_VERSION_LABEL } from "../lib/version";
 import type { Character, Dataset, LoadState } from "../lib/types";
 
 export interface ClanStat {
@@ -60,7 +61,7 @@ export interface Databook {
 const INITIAL_STATE: LoadState = {
   phase: "idle",
   progress: 0,
-  message: "Opening the Hokage's databook v4.0…",
+  message: `Opening the Hokage's databook ${APP_VERSION_LABEL}…`,
   fromCache: false,
   error: null,
   counts: {
@@ -83,7 +84,7 @@ export function useDatabook(): Databook {
   const run = useCallback(async (force: boolean) => {
     if (force) {
       setData(EMPTY_DATASET);
-      setState({ ...INITIAL_STATE, phase: "fetching", message: "Re-summoning the databook v4.0…" });
+      setState({ ...INITIAL_STATE, phase: "fetching", message: `Re-summoning the databook ${APP_VERSION_LABEL}…` });
     }
     setState((prev) => ({ ...prev, phase: "fetching", error: null }));
     try {
@@ -96,7 +97,7 @@ export function useDatabook(): Databook {
         },
       });
       setData(dataset);
-      setState((prev) => ({ ...prev, phase: "ready", progress: 1, message: "Databook v4.0 online", fromCache: false }));
+      setState((prev) => ({ ...prev, phase: "ready", progress: 1, message: `Databook ${APP_VERSION_LABEL} online`, fromCache: false }));
     } catch (err) {
       setState((prev) => ({
         ...prev,
