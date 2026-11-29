@@ -115,18 +115,7 @@ export function useDatabook(): Databook {
   }, [run]);
 
   const indexed = useMemo(() => {
-    // Merge base API characters with Two Blue Vortex new characters & updates
-    const rawCharacters = data.characters.slice();
-    const existingNames = new Set(rawCharacters.map((c) => c.name.toLowerCase()));
-
-    for (const tbvChar of TBV_NEW_CHARACTERS) {
-      if (!existingNames.has(tbvChar.name.toLowerCase())) {
-        rawCharacters.push(tbvChar);
-        existingNames.add(tbvChar.name.toLowerCase());
-      }
-    }
-
-    const characters = rawCharacters.map((char) => {
+    const applyTbvEnrichment = (char: Character): Character => {
       const update = TBV_CHARACTER_UPDATES[char.name];
       const extraImgs = EXTRA_IMAGES[char.name];
       const existingImgs = char.images ?? [];
@@ -146,6 +135,12 @@ export function useDatabook(): Databook {
       }
       if (update.extraClassifications) {
         personal.classification = uniq([...toList(personal.classification), ...update.extraClassifications]);
+      }
+      if (update.extraOccupation) {
+        personal.occupation = uniq([...update.extraOccupation, ...toList(personal.occupation)]);
+      }
+      if (update.extraJinchuriki) {
+        personal.jinchūriki = uniq([...toList(personal.jinchūriki), ...update.extraJinchuriki]);
       }
       if (update.ageUpdate) {
         personal.age = { ...(personal.age ?? {}), ...update.ageUpdate };
@@ -172,7 +167,27 @@ export function useDatabook(): Databook {
         personal,
         rank,
       };
-    });
+    };
+
+    // Merge base API characters with Two Blue Vortex new characters & updates
+    const rawCharacters = data.characters.slice();
+    const existingNames = new Set(rawCharacters.map((c) => c.name.toLowerCase()));
+    const hasAlias = (name: string) => {
+      const lower = name.toLowerCase();
+      if (existingNames.has(lower)) return true;
+      // Avoid duplicating Amado if the base API already lists him under the mononym "Amado"
+      if (lower === "amado sanzu" && existingNames.has("amado")) return true;
+      return false;
+    };
+
+    for (const tbvChar of TBV_NEW_CHARACTERS) {
+      if (!hasAlias(tbvChar.name)) {
+        rawCharacters.push(tbvChar);
+        existingNames.add(tbvChar.name.toLowerCase());
+      }
+    }
+
+    const characters = rawCharacters.map(applyTbvEnrichment);
 
     const byId = new Map<number, Character>();
     const byName = new Map<string, Character>();
@@ -276,29 +291,17 @@ export function useDatabook(): Databook {
       })
       .sort((a, b) => b.members.length - a.members.length);
 
-    // Apply Two Blue Vortex status updates to tailed beasts (e.g. Kurama reincarnated in Himawari)
-    const enrichedBeasts = data.tailedBeasts.map((beast) => {
-      const update = TBV_CHARACTER_UPDATES[beast.name];
-      if (!update?.statusUpdate) return beast;
-      return {
-        ...beast,
-        personal: { ...(beast.personal ?? {}), status: update.statusUpdate },
-      };
-    });
+    // Apply Two Blue Vortex updates to tailed beasts (e.g. Kurama reincarnated in Himawari)
+    const enrichedBeasts = data.tailedBeasts.map(applyTbvEnrichment);
 
     // Enrich Kara / Shinju roster with Two Blue Vortex operatives
     const karaIds = new Set(data.kara.map((k) => k.name.toLowerCase()));
     const enrichedKara = [
-      ...data.kara.map((member) => {
-        const matched = byName.get(member.name.toLowerCase());
-        if (matched) return matched;
-        const update = TBV_CHARACTER_UPDATES[member.name];
-        if (!update?.statusUpdate) return member;
-        return { ...member, personal: { ...(member.personal ?? {}), status: update.statusUpdate } };
-      }),
+      ...data.kara.map((member) => byName.get(member.name.toLowerCase()) ?? applyTbvEnrichment(member)),
       ...TBV_NEW_CHARACTERS.filter(
         (c) =>
           !karaIds.has(c.name.toLowerCase()) &&
+          !(c.name.toLowerCase() === "amado sanzu" && karaIds.has("amado")) &&
           (affiliations(c).includes("Kara") || affiliations(c).includes("Shinju")),
       ),
     ];

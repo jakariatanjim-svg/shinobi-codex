@@ -157,6 +157,36 @@ export const EXTRA_IMAGES: Record<string, string[]> = {
     "https://static.wikia.nocookie.net/naruto/images/9/91/Killer_B_Version_2.png",
     "https://static.wikia.nocookie.net/naruto/images/3/30/Killer_B_Part_III.png",
   ],
+  "Shikamaru Nara": [
+    "https://static.wikia.nocookie.net/naruto/images/5/55/Shikamaru_Part_III.png",
+    "https://static.wikia.nocookie.net/naruto/images/9/9a/Shikamaru_Nara.png",
+    "https://static.wikia.nocookie.net/naruto/images/4/44/Shikamaru_Part_I.png",
+  ],
+  "Konohamaru Sarutobi": [
+    "https://static.wikia.nocookie.net/naruto/images/b/b1/Konohamaru_Part_3.png",
+    "https://static.wikia.nocookie.net/naruto/images/3/37/Konohamaru_Sarutobi.png",
+    "https://static.wikia.nocookie.net/naruto/images/8/89/Konohamaru_p1.png",
+  ],
+  "Inojin Yamanaka": [
+    "https://static.wikia.nocookie.net/naruto/images/f/f7/Inojin_Blue_Vortex.png",
+    "https://static.wikia.nocookie.net/naruto/images/e/e6/Inojin_movie.png",
+  ],
+  "Sumire Kakei": [
+    "https://static.wikia.nocookie.net/naruto/images/f/f9/Sumire_Vortex.png",
+    "https://static.wikia.nocookie.net/naruto/images/1/12/Sumire_Kakei.png",
+  ],
+  Delta: [
+    "https://static.wikia.nocookie.net/naruto/images/7/7c/Delta_Infobox.png",
+    "https://static.wikia.nocookie.net/naruto/images/2/2d/Delta%27s_Initial_Appearance.png",
+  ],
+  Amado: [
+    "https://static.wikia.nocookie.net/naruto/images/7/74/Amado.png",
+    "https://static.wikia.nocookie.net/naruto/images/8/89/Amado%27s_Appearance.png",
+  ],
+  "Amado Sanzu": [
+    "https://static.wikia.nocookie.net/naruto/images/7/74/Amado.png",
+    "https://static.wikia.nocookie.net/naruto/images/8/89/Amado%27s_Appearance.png",
+  ],
 };
 
 /** Legacy alias kept for compatibility. */

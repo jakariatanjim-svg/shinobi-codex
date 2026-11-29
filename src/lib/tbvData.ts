@@ -193,6 +193,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       "Genetic / Chakra Template": "Bug",
     },
     jutsu: [
+      "Division",
       "Shinju Self-Division",
       "Claw Marks (Shinjutsu)",
       "Wood Release: Subterranean Roots",
@@ -349,32 +350,189 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       ninjaRank: { "Two Blue Vortex": "Kage" },
     },
   },
+  {
+    id: 90009,
+    name: "Delta",
+    images: [
+      "https://static.wikia.nocookie.net/naruto/images/7/7c/Delta_Infobox.png",
+      "https://static.wikia.nocookie.net/naruto/images/2/2d/Delta%27s_Initial_Appearance.png",
+    ],
+    debut: {
+      manga: "Boruto Chapter 15",
+      anime: "Boruto Episode 157",
+      appearsIn: "Anime, Manga (Two Blue Vortex)",
+    },
+    family: {
+      "Genetic Source": "Akebi Sanzu",
+      "Creator / Father": "Amado Sanzu",
+    },
+    jutsu: [
+      "Destruction Beam",
+      "Chakra-Absorbing Eye",
+      "Body Weaponization (Scientific Ninja Tools)",
+      "Runway Booster (Jet Propulsion Flight)",
+      "Great Crushing Funeral",
+      "Reverse Scale",
+      "Rising Thorn",
+    ],
+    natureType: ["Yin Release"],
+    tools: [
+      "Absorbing Eye",
+      "Microscopic Scientific Ninja Tools",
+      "Spy Drone",
+    ],
+    uniqueTraits: [
+      "Modified clone of Amado's late daughter Akebi Sanzu enhanced with Scientific Ninja Tools and Shibai Ōtsutsuki DNA",
+      "Reprogrammed by Amado after his defection to serve as a high-tier combat ally protecting Konohagakure",
+      "Supported Kawaki and Team 7 in the Land of Wind and teamed up with Sarada Uchiha to destroy Mamushi's clone swarm during the Konoha invasion (Ch. 22–33)",
+    ],
+    personal: {
+      sex: "Female",
+      status: "Alive",
+      classification: ["S-rank", "Two Blue Vortex"],
+      affiliation: ["Konohagakure", "Kara"],
+      occupation: ["Konoha Combat Asset", "Kara Inner I (Former)"],
+      titles: ["デルタ", "Embodiment of the Desire for Destruction"],
+    },
+  },
+  {
+    id: 90010,
+    name: "Amado Sanzu",
+    images: [
+      "https://static.wikia.nocookie.net/naruto/images/7/74/Amado.png",
+      "https://static.wikia.nocookie.net/naruto/images/8/89/Amado%27s_Appearance.png",
+    ],
+    debut: {
+      manga: "Boruto Chapter 26",
+      anime: "Boruto Episode 179",
+      appearsIn: "Anime, Manga (Two Blue Vortex)",
+    },
+    family: {
+      Daughter: "Akebi Sanzu",
+      "Creation / Clone": "Delta",
+      Creation: "Koji Kashin",
+    },
+    jutsu: [
+      "Shibai Ōtsutsuki DNA Transplantation",
+      "Combat Limiter Calibration",
+      "Emergency Shutdown Commands",
+      "Scientific Ninja Tool Engineering",
+    ],
+    natureType: ["Yin Release"],
+    tools: [
+      "Microscopic Scientific Ninja Tools",
+      "Suppressant Drugs",
+      "Cyborg Maintenance Pods",
+    ],
+    uniqueTraits: [
+      "Former head of Kara's Research and Development Division who defected to Konohagakure's Scientific Ninja Weapons Team",
+      "Engineered Kashin Koji, Delta, Eida, Daemon, and Kawaki's limiters using Shibai Ōtsutsuki's mortal remains in pursuit of reviving his daughter Akebi",
+      "Removed Kawaki's offensive combat limiters under duress (Ch. 19–22) and later captured Kashin Koji to force a Ten Directions future update (Ch. 36)",
+    ],
+    personal: {
+      sex: "Male",
+      age: { "Part I": "56", "Two Blue Vortex": "59" },
+      status: "Alive",
+      classification: ["Two Blue Vortex"],
+      affiliation: ["Konohagakure", "Kara"],
+      team: ["Scientific Ninja Weapons Team"],
+      occupation: ["Chief Scientific Ninja Tools Researcher", "Kara Inner (Former)"],
+      titles: ["三途アマド", "Architect of Kara's Cyborgs"],
+    },
+  },
+  {
+    id: 90011,
+    name: "Sumire Kakei",
+    images: [
+      "https://static.wikia.nocookie.net/naruto/images/f/f9/Sumire_Vortex.png",
+      "https://static.wikia.nocookie.net/naruto/images/1/12/Sumire_Kakei.png",
+    ],
+    debut: {
+      manga: "Boruto Chapter 18",
+      anime: "Boruto Episode 1",
+      appearsIn: "Anime, Manga (Two Blue Vortex)",
+    },
+    family: {
+      Father: "Tanuki Shigaraki",
+      Mother: "Hakobe Shigaraki",
+      Summon: "Nue",
+    },
+    jutsu: [
+      "Summoning Technique (Nue)",
+      "Water Release: Water Bullet Technique",
+      "Water Release: Spirit Wave",
+      "Water Release: Water Wall",
+      "Scientific Ninja Tool Engineering",
+    ],
+    natureType: ["Water Release"],
+    uniqueTraits: [
+      "Immune to Eida's Omnipotence rewrite alongside Sarada Uchiha",
+      "Assistant researcher on Konoha's Scientific Ninja Weapons Team under Katasuke Tōno and Amado Sanzu",
+      "Rebuilt Sasuke's sword for Boruto into a Scientific Ninja Katana that automatically sustains Uchiha Style Kenjutsu: Hagoromo for registered wielders while draining intruders' chakra (Ch. 28)",
+    ],
+    personal: {
+      sex: "Female",
+      age: { "Part I": "12", "Two Blue Vortex": "15" },
+      status: "Alive",
+      classification: ["Two Blue Vortex"],
+      affiliation: ["Konohagakure"],
+      team: ["Scientific Ninja Weapons Team", "Team 15"],
+      occupation: ["Scientific Ninja Weapons Team Researcher"],
+      titles: ["筧スミレ", "Class Rep"],
+    },
+    rank: {
+      ninjaRank: { "Part I": "Genin", "Two Blue Vortex": "Genin" },
+    },
+  },
 ];
+
+export interface TbvCharacterUpdate {
+  extraJutsu?: string[];
+  extraNatures?: string[];
+  extraKekkei?: string[];
+  extraClassifications?: string[];
+  extraOccupation?: string[];
+  extraJinchuriki?: string[];
+  extraTraits?: string[];
+  extraTools?: string[];
+  ageUpdate?: Record<string, string>;
+  rankUpdate?: Record<string, string>;
+  titlesUpdate?: string[];
+  statusUpdate?: string;
+}
+
+const AMADO_UPDATE: TbvCharacterUpdate = {
+  extraJutsu: [
+    "Shibai Ōtsutsuki DNA Transplantation",
+    "Combat Limiter Calibration",
+    "Emergency Shutdown Commands",
+    "Scientific Ninja Tool Engineering",
+  ],
+  extraClassifications: ["Two Blue Vortex"],
+  extraOccupation: ["Chief Scientific Ninja Tools Researcher", "Kara Inner (Former)"],
+  extraTools: ["Microscopic Scientific Ninja Tools", "Suppressant Drugs"],
+  extraTraits: [
+    "Former head of Kara's Research and Development Division now working with Konohagakure's Scientific Ninja Weapons Team",
+    "Engineered Kashin Koji, Delta, Eida, Daemon, and Kawaki's limiters using Shibai Ōtsutsuki's remains in pursuit of reviving his daughter Akebi",
+    "Removed Kawaki's offensive combat limiters under duress (Ch. 19–22) and later captured Kashin Koji to force a Ten Directions future update (Ch. 36)",
+  ],
+  ageUpdate: { "Part I": "56", "Two Blue Vortex": "59" },
+  statusUpdate: "Alive",
+};
 
 /**
  * Enrichments merged onto existing API characters so that Boruto, Kawaki,
- * Sarada, Himawari, Koji Kashin, Code, Mitsuki, Naruto, and Sasuke include all
- * of their Two Blue Vortex (TBV) jutsu, classifications, ranks, and ages.
+ * Sarada, Himawari, Koji Kashin, Code, Mitsuki, Shikamaru, Konohamaru, Inojin,
+ * Delta, Amado, Sumire, Kurama, Naruto, and Sasuke include their Two Blue
+ * Vortex (TBV) jutsu, classifications, roles, ages, and statuses.
  */
-export const TBV_CHARACTER_UPDATES: Record<
-  string,
-  {
-    extraJutsu?: string[];
-    extraNatures?: string[];
-    extraKekkei?: string[];
-    extraClassifications?: string[];
-    extraTraits?: string[];
-    extraTools?: string[];
-    ageUpdate?: Record<string, string>;
-    rankUpdate?: Record<string, string>;
-    titlesUpdate?: string[];
-    statusUpdate?: string;
-  }
-> = {
+export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
   "Boruto Uzumaki": {
     extraJutsu: [
       "Rasengan Uzuhiko",
       "Flying Thunder God Technique (Boruto Variant)",
+      "Uchiha Style Kenjutsu: Hagoromo",
+      "True Essence Karma (Momoshiki Pact)",
       "Lightning Release: Purple Lightning",
       "Uchiha Style Kenjutsu",
       "Wind Release: Breakthrough",
@@ -390,10 +548,15 @@ export const TBV_CHARACTER_UPDATES: Record<
       "Channels the planetary rotation of the Earth itself into Rasengan Uzuhiko for permanent equilibrium disruption",
       "Teleports across dimensions and battlefields via custom metal badges marked with Flying Thunder God formulae",
       "Slew Matsuri in the Land of Wind and clashed 1-on-1 with Jura before escaping with Kawaki (Ch. 21–24)",
-      "Struck a desperate pact with Momoshiki (promising his body once Jura falls) and consciously reactivated Karma with an upgraded katana during Mamushi's Konoha invasion (Ch. 25–34)",
+      "Struck a desperate pact with Momoshiki (promising his body once Jura falls) and consciously reactivated Karma with an auto-chakra-flowing Scientific Ninja Katana rebuilt by Sumire Kakei to sustain Uchiha Style Kenjutsu: Hagoromo (Ch. 25–34)",
       "Stormed the Shinju hideout to rescue Sarada from Code and Hidari, slashing Code's face and landing Uzuhiko before teleporting out ahead of Jura (Ch. 38–39)",
     ],
-    extraTools: ["Sasuke's Kusanagi Sword", "Flying Thunder God Metal Badges", "Sasuke's Cloak"],
+    extraTools: [
+      "Upgraded Scientific Ninja Katana (Sumire-Forged)",
+      "Sasuke's Kusanagi Sword",
+      "Flying Thunder God Metal Badges",
+      "Sasuke's Cloak",
+    ],
     ageUpdate: { "Academy Graduate": "11", "Part I": "12", "Two Blue Vortex": "15" },
     rankUpdate: { "Part I": "Genin", "Two Blue Vortex": "Kage" },
     titlesUpdate: ["うずまきボルト", "Shadow Defender of Konoha", "Wielder of Rasengan Uzuhiko"],
@@ -402,6 +565,8 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraJutsu: [
       "Sukunahikona (Shinjutsu)",
       "Daikokuten (Shinjutsu)",
+      "Limiter Removal (Maximum Offensive Calibration)",
+      "Body Transformation (Scientific Ninja Tool)",
       "Karma Blast",
       "Black Receiver Rods",
       "Six Paths Flight",
@@ -412,7 +577,7 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraTraits: [
       "Full vessel of Isshiki Ōtsutsuki's genetic data and Kokugan dōjutsu",
       "Sealed Naruto Uzumaki and Hinata Hyūga inside the timeless Daikokuten dimension to protect Naruto from the Ōtsutsuki",
-      "Intervened in the Land of Wind to battle Jura and cover Team 7's escape, then fought alongside Konoha against Mamushi's clone swarm (Ch. 23–34)",
+      "Forced Amado to remove his combat limiters — shifting his cyborg body from high defense to maximum offensive power — allowing him to pressure Jura in the Land of Wind at the risk of overheating in prolonged battles (Ch. 19–34)",
       "Visited Naruto and Hinata inside Daikokuten to apologize without releasing them, vowed to protect Himawari, and was tapped by Kashin Koji to stop Momoshiki if he seizes Boruto (Ch. 38–39)",
     ],
     ageUpdate: { "Part I": "14", "Two Blue Vortex": "17" },
@@ -420,7 +585,7 @@ export const TBV_CHARACTER_UPDATES: Record<
   },
   "Sarada Uchiha": {
     extraJutsu: [
-      "Mangekyō Sharingan",
+      "Mangekyō Sharingan: Ōhirume",
       "Chidori",
       "Lightning Release: Chidori Stream",
       "Fire Release: Great Fireball Technique",
@@ -431,9 +596,9 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraClassifications: ["Two Blue Vortex"],
     extraTraits: [
       "Immune to Eida's Omnipotence rewrite alongside Sumire Kakei",
-      "Awakened the Mangekyō Sharingan out of fierce resolve to save Boruto Uzumaki from global persecution",
-      "Obliterated the Shinju Ryū single-handedly in the Land of Wind after Yodo's death and confessed her feelings for Boruto to Sumire (Ch. 20–25)",
-      "Fought Mamushi's clones alongside Delta as Mangekyō vision blur began, then survived Code's abduction to the Shinju hideout until Hidari spared her eyes and Boruto rescued her (Ch. 31–39)",
+      "Awakened the sun-shaped Mangekyō Sharingan ability Ōhirume, conjuring up to four miniature black-hole gravity spheres that selectively pull and crush designated targets while sparing allies",
+      "Obliterated the Shinju Ryū single-handedly with Ōhirume in the Land of Wind after Yodo's death and confessed her feelings for Boruto to Sumire (Ch. 20–25)",
+      "Destroyed dozens of Mamushi's clones alongside Delta as severe Mangekyō vision blur began, then survived Code's abduction to the Shinju hideout until Hidari spared her eyes and Boruto rescued her (Ch. 31–39)",
     ],
     ageUpdate: { "Part I": "12", "Two Blue Vortex": "15" },
     rankUpdate: { "Part I": "Genin", "Two Blue Vortex": "Jōnin" },
@@ -513,6 +678,103 @@ export const TBV_CHARACTER_UPDATES: Record<
     statusUpdate: "Incapacitated",
   },
   Kurama: {
+    extraClassifications: ["Two Blue Vortex"],
+    extraJinchuriki: ["Himawari Uzumaki"],
+    extraTraits: [
+      "Reincarnated directly inside Himawari Uzumaki following his Baryon Mode demise, displaying higher chakra compatibility with her Uzumaki–Hyūga lineage than any previous host",
+      "Trains Himawari inside her mental realm to control her nature as a chakra incarnation during the Shinju crisis (Ch. 9–25)",
+    ],
+    statusUpdate: "Alive",
+  },
+  "Shikamaru Nara": {
+    extraJutsu: [
+      "Shadow Possession Technique",
+      "Shadow Strangle Technique",
+      "Shadow–Neck Binding Technique",
+      "Shadow Sewing Technique",
+    ],
+    extraClassifications: ["Two Blue Vortex"],
+    extraOccupation: ["Acting Eighth Hokage", "Hokage's Advisor (Former)"],
+    extraTraits: [
+      "Serves as Acting Eighth Hokage of Konohagakure following Naruto Uzumaki's disappearance, withholding formal inauguration while Naruto's fate remains unresolved",
+      "Deduced through logic that Eida's Omnipotence altered memories and secretly coordinates with Boruto Uzumaki and Kashin Koji against the Shinju",
+      "Orchestrated Konoha's defense against Mamushi by deploying Eida as bait and unleashing Daemon while withstanding Land of Fire Daimyo proxy Lord Kobu's investigation (Ch. 28–39)",
+    ],
+    ageUpdate: { "Two Blue Vortex": "35" },
+    rankUpdate: { "Two Blue Vortex": "Kage" },
+    titlesUpdate: ["Eighth Hokage (Acting)"],
+    statusUpdate: "Alive",
+  },
+  "Konohamaru Sarutobi": {
+    extraJutsu: [
+      "Wind Release: Rasen Barricade",
+      "Double Wind Release: Rasen Barricade",
+      "Big Ball Rasengan",
+      "Fire Release: Ash Pile Burning",
+      "Summoning: Enra",
+    ],
+    extraClassifications: ["Two Blue Vortex"],
+    extraOccupation: ["Hokage's Chief Aide", "Team 7 Captain"],
+    extraTraits: [
+      "Innovated Wind Release: Rasen Barricade — a defensive dual-Rasengan wind shield capable of cancelling Hidari's Chidori (Ch. 11)",
+      "Serves as Shikamaru's chief aide and Team 7 field leader; led the Land of Wind mission against Matsuri and retrieved her Thorn Soul Bulb to revive Moegi Kazamatsuri (Ch. 19–25)",
+    ],
+    ageUpdate: { "Two Blue Vortex": "30" },
+    rankUpdate: { "Two Blue Vortex": "Jōnin" },
+    statusUpdate: "Alive",
+  },
+  "Inojin Yamanaka": {
+    extraJutsu: [
+      "Mind Body Transmission Formation",
+      "Mind Body Switch Technique",
+      "Super Beast Imitating Drawing",
+      "Sensory Perception Technique",
+    ],
+    extraClassifications: ["Sensor Type", "Two Blue Vortex"],
+    extraTraits: [
+      "Developed Mind Body Transmission Formation under Kashin Koji's guidance, turning linked allies into vibration-sensing receivers able to detect Mamushi's chakra-suppressed clones (Ch. 27–31)",
+      "Survived a fatal injury from Jura thanks to Himawari's Kurama healing and played a decisive sensory role defending Konoha during Mamushi's 200-clone raid",
+    ],
+    ageUpdate: { "Two Blue Vortex": "15" },
+    rankUpdate: { "Two Blue Vortex": "Chūnin" },
+    statusUpdate: "Alive",
+  },
+  Delta: {
+    extraJutsu: [
+      "Destruction Beam",
+      "Chakra-Absorbing Eye",
+      "Body Weaponization (Scientific Ninja Tools)",
+      "Runway Booster (Jet Propulsion Flight)",
+      "Great Crushing Funeral",
+      "Reverse Scale",
+      "Rising Thorn",
+    ],
+    extraClassifications: ["S-rank", "Two Blue Vortex"],
+    extraOccupation: ["Konoha Combat Asset", "Kara Inner I (Former)"],
+    extraTools: ["Absorbing Eye", "Microscopic Scientific Ninja Tools", "Spy Drone"],
+    extraTraits: [
+      "Modified clone of Amado's daughter Akebi Sanzu reprogrammed after Amado's defection to fight as an ally of Konohagakure",
+      "Aided Kawaki and Team 7 in the Land of Wind and fought beside Sarada Uchiha to wipe out Mamushi's clones during the Konoha invasion (Ch. 22–33)",
+    ],
+    statusUpdate: "Alive",
+  },
+  Amado: AMADO_UPDATE,
+  "Amado Sanzu": AMADO_UPDATE,
+  "Sumire Kakei": {
+    extraJutsu: [
+      "Summoning Technique (Nue)",
+      "Water Release: Water Bullet Technique",
+      "Water Release: Spirit Wave",
+      "Scientific Ninja Tool Engineering",
+    ],
+    extraClassifications: ["Two Blue Vortex"],
+    extraOccupation: ["Scientific Ninja Weapons Team Researcher"],
+    extraTraits: [
+      "Immune to Eida's Omnipotence rewrite alongside Sarada Uchiha",
+      "Rebuilt Boruto's sword into an auto-chakra-flowing Scientific Ninja Katana that maintains Uchiha Style Kenjutsu: Hagoromo for Boruto, Sasuke, and Sumire while draining unauthorized wielders (Ch. 28)",
+    ],
+    ageUpdate: { "Part I": "12", "Two Blue Vortex": "15" },
+    rankUpdate: { "Two Blue Vortex": "Genin" },
     statusUpdate: "Alive",
   },
   "Moegi Kazamatsuri": {

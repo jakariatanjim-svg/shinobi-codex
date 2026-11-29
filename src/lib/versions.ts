@@ -190,11 +190,12 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 99,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/c/c5/Jura_Kicks_Boruto.png",
       description:
-        "Recognizing that Jura cannot be defeated alone, Boruto strikes a desperate pact with Momoshiki — offering his body once Jura falls — and consciously reactivates Karma with an upgraded chakra-flowing katana to help repel Mamushi's 200-clone invasion of Konoha. After Code exposes his trap and abducts Sarada, Boruto storms the Shinju hideout, slashes Code's face, lands Uzuhiko, and teleports Sarada to safety moments before Jura returns.",
-      powerContext: "Deliberate Karma activation via Momoshiki pact, upgraded katana, Flying Thunder God, Rasengan Uzuhiko.",
+        "Recognizing that Jura cannot be defeated alone, Boruto strikes a desperate pact with Momoshiki — offering his body once Jura falls — and consciously reactivates Karma alongside a Scientific Ninja Katana rebuilt by Sumire Kakei to auto-sustain Uchiha Style Kenjutsu: Hagoromo against Mamushi's 200-clone invasion of Konoha. After Code exposes his trap and abducts Sarada, Boruto storms the Shinju hideout, slashes Code's face, lands Uzuhiko, and teleports Sarada to safety moments before Jura returns.",
+      powerContext:
+        "Deliberate Karma activation via Momoshiki pact, Sumire-upgraded Hagoromo katana, Flying Thunder God, Rasengan Uzuhiko.",
       notes: [
         "Struck a conditional pact with Momoshiki (Ch. 25)",
-        "Reactivated Karma to battle Mamushi's clones and claim his Thorn Soul Bulb (Ch. 28–34)",
+        "Reactivated Karma with Sumire's auto-chakra-flowing Hagoromo blade against Mamushi (Ch. 28–34)",
         "Rescued Sarada from Code & Hidari inside the Shinju hideout (Ch. 38–39)",
       ],
     },
@@ -212,17 +213,18 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       notes: ["Adopted by Naruto Uzumaki", "Defeated Garō", "Shared Karma resonance"],
     },
     {
-      eraLabel: "Two Blue Vortex — Kokugan",
+      eraLabel: "Two Blue Vortex — Kokugan & Limiters Removed",
       ageValue: "17 (Two Blue Vortex)",
       powerIndex: 96,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/3/33/Kawaki_Part_II.png",
       description:
-        "Wields Isshiki's full Kokugan dōjutsu while keeping Naruto and Hinata sealed inside Daikokuten. After forcing Amado to recalibrate his combat power, Kawaki intervenes in the Land of Wind to clash with Jura and cover Team 7's escape, fights Mamushi's clone invasion in Konoha, visits Naruto and Hinata inside Daikokuten without releasing them (Ch. 38), and is contacted by Kashin Koji as the contingency against a Momoshiki takeover while vowing to protect Himawari (Ch. 39).",
-      powerContext: "Kokugan (8 spokes), Sukunahikona shrinking, Daikokuten dimensional storage, recalibrated offensive output.",
+        "Wields Isshiki's full Kokugan dōjutsu while keeping Naruto and Hinata sealed inside Daikokuten. After learning Amado had capped his attack power in favor of defense, Kawaki forces Amado to remove his combat limiters (Ch. 19–22) — unleashing overwhelming offensive power to pressure Jura in the Land of Wind and fight Mamushi's clone swarm (at the risk of overheating in prolonged bouts). Through Chapter 39, he visits sealed Naruto and Hinata without releasing them, vows to protect Himawari, and is tapped by Kashin Koji as the contingency against a Momoshiki takeover.",
+      powerContext:
+        "Kokugan (8 spokes), Sukunahikona shrinking, Daikokuten storage, limiters removed for maximum offensive output.",
       notes: [
-        "Clashed with Jura in the Land of Wind and helped extract Team 7 (Ch. 23–24)",
-        "Apologized to sealed Naruto & Hinata in Daikokuten without freeing them (Ch. 38)",
-        "Tapped by Kashin Koji to stop Momoshiki if he takes over Boruto (Ch. 39)",
+        "Forced Amado to remove his offensive combat limiters (Ch. 19–22)",
+        "Pressured Jura in the Land of Wind and fought Mamushi's swarm before overheating (Ch. 23–34)",
+        "Visited sealed Naruto & Hinata in Daikokuten; tapped by Koji against Momoshiki (Ch. 38–39)",
       ],
     },
   ],
@@ -239,16 +241,16 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       notes: ["Destroyed Boro's regeneration core", "Promoted to team leader", "Immune to Omnipotence"],
     },
     {
-      eraLabel: "Two Blue Vortex — Mangekyō",
+      eraLabel: "Two Blue Vortex — Mangekyō Sharingan: Ōhirume",
       ageValue: "15 (Two Blue Vortex)",
-      powerIndex: 89,
+      powerIndex: 91,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/2/2f/Hidari_Attacks_Sarada.png",
       description:
-        "Unleashes the true power of her sun-shaped Mangekyō Sharingan in the Land of Wind after Yodo's death, obliterating the Shinju Ryū single-handedly (Ch. 21). After admitting her feelings for Boruto to Sumire (Ch. 25), she teams up with Delta against Mamushi's clones in Konoha as severe Mangekyō vision blur sets in (Ch. 31). Later abducted by Code to the Shinju hideout after their marker trap is discovered, she fights both Code and Hidari until Hidari spares her eyes and Boruto teleports her out (Ch. 36–39).",
-      powerContext: "Mangekyō Sharingan gravity spheres, Chidori Stream, Fire Release — experiencing progressive eye strain.",
+        "Unleashes her sun-shaped Mangekyō Sharingan technique Ōhirume in the Land of Wind after Yodo's death — conjuring miniature black-hole spheres with selective gravitational pull to obliterate the Shinju Ryū single-handedly (Ch. 21). After admitting her feelings for Boruto to Sumire (Ch. 25), she teams up with Delta against Mamushi's clones in Konoha as severe Mangekyō vision blur sets in (Ch. 31). Later abducted by Code to the Shinju hideout, she fights Code and Hidari until Hidari spares her eyes and Boruto rescues her (Ch. 36–39).",
+      powerContext: "Mangekyō Sharingan: Ōhirume (up to 4 selective black-hole gravity orbs), Chidori Stream, Fire Release.",
       notes: [
-        "Obliterated Ryū solo in the Land of Wind (Ch. 21)",
-        "Suffered severe Mangekyō vision blur fighting Mamushi's clones (Ch. 31)",
+        "Awakened Ōhirume and obliterated Ryū solo in the Land of Wind (Ch. 21)",
+        "Destroyed ~20 Mamushi clones alongside Delta as Mangekyō vision blur began (Ch. 31–32)",
         "Abducted by Code to the Shinju hideout; spared by Hidari and rescued by Boruto (Ch. 36–39)",
       ],
     },
@@ -552,6 +554,70 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
         "Awakens dual Rinnegan and the Rinne Sharingan as the Ten-Tails' jinchūriki, casting the Infinite Tsukuyomi across the world.",
       powerContext: "Six Paths Senjutsu, Limbo: Border Jail, Truth-Seeking Balls.",
       notes: ["Defeated all Five Kage", "Ten-Tails jinchūriki", "Cast Infinite Tsukuyomi"],
+    },
+  ],
+
+  "Shikamaru Nara": [
+    {
+      eraLabel: "Part I — Tactical Prodigy",
+      ageValue: "12–13",
+      powerIndex: 38,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/4/44/Shikamaru_Part_I.png",
+      description:
+        "The only Genin from his class promoted to Chūnin after the Chūnin Exams, demonstrating a 200+ IQ tactical mind against Temari and leading the Sasuke Recovery Team.",
+      powerContext: "Shadow Possession Technique, battlefield strategy and trap design.",
+      notes: ["Promoted to Chūnin at age 12", "Led the Sasuke Recovery Mission", "Member of Team Asuma"],
+    },
+    {
+      eraLabel: "Part II — Master Strategist",
+      ageValue: "15–17",
+      powerIndex: 66,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/9/9a/Shikamaru_Nara.png",
+      description:
+        "Avenges Asuma Sarutobi by outsmarting and burying the immortal Akatsuki member Hidan alone, then serves as chief strategist for the Allied Shinobi Forces during the Fourth Shinobi World War.",
+      powerContext: "Shadow Strangle, Shadow Sewing, Chakra Blades, large-scale war tactics.",
+      notes: ["Defeated Hidan solo", "Chief strategist after Shikaku's death", "Advisor to Kakashi and Naruto"],
+    },
+    {
+      eraLabel: "Two Blue Vortex — Acting Eighth Hokage",
+      ageValue: "35 (Two Blue Vortex)",
+      powerIndex: 76,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/5/55/Shikamaru_Part_III.png",
+      description:
+        "Assumes leadership of Konohagakure as Acting Eighth Hokage after Naruto's disappearance, refusing formal inauguration while holding out hope for his friend. Uses pure deduction to pierce Eida's Omnipotence, secretly works with Boruto and Kashin Koji against the Shinju, orchestrates the bait-and-Daemon counterattack against Mamushi's 200-clone raid, and defends Konoha's covert strategy against Daimyo proxy Lord Kobu (Ch. 1–39).",
+      powerContext: "Acting Eighth Hokage command, refined Nara shadow arts, unparalleled strategic deduction.",
+      notes: [
+        "Acting Eighth Hokage of Konohagakure",
+        "Secretly collaborates with Boruto and Kashin Koji despite Omnipotence",
+        "Defended Konoha against Mamushi while facing Lord Kobu's political probe (Ch. 28–39)",
+      ],
+    },
+  ],
+
+  "Konohamaru Sarutobi": [
+    {
+      eraLabel: "Part I–II — Naruto's Rival",
+      ageValue: "8–12",
+      powerIndex: 42,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/3/37/Konohamaru_Sarutobi.png",
+      description:
+        "Grandson of the Third Hokage who mastered the Rasengan from Naruto and brought down the Naraka Path of Pain during Konoha's darkest hour.",
+      powerContext: "Rasengan, Shadow Clone Technique, Fire Release: Ash Pile Burning.",
+      notes: ["Defeated the Naraka Path of Pain", "Student of Naruto Uzumaki", "Sarutobi Clan heir"],
+    },
+    {
+      eraLabel: "Two Blue Vortex — Chief Aide & Team 7 Captain",
+      ageValue: "30 (Two Blue Vortex)",
+      powerIndex: 78,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/b/b1/Konohamaru_Part_3.png",
+      description:
+        "Serves as Shikamaru's chief aide and field commander of Team 7. Unveils his original defensive jutsu Wind Release: Rasen Barricade to repel Hidari's Chidori in Konoha (Ch. 11), leads the Land of Wind expedition against Matsuri, and recovers Matsuri's Thorn Soul Bulb after Boruto's intervention to revive Moegi Kazamatsuri (Ch. 19–25).",
+      powerContext: "Double Wind Release: Rasen Barricade, Big Ball Rasengan, Enra summoning, elite Jōnin command.",
+      notes: [
+        "Blocked Hidari's Chidori with Wind Release: Rasen Barricade (Ch. 11)",
+        "Led the Land of Wind mission against Matsuri and Ryū (Ch. 19–22)",
+        "Revived Moegi Kazamatsuri using Matsuri's Thorn Soul Bulb (Ch. 25)",
+      ],
     },
   ],
 };
