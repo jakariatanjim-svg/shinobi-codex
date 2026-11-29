@@ -72,9 +72,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 100,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/4/4e/Baryon_Mode.png",
       description:
-        "A last-resort fusion that burns Naruto's and Kurama's chakra like nuclear fuel. Every strike drains the opponent's lifespan on contact — used to defeat Isshiki Ōtsutsuki at the cost of Kurama's life.",
+        "A last-resort fusion that burns Naruto's and Kurama's chakra like nuclear fuel. Every strike drains the opponent's lifespan on contact — used to defeat Isshiki Ōtsutsuki at the cost of Kurama's life. Through Two Blue Vortex Chapter 38, Naruto and Hinata remain sealed inside Kawaki's timeless Daikokuten dimension even as Jura deduces Naruto is still alive.",
       powerContext: "Highest recorded output of any shinobi. Consumes the user's lifespan while active.",
-      notes: ["Defeated Isshiki Ōtsutsuki", "Kurama died sustaining it", "Sealed in Daikokuten during Two Blue Vortex"],
+      notes: [
+        "Defeated Isshiki Ōtsutsuki",
+        "Kurama died sustaining it (later reincarnated in Himawari)",
+        "Still sealed in Daikokuten through TBV Chapter 38; Jura deduces he is alive",
+      ],
     },
   ],
 
@@ -125,9 +129,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 93,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/b/b7/Sasuke_Part_3.png",
       description:
-        "Defies Omnipotence out of trust in his daughter Sarada, flees Konoha with Boruto and trains him in every Uchiha sword and lightning technique before sacrificing himself against Code and the Claw Grimes — spawning Hidari.",
+        "Defies Omnipotence out of trust in his daughter Sarada, flees Konoha with Boruto and trains him in every Uchiha sword and lightning technique before sacrificing himself against Code and the Claw Grimes — spawning Hidari. Remains sealed in a Divine Tree through Chapter 39, though Hidari's unexpected intervention to protect Sarada hints that traces of Sasuke's will may linger.",
       powerContext: "Mastered kenjutsu and single-eye Eternal Mangekyō; passed his Kusanagi sword to Boruto.",
-      notes: ["Trained Boruto for 1+ year", "Slashed Code's Rinnegan", "Assimilated into a Divine Tree (Hidari)"],
+      notes: [
+        "Trained Boruto for 1+ year",
+        "Slashed Code's Rinnegan",
+        "Still trapped in a Divine Tree through TBV Chapter 39 while Hidari remains active",
+      ],
     },
   ],
 
@@ -165,12 +173,30 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
     {
       eraLabel: "Two Blue Vortex — Shadow Defender",
       ageValue: "15 (Two Blue Vortex)",
-      powerIndex: 99,
+      powerIndex: 98,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/8/8c/Rasengan_Uzuhiko.png",
       description:
-        "Returns to Konoha after three years of training under Sasuke Uchiha and Kashin Koji (using Ten Directions future sight). Effortlessly overwhelms Limitless Code with Rasengan Uzuhiko and teleports across dimensions with his own Flying Thunder God variant.",
+        "Returns to Konoha after three years of training under Sasuke Uchiha and Kashin Koji (using Ten Directions future sight). Overwhelms Limitless Code with Rasengan Uzuhiko, rescues Konohamaru in the Land of Wind by cutting down Matsuri, and confronts Jura directly — surviving even after Jura neutralizes Uzuhiko before escaping alongside Kawaki.",
       powerContext: "Rasengan Uzuhiko (planetary rotation chakra), Flying Thunder God, Purple Lightning, Uchiha Kenjutsu.",
-      notes: ["Rasengan Uzuhiko", "Flying Thunder God Technique", "Fights Jura, Hidari & Matsuri"],
+      notes: [
+        "Defeated Code and slew Matsuri in the Land of Wind",
+        "Battled Jura 1-on-1 (Jura countered Rasengan Uzuhiko)",
+        "Escaped the Land of Wind with Kawaki and Team 7",
+      ],
+    },
+    {
+      eraLabel: "Two Blue Vortex — Momoshiki Pact & Shinju War",
+      ageValue: "15 (TBV Ch. 25–39)",
+      powerIndex: 99,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/c/c5/Jura_Kicks_Boruto.png",
+      description:
+        "Recognizing that Jura cannot be defeated alone, Boruto strikes a desperate pact with Momoshiki — offering his body once Jura falls — and consciously reactivates Karma with an upgraded chakra-flowing katana to help repel Mamushi's 200-clone invasion of Konoha. After Code exposes his trap and abducts Sarada, Boruto storms the Shinju hideout, slashes Code's face, lands Uzuhiko, and teleports Sarada to safety moments before Jura returns.",
+      powerContext: "Deliberate Karma activation via Momoshiki pact, upgraded katana, Flying Thunder God, Rasengan Uzuhiko.",
+      notes: [
+        "Struck a conditional pact with Momoshiki (Ch. 25)",
+        "Reactivated Karma to battle Mamushi's clones and claim his Thorn Soul Bulb (Ch. 28–34)",
+        "Rescued Sarada from Code & Hidari inside the Shinju hideout (Ch. 38–39)",
+      ],
     },
   ],
 
@@ -191,9 +217,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 96,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/3/33/Kawaki_Part_II.png",
       description:
-        "Reawakens a weapon-only Karma constructed by Amado with Isshiki's full Kokugan dōjutsu (Sukunahikona and Daikokuten). Seals Naruto and Hinata inside Daikokuten and lives as the Hokage's son following Omnipotence.",
-      powerContext: "Kokugan (8 spokes), Sukunahikona instantaneous shrinking, Daikokuten dimensional storage, flight.",
-      notes: ["Sealed Naruto & Hinata in Daikokuten", "Wields Isshiki's Kokugan", "Clashes with Jura and Boruto"],
+        "Wields Isshiki's full Kokugan dōjutsu while keeping Naruto and Hinata sealed inside Daikokuten. After forcing Amado to recalibrate his combat power, Kawaki intervenes in the Land of Wind to clash with Jura and cover Team 7's escape, fights Mamushi's clone invasion in Konoha, visits Naruto and Hinata inside Daikokuten without releasing them (Ch. 38), and is contacted by Kashin Koji as the contingency against a Momoshiki takeover while vowing to protect Himawari (Ch. 39).",
+      powerContext: "Kokugan (8 spokes), Sukunahikona shrinking, Daikokuten dimensional storage, recalibrated offensive output.",
+      notes: [
+        "Clashed with Jura in the Land of Wind and helped extract Team 7 (Ch. 23–24)",
+        "Apologized to sealed Naruto & Hinata in Daikokuten without freeing them (Ch. 38)",
+        "Tapped by Kashin Koji to stop Momoshiki if he takes over Boruto (Ch. 39)",
+      ],
     },
   ],
 
@@ -214,9 +244,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 89,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/2/2f/Hidari_Attacks_Sarada.png",
       description:
-        "Awakens the sun-shaped Mangekyō Sharingan out of desperate resolve to save Boruto from global manhunt. Stands her ground in Konoha and Sunagakure against Hidari (her father's Shinju clone) and Ryū.",
-      powerContext: "Mangekyō Sharingan, Chidori Stream, high-speed dodging of Hidari's Chidori.",
-      notes: ["Awakened Mangekyō Sharingan", "Immune to Eida's Omnipotence", "Battled Hidari & Ryū"],
+        "Unleashes the true power of her sun-shaped Mangekyō Sharingan in the Land of Wind after Yodo's death, obliterating the Shinju Ryū single-handedly (Ch. 21). After admitting her feelings for Boruto to Sumire (Ch. 25), she teams up with Delta against Mamushi's clones in Konoha as severe Mangekyō vision blur sets in (Ch. 31). Later abducted by Code to the Shinju hideout after their marker trap is discovered, she fights both Code and Hidari until Hidari spares her eyes and Boruto teleports her out (Ch. 36–39).",
+      powerContext: "Mangekyō Sharingan gravity spheres, Chidori Stream, Fire Release — experiencing progressive eye strain.",
+      notes: [
+        "Obliterated Ryū solo in the Land of Wind (Ch. 21)",
+        "Suffered severe Mangekyō vision blur fighting Mamushi's clones (Ch. 31)",
+        "Abducted by Code to the Shinju hideout; spared by Hidari and rescued by Boruto (Ch. 36–39)",
+      ],
     },
   ],
 
@@ -237,9 +271,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 92,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/8/86/Himawari_Part_II.png",
       description:
-        "Discovers that Kurama (the Nine-Tails) reincarnated directly inside her body. Enters a fused Nine-Tails Chakra Mode where her hair flows like nine tails, instantly healing Inojin's fatal chest wound and clashing with Jura.",
+        "Discovers that Kurama reincarnated directly inside her body, healing Inojin's lethal wound and clashing with Jura during his first raid on Konoha. Following the Land of Wind crisis, she trains closely with Kurama to master her nature as a chakra incarnation (Ch. 25), fights alongside Team 10 during Mamushi's 200-clone assault on Konoha (Ch. 28–33), and stands firm in her faith in Boruto during a tense dinner with Kawaki (Ch. 38–39).",
       powerContext: "Reincarnated Kurama link, Tailed Beast Ball, instantaneous regeneration of self and allies.",
-      notes: ["Reincarnated Nine-Tails Jinchūriki", "Healed Inojin from lethal impalement", "Fought Jura 1-on-1"],
+      notes: [
+        "Reincarnated Nine-Tails Jinchūriki; fought Jura 1-on-1",
+        "Trained with Kurama and fought Mamushi's clones with Team 10 (Ch. 25–33)",
+        "Reaffirmed her belief in Boruto despite Kawaki's warning about Momoshiki (Ch. 39)",
+      ],
     },
   ],
 
@@ -250,9 +288,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 100,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/d/dc/Jura_Fullbody.png",
       description:
-        "The leader of the autonomous Divine Trees (Shinju) and direct embodiment of the Ten-Tails. Driven by an insatiable curiosity for human knowledge, bookstores, and Naruto Uzumaki, he infiltrates Konoha and overpowers Kawaki and Himawari.",
-      powerContext: "Eye-cast Tailed Beast Balls, Wood Release, Rinnegan, Claw Marks.",
-      notes: ["Direct incarnation of the Ten-Tails", "Defeated Kawaki effortlessly", "Targeted Naruto & Himawari"],
+        "Leader of the autonomous Divine Trees (Shinju) and direct embodiment of the Ten-Tails. After raiding Konoha and overwhelming Kawaki and Himawari, he descends on the Land of Wind to hunt Boruto — effortlessly nullifying Rasengan Uzuhiko (Ch. 22) and deducing during his clash with Kawaki that Naruto Uzumaki is still alive (Ch. 24). Through Chapter 39, he studies human concepts of love and predatory evolution with Konoha bookseller Furuta before rushing back to the Shinju hideout upon sensing Boruto and Sarada's intrusion.",
+      powerContext: "Eye-cast Tailed Beast Balls, Uzuhiko nullification, Wood Release, Rinnegan, Claw Marks.",
+      notes: [
+        "Countered Boruto's Rasengan Uzuhiko in the Land of Wind (Ch. 22)",
+        "Deduced Naruto Uzumaki is still alive after facing Kawaki (Ch. 24)",
+        "Distracted in Konoha by Furuta on Shikamaru's orders before returning to the hideout (Ch. 39)",
+      ],
     },
   ],
 
@@ -263,9 +305,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 96,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/7/74/Hidari_Fullbody.png",
       description:
-        "Born when Sasuke Uchiha was assimilated by a Divine Tree while protecting Boruto. Wields Sasuke's Chidori and Lightning Release alongside Rinnegan and Claw Marks, seeking to devour Sarada Uchiha to understand his own identity.",
-      powerContext: "Chidori, Claw Marks, Rinnegan, Wood Release, neutralized by Boruto's Rasengan Uzuhiko.",
-      notes: ["Cloned from Sasuke Uchiha", "Wields Chidori via Claw Marks", "Thorn Soul Bulb recovered"],
+        "Born when Sasuke Uchiha was assimilated by a Divine Tree while protecting Boruto. After Jura reclaimed his Thorn Soul Bulb and restored him, Hidari remained active at the Shinju hideout. When Code abducts Sarada and brings her there, Hidari engages both in a three-way battle using Claw Mark intangibility — yet unexpectedly stops Code from gouging out Sarada's eyes, calling it cruel right before Boruto arrives to rescue her (Ch. 37–39).",
+      powerContext: "Chidori, Claw Mark intangibility, Rinnegan, Wood Release.",
+      notes: [
+        "Cloned from Sasuke Uchiha and restored by Jura after his first defeat",
+        "Uses Claw Marks across his body for Kamui-like evasion against Code (Ch. 38)",
+        "Unexpectedly stopped Code from blinding Sarada, diverging from Koji's foreseen futures (Ch. 38–39)",
+      ],
     },
   ],
 
@@ -286,9 +332,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 97,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/4/4b/Ada_Using_Omnipotence.png",
       description:
-        "Unleashes the Shinjutsu of Omnipotence in response to Kawaki's desperate wish, rewriting the memories of the entire planet so Kawaki is remembered as Naruto's son and Boruto as the outsider.",
+        "Unleashes Omnipotence in response to Kawaki's wish, rewriting global human memory. Warned by Kashin Koji that Mamushi is hunting her (Ch. 25), she deduces Mamushi can trace her location whenever she watches him through the Senrigan and endures Shikamaru's high-risk bait strategy as Daemon and Konoha repel Mamushi's 200-clone invasion (Ch. 28–34).",
       powerContext: "Omnipotence (planet-scale reality/memory rewrite), Senrigan.",
-      notes: ["Rewrote global human memory", "Apologized to Boruto & Sarada", "Targeted by Mamushi"],
+      notes: [
+        "Rewrote global human memory",
+        "Deduced Mamushi's eye-contact counter to her Senrigan (Ch. 31)",
+        "Survived Mamushi's 200-clone assault on Konoha with Daemon's protection (Ch. 28–34)",
+      ],
     },
   ],
 
@@ -309,9 +359,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 94,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/e/e7/Sage_Mode_Koji.png",
       description:
-        "Awakens Shibai Ōtsutsuki's Shinjutsu 'Ten Directions' (Jippō / Prescience) during his near-death clash with Isshiki. Foresees every possible future catastrophe and mentors Boruto across timelines to teach him techniques he would only invent years later.",
+        "Awakened Shibai Ōtsutsuki's Shinjutsu 'Ten Directions' (Prescience) and mentored Boruto during the timeskip. Coordinates Konoha's Shinju defense alongside Shikamaru, though Boruto's trust fractures after Koji conceals Yodo's death (Ch. 21) and advocates letting Lord Kobu die during Mamushi's raid (Ch. 31). After Amado tampers with his foresight (Ch. 36) and Hidari acts outside every predicted future, Koji reaches out directly to Kawaki in Chapter 39 to prepare for Momoshiki's takeover.",
       powerContext: "Ten Directions future-sight Shinjutsu, Toad surveillance network, Sage Mode.",
-      notes: ["Awakened Ten Directions Shinjutsu", "Mentored Boruto during the timeskip", "Guides Boruto against the Shinju"],
+      notes: [
+        "Mentored Boruto and coordinated Shikamaru's Shinju countermeasures",
+        "Foresight disrupted by Amado and shifting timelines (Ch. 36–39)",
+        "Recruited Kawaki as a contingency against Momoshiki taking over Boruto (Ch. 39)",
+      ],
     },
   ],
 
@@ -385,9 +439,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 79,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/a/a5/Sakura_Part_III.png",
       description:
-        "Releases the Strength of a Hundred Seal she spent three years storing, standing beside Naruto and Sasuke against Kaguya, and later heads Konoha Hospital in the Boruto / Two Blue Vortex era.",
+        "Releases the Strength of a Hundred Seal she spent three years storing, standing beside Naruto and Sasuke against Kaguya. Heads Konoha Hospital through the Two Blue Vortex era, overseeing Moegi Kazamatsuri's recovery after her revival from the Divine Tree (Ch. 25).",
       powerContext: "Byakugō regeneration, Katsuyu summoning, Head of Konoha Medical Corps.",
-      notes: ["Strength of a Hundred Seal", "Head of Konoha Hospital", "Mother of Sarada Uchiha"],
+      notes: [
+        "Strength of a Hundred Seal",
+        "Head of Konoha Hospital; treated revived Moegi (Ch. 25)",
+        "Mother of Sarada Uchiha",
+      ],
     },
   ],
 
@@ -418,9 +476,13 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 87,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/1/1b/Gaara_Part_III.png",
       description:
-        "Protects Sunagakure and his adoptive son Shinki during Matsuri and the Claw Grimes' invasion of the Hidden Sand, before Shinki seals Gaara to save his life.",
+        "Defends Sunagakure alongside Shinki during Matsuri and the Claw Grimes' raid before Shinki seals Gaara in Iron Sand to save his life. After Team 7 and Sunagakure defeat Ryū and revive Shinki in Chapter 25, Gaara is confirmed safe though still recovering unconscious from the sealing jutsu.",
       powerContext: "Refined Magnet Release sand, decades of Kage-level command experience.",
-      notes: ["Adoptive father to Shinki", "Reconciled with Shukaku", "Protected by Shinki's Iron Sand seal"],
+      notes: [
+        "Adoptive father to Shinki; reconciled with Shukaku",
+        "Protected by Shinki's Iron Sand seal during the Sunagakure raid",
+        "Confirmed safe but still unconscious after Shinki's revival (Ch. 25)",
+      ],
     },
   ],
 

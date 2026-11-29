@@ -36,6 +36,8 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       "Direct incarnation of the Ten-Tails' core consciousness",
       "Capable of firing compressed Tailed Beast Balls directly from his Rinnegan gaze",
       "Immense regeneration and Claw Mark spatial travel",
+      "Neutralized Boruto's Rasengan Uzuhiko in the Land of Wind and deduced Naruto Uzumaki is still alive after clashing with Kawaki (Ch. 22–24)",
+      "Studies human concepts of love and predatory evolution in Konoha before rushing back to the Shinju hideout upon sensing Boruto and Sarada's intrusion (Ch. 39)",
     ],
     personal: {
       species: "Divine Tree (Shinju)",
@@ -79,6 +81,8 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     uniqueTraits: [
       "Evolved from the Divine Tree that assimilated Sasuke Uchiha",
       "Inherits Sasuke's chakra signature and Chidori, yet lacks the Sharingan precognition",
+      "Restored by Jura after his initial defeat by Boruto and uses body-wide Claw Marks for Kamui-like evasion against Code (Ch. 38)",
+      "Unexpectedly intervened in the Shinju hideout to stop Code from gouging out Sarada's eyes, defying every future Kashin Koji foresaw (Ch. 38–39)",
     ],
     personal: {
       species: "Divine Tree (Shinju)",
@@ -119,6 +123,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     uniqueTraits: [
       "Sentient Divine Tree evolved from Moegi Kazamatsuri's absorbed chakra",
       "Targets Konohamaru Sarutobi due to Moegi's lingering emotional memories",
+      "Clashed with Konohamaru in the Land of Wind before being cut down by Boruto, yielding the Thorn Soul Bulb that revived Moegi (Ch. 20–25)",
     ],
     personal: {
       species: "Divine Tree (Shinju)",
@@ -157,6 +162,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     uniqueTraits: [
       "Born from the Thorn Soul Bulb created when Shinki sealed Gaara and was assimilated in Sunagakure",
       "Combines Shinki's Magnet Release Iron Sand with Ten-Tails Rinnegan and Claw Marks",
+      "Battled Team 7 and Sunagakure shinobi in the Land of Wind, claiming Yodo's life before being obliterated by Sarada's Mangekyō Sharingan, yielding the Thorn Soul Bulb that restored Shinki (Ch. 19–25)",
     ],
     personal: {
       species: "Divine Tree (Shinju)",
@@ -196,6 +202,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     uniqueTraits: [
       "Evolved from Bug after he was devoured by a Claw Grime in Kara's hideout",
       "Target of obsession is Eida (Ada); capable of autonomous body division",
+      "Invaded Konohagakure ahead of schedule with up to 200 chakra-masked clones to force Eida to expose herself via Senrigan before being overcome by Konoha's forces and Boruto (Ch. 28–34)",
     ],
     personal: {
       species: "Divine Tree (Shinju)",
@@ -239,6 +246,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       "Transplanted with the DNA of Shibai Ōtsutsuki by Amado",
       "Senrigan can observe any event currently happening anywhere in the world or dimensions, and any event in the past up to her birth",
       "Omnipotence rewrote the memories of humanity, swapping Boruto Uzumaki and Kawaki's lives",
+      "Deduced that Mamushi could trace her location whenever she observed him through the Senrigan, surviving his 200-clone assault on Konoha with Daemon's protection (Ch. 28–34)",
     ],
     personal: {
       sex: "Female",
@@ -280,6 +288,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     uniqueTraits: [
       "Instantly and automatically reflects any attack or killing intent back onto the attacker when his palms touch another person",
       "Surpasses Jigen and Limitless Code in raw hand-to-hand speed and physical force",
+      "Unleashed at full strength by Shikamaru to defend Eida during Mamushi's 200-clone invasion of Konohagakure (Ch. 31–33)",
     ],
     personal: {
       sex: "Male",
@@ -379,6 +388,9 @@ export const TBV_CHARACTER_UPDATES: Record<
       "Trained for two years by Sasuke Uchiha and subsequently by Kashin Koji using Ten Directions foresight",
       "Channels the planetary rotation of the Earth itself into Rasengan Uzuhiko for permanent equilibrium disruption",
       "Teleports across dimensions and battlefields via custom metal badges marked with Flying Thunder God formulae",
+      "Slew Matsuri in the Land of Wind and clashed 1-on-1 with Jura before escaping with Kawaki (Ch. 21–24)",
+      "Struck a desperate pact with Momoshiki (promising his body once Jura falls) and consciously reactivated Karma with an upgraded katana during Mamushi's Konoha invasion (Ch. 25–34)",
+      "Stormed the Shinju hideout to rescue Sarada from Code and Hidari, slashing Code's face and landing Uzuhiko before teleporting out ahead of Jura (Ch. 38–39)",
     ],
     extraTools: ["Sasuke's Kusanagi Sword", "Flying Thunder God Metal Badges", "Sasuke's Cloak"],
     ageUpdate: { "Academy Graduate": "11", "Part I": "12", "Two Blue Vortex": "15" },
@@ -399,6 +411,8 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraTraits: [
       "Full vessel of Isshiki Ōtsutsuki's genetic data and Kokugan dōjutsu",
       "Sealed Naruto Uzumaki and Hinata Hyūga inside the timeless Daikokuten dimension to protect Naruto from the Ōtsutsuki",
+      "Intervened in the Land of Wind to battle Jura and cover Team 7's escape, then fought alongside Konoha against Mamushi's clone swarm (Ch. 23–34)",
+      "Visited Naruto and Hinata inside Daikokuten to apologize without releasing them, vowed to protect Himawari, and was tapped by Kashin Koji to stop Momoshiki if he seizes Boruto (Ch. 38–39)",
     ],
     ageUpdate: { "Part I": "14", "Two Blue Vortex": "17" },
     rankUpdate: { "Two Blue Vortex": "Kage" },
@@ -417,6 +431,8 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraTraits: [
       "Immune to Eida's Omnipotence rewrite alongside Sumire Kakei",
       "Awakened the Mangekyō Sharingan out of fierce resolve to save Boruto Uzumaki from global persecution",
+      "Obliterated the Shinju Ryū single-handedly in the Land of Wind after Yodo's death and confessed her feelings for Boruto to Sumire (Ch. 20–25)",
+      "Fought Mamushi's clones alongside Delta as Mangekyō vision blur began, then survived Code's abduction to the Shinju hideout until Hidari spared her eyes and Boruto rescued her (Ch. 31–39)",
     ],
     ageUpdate: { "Part I": "12", "Two Blue Vortex": "15" },
     rankUpdate: { "Part I": "Genin", "Two Blue Vortex": "Jōnin" },
@@ -434,6 +450,7 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraTraits: [
       "Reincarnated host of Kurama (Nine-Tails), with higher chakra affinity than any prior jinchūriki due to her Uzumaki and Hyūga lineage",
       "Can heal fatal injuries on others (such as Inojin Yamanaka) and clash directly with Jura's Tailed Beast Balls",
+      "Trains with Kurama to master her nature as a chakra incarnation, fought Mamushi's clones with Team 10, and stood by her faith in Boruto during tense talks with Kawaki (Ch. 25–39)",
     ],
     ageUpdate: { "Part I": "10", "Two Blue Vortex": "13" },
     rankUpdate: { "Two Blue Vortex": "Jōnin" },
@@ -450,6 +467,8 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraTraits: [
       "Genetic clone of Jiraiya created by Amado Sanzu",
       "Awakened Shibai Ōtsutsuki's Shinjutsu 'Ten Directions' (Jippō) during his near-death battle with Isshiki, allowing him to perceive all possible future timelines",
+      "Strained Boruto's trust by concealing Yodo's death and urging Lord Kobu's death during Mamushi's raid (Ch. 21, 31)",
+      "After Amado disrupted his foresight and Hidari diverged from all foreseen futures, reached out directly to Kawaki as a safeguard against Momoshiki taking over Boruto (Ch. 36–39)",
     ],
     rankUpdate: { "Two Blue Vortex": "Kage" },
   },
@@ -463,6 +482,7 @@ export const TBV_CHARACTER_UPDATES: Record<
     extraTraits: [
       "Had his combat limiters removed by Amado, pushing his base power past Jigen",
       "Inadvertently triggered the evolution of the Ten-Tails into the sentient Divine Trees (Jura, Hidari, Matsuri, Ryū, Mamushi)",
+      "Exposed Boruto's teleportation-marker trap and abducted Sarada Uchiha to the Shinju hideout, where he clashed with Hidari and Sarada before Boruto slashed his face and hit him with Uzuhiko (Ch. 36–39)",
     ],
     rankUpdate: { "Two Blue Vortex": "Kage" },
   },
@@ -474,6 +494,10 @@ export const TBV_CHARACTER_UPDATES: Record<
       "Wind Release: Breakthrough",
     ],
     extraClassifications: ["Sage", "Two Blue Vortex"],
+    extraTraits: [
+      "Fought alongside Team 7 and Sunagakure shinobi against Ryū in the Land of Wind, guarding Sarada and helping secure Shinki's Thorn Soul Bulb (Ch. 19–22)",
+      "Later stood firm under Lord Kobu's political interrogation in Konoha, refusing to betray Shikamaru (Ch. 39)",
+    ],
     ageUpdate: { "Part I": "12", "Two Blue Vortex": "15" },
     rankUpdate: { "Two Blue Vortex": "Jōnin" },
   },
