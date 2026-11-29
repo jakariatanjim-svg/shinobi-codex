@@ -113,7 +113,7 @@ export function Dashboard({
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Every character, clan, village, team, kekkei genkai and tailed beast from the Naruto & Boruto canon — streamed
               live from the Dattebayo archive and illustrated with official anime and manga artwork. Browse by category, drill
-              into bloodlines, and compare chakra signatures side by side.
+              into bloodlines, and trace era-by-era timelines across the series.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <button
@@ -279,7 +279,7 @@ export function Dashboard({
           <div className="flex items-center justify-between">
             <h3 className="font-display text-lg font-bold uppercase tracking-[0.18em] text-white">Largest bloodlines</h3>
             <button type="button" onClick={() => actions.go("clans")} className="chip chip-button">
-              Compare
+              All clans
             </button>
           </div>
           <p className="mt-1 text-[0.72rem] text-slate-500">

@@ -10,7 +10,6 @@ export type ViewId =
   | "teams"
   | "akatsuki"
   | "kara"
-  | "compare"
   | "versions";
 
 export interface ViewMeta {
@@ -30,7 +29,6 @@ export const VIEWS: ViewMeta[] = [
   { id: "teams", label: "Teams", kanji: "班", blurb: "Squad rosters" },
   { id: "akatsuki", label: "Akatsuki", kanji: "暁", blurb: "The crimson dawn" },
   { id: "kara", label: "Kara", kanji: "殻", blurb: "The inner shell" },
-  { id: "compare", label: "Compare", kanji: "較", blurb: "Head-to-head chakra analysis" },
   { id: "versions", label: "Versions", kanji: "版", blurb: "Era timeline explorer per character" },
 ];
 

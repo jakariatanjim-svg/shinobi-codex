@@ -14,7 +14,7 @@
 
 **Shinobi Codex** is a fan-made interactive databook covering the entire Naruto universe — from the Academy days of Part I and the Fourth Shinobi World War to the *Boruto: Two Blue Vortex* era.
 
-Browse every recorded character, explore clans and hidden villages, trace era-by-era character timelines, inspect official databook stats, and compare shinobi side by side — all directly in your browser.
+Browse every recorded character, explore clans and hidden villages, trace era-by-era character timelines, and inspect official databook stats — all directly in your browser.
 
 ---
 
@@ -26,7 +26,6 @@ Browse every recorded character, explore clans and hidden villages, trace era-by
 - **Era Timelines** — Track how characters evolve from their earliest appearances to their peak forms, with era-matched visuals, notes, and power growth.
 - **Official Databook Stats & Chakra Index** — View printed stats from the official Shueisha Naruto databooks (*Rin no Sho*, *Sha no Sho*, and *Tō no Sho*) where available, alongside a unified Chakra Index.
 - **Clans, Villages & Factions** — Browse clan leaderboards, hidden village strength reports, bloodline limits (kekkei genkai), squad rosters, tailed beasts, Akatsuki, and Kara & Shinju.
-- **Side-by-Side Comparison** — Compare any two shinobi head to head across power metrics, abilities, and profiles.
 - **Fast Repeat Visits & Offline Access** — After loading once, the databook stays saved locally in your browser so later visits open immediately and remain browsable even when offline.
 
 ---
