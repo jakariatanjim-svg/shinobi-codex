@@ -97,7 +97,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     images: [
       "https://static.wikia.nocookie.net/naruto/images/d/d4/Matsuri_Chapter18_Fullbody.png",
       "https://static.wikia.nocookie.net/naruto/images/0/0e/Matsuri.png",
-      "https://static.wikia.nocookie.net/naruto/images/2/24/Jura%27s_Wood_Release.png",
+      "https://static.wikia.nocookie.net/naruto/images/b/b4/Boruto_Attacks_Matsuri.png",
     ],
     debut: {
       manga: "Boruto: Two Blue Vortex Chapter 4",
@@ -287,7 +287,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     name: "Shibai Ōtsutsuki",
     images: [
       "https://static.wikia.nocookie.net/naruto/images/f/fd/Shibai_%C5%8Ctsutsuki.png",
-      "https://static.wikia.nocookie.net/naruto/images/4/4b/Ada_Using_Omnipotence.png",
     ],
     debut: {
       manga: "Boruto Chapter 75",

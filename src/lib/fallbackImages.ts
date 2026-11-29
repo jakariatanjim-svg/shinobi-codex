@@ -18,7 +18,7 @@ export const EXTRA_IMAGES: Record<string, string[]> = {
   ],
   "Sasuke Uchiha": [
     "https://static.wikia.nocookie.net/naruto/images/b/b7/Sasuke_Part_3.png",
-    "https://static.wikia.nocookie.net/naruto/images/2/21/Sasuke_Part_1.png",
+    "https://static.wikia.nocookie.net/naruto/images/7/79/Eternal_Mangeky%C5%8D_Armoured_Susanoo.png",
     "https://static.wikia.nocookie.net/naruto/images/1/13/Sasuke_Part_2.png",
     "https://static.wikia.nocookie.net/naruto/images/5/51/Sasuke_Part_I.png",
   ],
@@ -53,22 +53,24 @@ export const EXTRA_IMAGES: Record<string, string[]> = {
   ],
   "Isshiki Ōtsutsuki": [
     "https://static.wikia.nocookie.net/naruto/images/2/21/Isshiki.png",
-    "https://static.wikia.nocookie.net/naruto/images/4/4e/Baryon_Mode.png",
+    "https://static.wikia.nocookie.net/naruto/images/6/65/Isshiki%27s_Teleporting_Rift.png",
   ],
   "Momoshiki Ōtsutsuki": [
     "https://static.wikia.nocookie.net/naruto/images/8/89/Momoshiki_%C5%8Ctsutsuki.png",
-    "https://static.wikia.nocookie.net/naruto/images/8/8c/Rasengan_Uzuhiko.png",
+    "https://static.wikia.nocookie.net/naruto/images/d/d1/Momoshiki.png",
   ],
   Mitsuki: ["https://static.wikia.nocookie.net/naruto/images/5/5c/Mitsuki.png"],
   "Kakashi Hatake": [
+    "https://static.wikia.nocookie.net/naruto/images/2/25/Kakashi_Part_III.png",
+    "https://static.wikia.nocookie.net/naruto/images/4/42/HokageKakashi.png",
     "https://static.wikia.nocookie.net/naruto/images/2/27/Kakashi_Hatake.png",
-    "https://static.wikia.nocookie.net/naruto/images/7/75/Eight_Man_Squad.png",
-    "https://static.wikia.nocookie.net/naruto/images/6/67/Allied_Forces_Jutsu.png",
+    "https://static.wikia.nocookie.net/naruto/images/2/22/Kakashi_ANBU_uniform.png",
+    "https://static.wikia.nocookie.net/naruto/images/3/3c/Kakashi_Hatake_full_%28Younger%29.png",
   ],
   "Sakura Haruno": [
     "https://static.wikia.nocookie.net/naruto/images/a/a5/Sakura_Part_III.png",
+    "https://static.wikia.nocookie.net/naruto/images/b/ba/Sakurap2.png",
     "https://static.wikia.nocookie.net/naruto/images/6/64/Sakura_Part_1.png",
-    "https://static.wikia.nocookie.net/naruto/images/3/30/Sakura_Part_I.png",
     "https://static.wikia.nocookie.net/naruto/images/e/e5/Tsunade%26Sakura_Byakugo_no_In.png",
   ],
   Jiraiya: [
