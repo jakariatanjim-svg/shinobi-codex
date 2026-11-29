@@ -91,7 +91,7 @@ function cleanOptionalList(values: string[] | undefined): string[] | undefined {
 function cleanRecordFields<T extends Personal | RankInfo>(record: T): T | undefined {
   let changed = false;
   const out: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(record as Record<string, unknown>)) {
+  for (const [key, value] of Object.entries(record)) {
     if (typeof value === "string") {
       const cleaned = cleanStringValue(value, false);
       if (cleaned == null || cleaned.length === 0) {
@@ -101,11 +101,14 @@ function cleanRecordFields<T extends Personal | RankInfo>(record: T): T | undefi
         out[key] = cleaned;
       }
     } else if (Array.isArray(value)) {
-      const list = cleanStringList(value.filter((item): item is string => typeof item === "string"));
-      if (list.length === 0 || list.length !== value.length) {
-        changed = true; // the array held artifacts — drop or replace the field
+      const source = value.filter((item): item is string => typeof item === "string");
+      const list = cleanStringList(source);
+      if (list.length > 0) {
+        if (!sameList(list, source)) changed = true; // SMW values were recovered inside the array
+        out[key] = list;
+      } else {
+        changed = true; // the whole array was artifacts — drop the field
       }
-      if (list.length > 0) out[key] = list;
     } else {
       out[key] = value;
     }
@@ -145,4 +148,219 @@ export function sanitizeCharacter(character: Character): Character {
   }
 
   return { ...character, jutsu, natureType, uniqueTraits, tools, personal, rank };
+}
+
+/* ------------------------------------------------------------------ */
+/* Curated jutsu restoration                                          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Canonical jutsu lists for characters whose scraped jutsu list was nothing
+ * but artifacts — the sanitizer empties those lists, and these replacements
+ * restore what Narutopedia actually documents (names verified against the
+ * Narutopedia infoboxes). Entries marked "(Anime only)" follow the wiki's
+ * own labelling, matching how the rest of the dataset annotates such values.
+ *
+ * A fix only applies while the API list is empty, so real scraped data wins
+ * if the upstream scraper ever improves. Deliberately exhaustive only for
+ * characters the scraper left with no usable jutsu at all.
+ */
+export const API_JUTSU_FIXES: Record<string, string[]> = {
+  "Black Zetsu": [
+    "All-Killing Ash Bones",
+    "Black Receiver",
+    "Chakra Transfer Technique",
+    "Event Recording",
+    "Hiding in Surface Technique",
+    "Hiding with Camouflage Technique (Anime only)",
+    "Kamui",
+    "Mayfly",
+    "Possession",
+    "Projection Technique",
+    "Sea of Trees Erosion",
+    "Sensing Technique",
+    "Spore Technique",
+    "Temporary Paralysis Technique",
+    "Yomotsu Hirasaka",
+  ],
+  "Demonic Statue of the Outer Path": [
+    "Black Receiver",
+    "Demonic Statue Chains",
+    "Sealing Technique: Phantom Dragons Nine Consuming Seals",
+  ],
+  // Five Kage & village leaders
+  "Mei Terumī": [
+    "Boil Release: Skilled Mist Technique",
+    "Hiding in Mist Technique",
+    "Lava Release: Melting Apparition Technique",
+    "Lightning Water Dragon Bullet",
+    "Water Release: Water Bullet Technique",
+    "Water Release: Water Dragon Bullet Technique",
+    "Water Release: Water Formation Pillar",
+  ],
+  Ōnoki: [
+    "Akuta (Anime only)",
+    "Dust Release: Detachment of the Primitive World Technique",
+    "Earth Release: Added-Weight Rock Technique",
+    "Earth Release: Fist Rock Technique",
+    "Earth Release: Golem Technique",
+    "Earth Release: Light-Weight Rock Technique",
+    "Earth Release: Moving Earth Core",
+    "Earth Release: Ultra-Added-Weight Rock Technique",
+    "Earth Release: Ultralight-Weight Rock Technique",
+    "Rock Clone Technique",
+  ],
+  Akatsuchi: ["Earth Release: Golem Technique"],
+  Kitsuchi: ["Earth Release: Opening Earth Rising Excavation"],
+  Mabui: ["Heavenly Transfer Technique"],
+  // Akatsuki
+  Kakuzu: [
+    "Earth Grudge Fear",
+    "Earth Release: Earth Spear",
+    "Fire Release: Intelligent Hard Work",
+    "Lightning Release: False Darkness",
+    "Strange Mask Exploding Flame",
+    "Water Clone Technique (Anime only)",
+    "Water Release: Hiding in Water Technique (Anime only)",
+    "Water Release: Water Formation Wall (Anime only)",
+    "Wind Release: Pressure Damage",
+  ],
+  // Hyūga clan
+  "Hanabi Hyūga": [
+    "Eight Trigrams Palms Revolving Heaven (Anime only)",
+    "Eight Trigrams Vacuum Palm (Anime only)",
+    "Gentle Fist",
+    "Palm Bottom (Anime only)",
+  ],
+  "Neji Hyūga": [
+    "Eight Trigrams One Hundred Twenty-Eight Palms (Anime only)",
+    "Eight Trigrams Palms Revolving Heaven",
+    "Eight Trigrams Sixty-Four Palms",
+    "Eight Trigrams Vacuum Palm",
+    "Eight Trigrams Vacuum Wall Palm",
+    "Gentle Fist",
+  ],
+  "Hiashi Hyūga": [
+    "Eight Trigrams Palms Revolving Heaven",
+    "Eight Trigrams Vacuum Wall Palm",
+    "Gentle Fist",
+  ],
+  "Hizashi Hyūga": ["Gentle Fist"],
+  // Sound Four & Otogakure
+  Kimimaro: [
+    "Dance of the Camellia",
+    "Dance of the Clematis: Flower",
+    "Dance of the Clematis: Vine",
+    "Dance of the Larch",
+    "Dance of the Seedling Ferns",
+    "Dance of the Willow",
+    "Ten-Finger Drilling Bullets",
+  ],
+  Kidōmaru: [
+    "Armour of Sticky Gold",
+    "Barrier Method Formation",
+    "Combination Transformation",
+    "Four Black Fogs Formation",
+    "Four Violet Flames Formation",
+    "Rain of Spiders",
+    "Sound Four's Cursed Seals",
+    "Sound Four: Summoning: Four Beasts Encirclement Formation (Anime only)",
+    "Space–Time Technique Formula: Underworld Turnover (Anime only)",
+    "Spider Bind",
+    "Spider Cocoon",
+    "Spider Sticking Spit",
+    "Spider Sticky Gold",
+    "Spider War Bow: Terrible Split",
+    "Spider Web Area",
+    "Spider Web Flower",
+    "Spider Web Unrolling",
+    "Summoning Technique (Kyodaigumo)",
+  ],
+  Jirōbō: [
+    "Arhat Fist",
+    "Barrier Method Formation",
+    "Combination Transformation",
+    "Earth Release Barrier: Earth Prison Dome of Magnificent Nothingness",
+    "Earth Release: Earth Mausoleum Dumpling",
+    "Earth Release: Earth Shore Return",
+    "Earth Release: Hiding Like a Mole Technique",
+    "Four Black Fogs Formation",
+    "Four Violet Flames Formation",
+    "Sound Four's Cursed Seals",
+    "Sound Four: Summoning: Four Beasts Encirclement Formation (Anime only)",
+    "Space–Time Technique Formula: Underworld Turnover (Anime only)",
+    "Summoning Technique (Earth Prison Golem) (Anime only)",
+  ],
+  "Sakon and Ukon": [
+    "Attack of the Twin Demons",
+    "Barrier Method Formation",
+    "Combination Transformation",
+    "Dark Sealing Method",
+    "Four Black Fogs Formation",
+    "Four Violet Flames Formation",
+    "Multiple Connected Feet",
+    "Multiple Connected Fists",
+    "Multiple Connected Whirlwinds (Anime only)",
+    "Parasite Demon Demolition Technique",
+    "Sound Four's Cursed Seals",
+    "Sound Four: Summoning: Four Beasts Encirclement Formation (Anime only)",
+    "Space–Time Technique Formula: Underworld Turnover (Anime only)",
+    "Summoning Technique",
+    "Summoning: Rashōmon",
+    "Summoning: Triple Rashōmon (Anime only)",
+  ],
+  "Zaku Abumi": [
+    "Decapitating Airwaves",
+    "Extreme Decapitating Airwaves",
+  ],
+  Guren: [
+    "Crystal Release: Crystal Encampment Wall",
+    "Crystal Release: Jade Crystal Blade",
+    "Crystal Release: Tearing Crystal Falling Dragon",
+  ],
+  // Konoha shinobi & affiliates
+  "Kurenai Yūhi": ["Demonic Illusion: Tree Binding Death"],
+  "Fugaku Uchiha": [
+    "Fire Release: Great Fireball Technique",
+    "Genjutsu: Sharingan",
+  ],
+  "Rin Nohara": ["Mystical Palm Technique"],
+  "Kushina Uzumaki": [
+    "Adamantine Sealing Chains",
+    "Eight Trigrams Sealing Style",
+    "Four Symbols Seal",
+  ],
+  "Dan Katō": ["Spirit Transformation Technique"],
+  "Shikaku Nara": [
+    "Shadow Imitation Technique",
+    "Shadow–Neck Binding Technique",
+  ],
+  "Might Duy": ["Eight Gates"],
+  "Chōchō Akimichi": [
+    "Human Bullet Tank",
+    "Multi-Size Technique",
+    "Partial Multi-Size Technique",
+  ],
+  Pakura: ["Scorch Release: Extremely Steaming Murder"],
+  Rōshi: ["Lava Release: Quicklime Congealing Technique"],
+  // Tailed beasts
+  Kurama: [
+    "Chakra Arms",
+    "Chakra Transfer Technique",
+    "Tailed Beast Ball",
+  ],
+  Gyūki: [
+    "Chakra Arms",
+    "Tailed Beast Ball",
+  ],
+};
+
+/**
+ * Restores a curated jutsu list for characters the scraper left with no real
+ * jutsu. Only fills empty lists — genuine scraped data always wins.
+ */
+export function applyApiJutsuFix(character: Character): Character {
+  const fix = API_JUTSU_FIXES[character.name];
+  if (!fix || (character.jutsu?.length ?? 0) > 0) return character;
+  return { ...character, jutsu: fix };
 }
