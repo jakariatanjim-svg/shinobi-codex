@@ -26,7 +26,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     jutsu: [
       "Tailed Beast Ball",
       "Eye Tailed Beast Ball",
-      "Wood Release: Wood Style Jutsu",
+      "Wood Release",
       "Claw Marks (Shinjutsu)",
       "Six Paths Levitation",
       "Divine Tree Assimilation",
@@ -46,10 +46,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       classification: ["S-rank", "Sage", "Sensor Type", "Two Blue Vortex"],
       affiliation: ["Shinju", "Kara"],
       occupation: ["Leader of the Sentient Divine Trees"],
-      titles: ["十羅", "Incarnation of the Ten-Tails", " Sovereign of the Shinju"],
-    },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
+      titles: ["十羅", "Incarnation of the Ten-Tails", "Sovereign of the Shinju"],
     },
   },
   {
@@ -93,9 +90,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       affiliation: ["Shinju", "Konohagakure"],
       titles: ["左", "Sasuke Shinju Clone", "Divine Tree Hidari"],
     },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
-    },
   },
   {
     id: 90003,
@@ -133,9 +127,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       affiliation: ["Shinju"],
       titles: ["祭", "Moegi Shinju Clone", "Divine Tree Matsuri"],
     },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
-    },
   },
   {
     id: 90004,
@@ -172,9 +163,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       affiliation: ["Shinju", "Sunagakure"],
       titles: ["粒", "Iron Sand Shinju", "Shinki Shinju Clone"],
     },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
-    },
   },
   {
     id: 90005,
@@ -193,8 +181,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       "Genetic / Chakra Template": "Bug",
     },
     jutsu: [
-      "Division",
-      "Shinju Self-Division",
+      "Division (Shinju Self-Division)",
       "Claw Marks (Shinjutsu)",
       "Wood Release: Subterranean Roots",
       "Rinnegan Shared Vision",
@@ -212,9 +199,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       classification: ["S-rank", "Two Blue Vortex"],
       affiliation: ["Shinju", "Kara"],
       titles: ["マムシ", "Divine Tree Mamushi"],
-    },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
     },
   },
   {
@@ -239,7 +223,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     },
     jutsu: [
       "Omnipotence (Shinjutsu)",
-      "SenriganClairvoyance (Past & Present Projection)",
+      "Senrigan Clairvoyance (Past & Present Projection)",
       "Universal Infatuation Charm",
       "Levitation",
     ],
@@ -258,9 +242,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       affiliation: ["Kara", "Konohagakure"],
       partner: ["Daemon", "Code"],
       titles: ["エイダ", "All-Knowing Cyborg", "Wielder of Omnipotence"],
-    },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
     },
   },
   {
@@ -299,9 +280,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       affiliation: ["Kara", "Konohagakure"],
       partner: ["Eida"],
       titles: ["デイモン", "Guardian of Eida", "Shinjutsu Reflector"],
-    },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
     },
   },
   {
@@ -345,9 +323,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       classification: ["Sage", "S-rank", "Two Blue Vortex"],
       affiliation: ["Ōtsutsuki Clan"],
       titles: ["大筒木シバイ", "God of the Ōtsutsuki", "Progenitor of Shinjutsu"],
-    },
-    rank: {
-      ninjaRank: { "Two Blue Vortex": "Kage" },
     },
   },
   {
@@ -558,7 +533,7 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
       "Sasuke's Cloak",
     ],
     ageUpdate: { "Academy Graduate": "11", "Part I": "12", "Two Blue Vortex": "15" },
-    rankUpdate: { "Part I": "Genin", "Two Blue Vortex": "Kage" },
+    rankUpdate: { "Part I": "Genin", "Two Blue Vortex": "Missing-nin" },
     titlesUpdate: ["うずまきボルト", "Shadow Defender of Konoha", "Wielder of Rasengan Uzuhiko"],
   },
   Kawaki: {
@@ -581,7 +556,6 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
       "Visited Naruto and Hinata inside Daikokuten to apologize without releasing them, vowed to protect Himawari, and was tapped by Kashin Koji to stop Momoshiki if he seizes Boruto (Ch. 38–39)",
     ],
     ageUpdate: { "Part I": "14", "Two Blue Vortex": "17" },
-    rankUpdate: { "Two Blue Vortex": "Kage" },
   },
   "Sarada Uchiha": {
     extraJutsu: [
@@ -601,7 +575,7 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
       "Destroyed dozens of Mamushi's clones alongside Delta as severe Mangekyō vision blur began, then survived Code's abduction to the Shinju hideout until Hidari spared her eyes and Boruto rescued her (Ch. 31–39)",
     ],
     ageUpdate: { "Part I": "12", "Two Blue Vortex": "15" },
-    rankUpdate: { "Part I": "Genin", "Two Blue Vortex": "Jōnin" },
+    rankUpdate: { "Part I": "Genin", "Two Blue Vortex": "Genin" },
   },
   "Himawari Uzumaki": {
     extraJutsu: [
@@ -619,7 +593,7 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
       "Trains with Kurama to master her nature as a chakra incarnation, fought Mamushi's clones with Team 10, and stood by her faith in Boruto during tense talks with Kawaki (Ch. 25–39)",
     ],
     ageUpdate: { "Part I": "10", "Two Blue Vortex": "13" },
-    rankUpdate: { "Two Blue Vortex": "Jōnin" },
+    rankUpdate: { "Two Blue Vortex": "Academy Student" },
   },
   "Koji Kashin": {
     extraJutsu: [
@@ -636,7 +610,6 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
       "Strained Boruto's trust by concealing Yodo's death and urging Lord Kobu's death during Mamushi's raid (Ch. 21, 31)",
       "After Amado disrupted his foresight and Hidari diverged from all foreseen futures, reached out directly to Kawaki as a safeguard against Momoshiki taking over Boruto (Ch. 36–39)",
     ],
-    rankUpdate: { "Two Blue Vortex": "Kage" },
     statusUpdate: "Alive",
   },
   Code: {
@@ -651,7 +624,6 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
       "Inadvertently triggered the evolution of the Ten-Tails into the sentient Divine Trees (Jura, Hidari, Matsuri, Ryū, Mamushi)",
       "Exposed Boruto's teleportation-marker trap and abducted Sarada Uchiha to the Shinju hideout, where he clashed with Hidari and Sarada before Boruto slashed his face and hit him with Uzuhiko (Ch. 36–39)",
     ],
-    rankUpdate: { "Two Blue Vortex": "Kage" },
   },
   Mitsuki: {
     extraJutsu: [
@@ -666,7 +638,7 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
       "Later stood firm under Lord Kobu's political interrogation in Konoha, refusing to betray Shikamaru (Ch. 39)",
     ],
     ageUpdate: { "Part I": "12", "Two Blue Vortex": "15" },
-    rankUpdate: { "Two Blue Vortex": "Jōnin" },
+    rankUpdate: { "Two Blue Vortex": "Genin" },
   },
   "Naruto Uzumaki": {
     statusUpdate: "Incapacitated",
