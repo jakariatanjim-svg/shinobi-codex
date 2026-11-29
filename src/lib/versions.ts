@@ -133,7 +133,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerContext: "Mastered kenjutsu and single-eye Eternal Mangekyō; passed his Kusanagi sword to Boruto.",
       notes: [
         "Trained Boruto for 1+ year",
-        "Slashed Code's Rinnegan",
+        "Slashed Code's left eye while defending Boruto",
         "Still trapped in a Divine Tree through TBV Chapter 39 while Hidari remains active",
       ],
     },
