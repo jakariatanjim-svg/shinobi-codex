@@ -349,7 +349,15 @@ export function CharacterDetail({
                   </Pill>
                 ))}
                 {character.personal?.status && (
-                  <Pill color={character.personal.status.toLowerCase().includes("deceas") ? "#ff4d5e" : "#6fd3ff"}>
+                  <Pill
+                    color={
+                      character.personal.status.toLowerCase().includes("deceas")
+                        ? "#ff4d5e"
+                        : character.personal.status.toLowerCase().includes("incapacitat")
+                          ? "#ffb347"
+                          : "#6fd3ff"
+                    }
+                  >
                     {character.personal.status}
                   </Pill>
                 )}

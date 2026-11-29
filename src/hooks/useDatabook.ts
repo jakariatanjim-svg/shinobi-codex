@@ -153,6 +153,9 @@ export function useDatabook(): Databook {
       if (update.titlesUpdate) {
         personal.titles = uniq([...(personal.titles ?? []), ...update.titlesUpdate]);
       }
+      if (update.statusUpdate) {
+        personal.status = update.statusUpdate;
+      }
 
       const rank = { ...(char.rank ?? {}) };
       if (update.rankUpdate) {
@@ -273,10 +276,26 @@ export function useDatabook(): Databook {
       })
       .sort((a, b) => b.members.length - a.members.length);
 
+    // Apply Two Blue Vortex status updates to tailed beasts (e.g. Kurama reincarnated in Himawari)
+    const enrichedBeasts = data.tailedBeasts.map((beast) => {
+      const update = TBV_CHARACTER_UPDATES[beast.name];
+      if (!update?.statusUpdate) return beast;
+      return {
+        ...beast,
+        personal: { ...(beast.personal ?? {}), status: update.statusUpdate },
+      };
+    });
+
     // Enrich Kara / Shinju roster with Two Blue Vortex operatives
     const karaIds = new Set(data.kara.map((k) => k.name.toLowerCase()));
     const enrichedKara = [
-      ...data.kara.map((member) => byName.get(member.name.toLowerCase()) ?? member),
+      ...data.kara.map((member) => {
+        const matched = byName.get(member.name.toLowerCase());
+        if (matched) return matched;
+        const update = TBV_CHARACTER_UPDATES[member.name];
+        if (!update?.statusUpdate) return member;
+        return { ...member, personal: { ...(member.personal ?? {}), status: update.statusUpdate } };
+      }),
       ...TBV_NEW_CHARACTERS.filter(
         (c) =>
           !karaIds.has(c.name.toLowerCase()) &&
@@ -287,6 +306,7 @@ export function useDatabook(): Databook {
     const enrichedDataset: Dataset = {
       ...data,
       characters,
+      tailedBeasts: enrichedBeasts,
       kara: enrichedKara,
     };
 

@@ -717,7 +717,15 @@ export function OrgView({
                     </button>
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {member.personal?.status && (
-                        <Pill color={member.personal.status.toLowerCase().includes("deceas") ? "#ff4d5e" : "#6fd3ff"}>
+                        <Pill
+                          color={
+                            member.personal.status.toLowerCase().includes("deceas")
+                              ? "#ff4d5e"
+                              : member.personal.status.toLowerCase().includes("incapacitat")
+                                ? "#ffb347"
+                                : "#6fd3ff"
+                          }
+                        >
                           {member.personal.status}
                         </Pill>
                       )}
