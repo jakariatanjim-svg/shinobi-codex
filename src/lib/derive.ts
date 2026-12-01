@@ -369,6 +369,7 @@ const LEGENDARY_BOOSTS: Record<string, { boost: number; overrideTier?: string }>
   "Might Guy": { boost: 36, overrideTier: "Legendary" },
   "Kakashi Hatake": { boost: 20, overrideTier: "Legendary" },
   "Killer Bee": { boost: 22, overrideTier: "Legendary" },
+  "Pain (Six Paths of Pain)": { boost: 43, overrideTier: "Kage Level" },
   "Nagato": { boost: 45, overrideTier: "Kage Level" },
   "Konan": { boost: 18, overrideTier: "Elite Jōnin" },
   "Delta": { boost: 34, overrideTier: "Kage Level" },

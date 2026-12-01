@@ -230,7 +230,7 @@ function VersionTimeline({
         {timeline.map((entry, index) => {
           const score = entry.powerIndex ?? baseScore;
           const prev = index > 0 ? timeline[index - 1].powerIndex ?? baseScore : null;
-          const delta = prev === null ? null : score - prev;
+          const delta = prev === null || entry.badgeLabel ? null : score - prev;
           return (
             <article
               key={`${entry.eraLabel}-${index}`}
@@ -248,7 +248,9 @@ function VersionTimeline({
                   <h3 className="font-display text-base font-bold uppercase leading-tight tracking-[0.08em] text-white">
                     {entry.eraLabel}
                   </h3>
-                  <p className="text-[0.62rem] uppercase tracking-[0.2em] text-slate-500">Age {entry.ageValue}</p>
+                  <p className="text-[0.62rem] uppercase tracking-[0.2em] text-slate-500">
+                    {entry.badgeLabel ?? `Age ${entry.ageValue}`}
+                  </p>
                 </div>
                 <div className="shrink-0 text-right">
                   <p className="tabular font-display text-2xl font-bold leading-none" style={{ color: theme.accent }}>

@@ -45,6 +45,8 @@ export interface CharacterVersion {
   eraLabel: string;
   description: string;
   ageValue: string;
+  /** Optional custom caption replacing the default "Age <ageValue>" badge (e.g. for the Six Paths). */
+  badgeLabel?: string;
   /** Chakra Index for this specific era, used for the growth curve. */
   powerIndex?: number;
   imageUrl?: string;

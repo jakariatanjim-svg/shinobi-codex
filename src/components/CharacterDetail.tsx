@@ -493,7 +493,7 @@ export function CharacterDetail({
           {timeline.map((entry, idx) => {
             const score = entry.powerIndex ?? power.score;
             const prev = idx > 0 ? timeline[idx - 1].powerIndex ?? power.score : null;
-            const delta = prev === null ? null : score - prev;
+            const delta = prev === null || entry.badgeLabel ? null : score - prev;
             const eraImage = entry.imageUrl || urls[idx % Math.max(1, urls.length)];
 
             return (
@@ -524,7 +524,7 @@ export function CharacterDetail({
                       0{idx + 1}
                     </span>
                     <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-slate-200 backdrop-blur-md">
-                      Age {entry.ageValue}
+                      {entry.badgeLabel ?? `Age ${entry.ageValue}`}
                     </span>
                   </div>
                   <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-2.5 py-1 backdrop-blur-md">

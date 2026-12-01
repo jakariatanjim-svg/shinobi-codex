@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EMPTY_DATASET, loadDataset } from "../lib/api";
+import { CURATED_CANON_CHARACTERS } from "../lib/curatedCharacters";
 import { EXTRA_IMAGES } from "../lib/fallbackImages";
 import { TBV_CHARACTER_UPDATES, TBV_NEW_CHARACTERS } from "../lib/tbvData";
 import { affiliations, clansOf, kekkeiOf, powerOf, primaryVillage, toList, uniq } from "../lib/derive";
@@ -213,7 +214,7 @@ export function useDatabook(): Databook {
       };
     };
 
-    // Merge base API characters with Two Blue Vortex new characters & updates
+    // Merge base API characters with curated canon entries and Two Blue Vortex additions
     const rawCharacters = data.characters.slice();
     const existingNames = new Set(rawCharacters.map((c) => c.name.toLowerCase()));
     const hasAlias = (name: string) => {
@@ -223,6 +224,13 @@ export function useDatabook(): Databook {
       if (lower === "amado sanzu" && existingNames.has("amado")) return true;
       return false;
     };
+
+    for (const canonChar of CURATED_CANON_CHARACTERS) {
+      if (!hasAlias(canonChar.name)) {
+        rawCharacters.push(canonChar);
+        existingNames.add(canonChar.name.toLowerCase());
+      }
+    }
 
     for (const tbvChar of TBV_NEW_CHARACTERS) {
       if (!hasAlias(tbvChar.name)) {
@@ -338,6 +346,15 @@ export function useDatabook(): Databook {
     // Apply Two Blue Vortex updates to tailed beasts (e.g. Kurama reincarnated in Himawari)
     const enrichedBeasts = data.tailedBeasts.map(applyTbvEnrichment);
 
+    // Enrich Akatsuki roster with enriched character records and curated canon members (e.g. Pain)
+    const akatsukiNames = new Set(data.akatsuki.map((member) => member.name.toLowerCase()));
+    const enrichedAkatsuki = [
+      ...data.akatsuki.map((member) => byName.get(member.name.toLowerCase()) ?? applyTbvEnrichment(member)),
+      ...CURATED_CANON_CHARACTERS.filter(
+        (c) => !akatsukiNames.has(c.name.toLowerCase()) && affiliations(c).includes("Akatsuki"),
+      ).map((c) => byName.get(c.name.toLowerCase()) ?? applyTbvEnrichment(c)),
+    ];
+
     // Enrich Kara / Shinju roster with Two Blue Vortex operatives
     const karaIds = new Set(data.kara.map((k) => k.name.toLowerCase()));
     const enrichedKara = [
@@ -354,6 +371,7 @@ export function useDatabook(): Databook {
       ...data,
       characters,
       tailedBeasts: enrichedBeasts,
+      akatsuki: enrichedAkatsuki,
       kara: enrichedKara,
     };
 
@@ -375,7 +393,7 @@ export function useDatabook(): Databook {
         jutsu: jutsuCount,
         teams: teamStats.length,
         beasts: data.tailedBeasts.length,
-        akatsuki: data.akatsuki.length,
+        akatsuki: enrichedAkatsuki.length,
         kara: enrichedKara.length,
         kekkeiGenkai: kekkeiStats.length,
         classified,

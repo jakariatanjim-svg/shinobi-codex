@@ -621,6 +621,105 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
     },
   ],
 
+  "Pain (Six Paths of Pain)": [
+    {
+      eraLabel: "Deva Path (Tendō)",
+      ageValue: "Part II",
+      badgeLabel: "Path I · Pod 壱 · Gravity",
+      powerIndex: 92,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/2/27/Pain_at_Konoha.png",
+      description:
+        "Created from the body of Nagato's late best friend Yahiko, the Deva Path serves as the public face, voice, and tactical leader of Akatsuki. Wears the Zero (零) ring and commands attractive and repulsive gravitational forces capable of flattening an entire Great Village in a single blast.",
+      powerContext:
+        "Shinra Tensei (Almighty Push, 5s cooldown), Banshō Ten'in (Universal Pull), Chibaku Tensei (Planetary Devastation), Rain Tiger at Will.",
+      notes: [
+        "Vessel: Yahiko — most cherished and heavily protected of all six bodies",
+        "Obliterated Konohagakure with a full-power Shinra Tensei",
+        "Trapped Eight-Tails-cloaked Naruto inside Chibaku Tensei before falling to a final Rasengan",
+      ],
+    },
+    {
+      eraLabel: "Asura Path (Shuradō)",
+      ageValue: "Part II",
+      badgeLabel: "Path II · Pod 弐 · Mechanised Arsenal",
+      powerIndex: 82,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/c/c5/Asura_Path.png",
+      description:
+        "An armoured puppet-like warrior formed from an itinerant puppeteer Jiraiya once encountered. Can morph its body into six arms, three faces, a serrated tail-blade, homing missiles, rocket-propelled fists, and a devastating chakra cannon capable of levelling city blocks.",
+      powerContext:
+        "Asura Attack chakra cannon, Flaming Arrow Warhead, Flaming Arrow of Amazing Ability, detachable limbs and jet propulsion.",
+      notes: [
+        "Severed Jiraiya's left arm in a single ambush strike in Amegakure",
+        "Pushed Kakashi Hatake and the Akimichi father-son duo to their limits during Pain's Assault",
+        "Shattered in one Sage Mode Rasengan strike when Naruto arrived in Konoha",
+      ],
+    },
+    {
+      eraLabel: "Human Path (Ningendō)",
+      ageValue: "Part II",
+      badgeLabel: "Path III · Pod 参 · Soul Extraction",
+      powerIndex: 76,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/a/a3/Human_Pain.png",
+      description:
+        "Fashioned from a Takigakure shinobi who once taught children to survive war. Specialises in lethal close-quarters interrogation: placing a single hand on a target's head instantly reads their mind and tears their soul straight out of their body.",
+      powerContext:
+        "Instant mind-reading, lethal soul extraction, high-speed hand-to-hand taijutsu capable of catching Sage Mode strikes.",
+      notes: [
+        "Extracted Shizune's soul to uncover Naruto's location on Mount Myōboku",
+        "Intercepted Jiraiya's Sage Mode punch bare-handed through shared Rinnegan vision",
+        "Destroyed by Naruto Uzumaki's Wind Release: Rasenshuriken",
+      ],
+    },
+    {
+      eraLabel: "Animal Path (Chikushōdō)",
+      ageValue: "Part II",
+      badgeLabel: "Path IV · Pod 四 · Summoning",
+      powerIndex: 84,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/b/bf/Naruto_vs_Animal_Path.png",
+      description:
+        "Commands an army of immortal, Rinnegan-linked giant beasts without blood sacrifices or hand seals — including the multiplying Giant Multi-Headed Dog, chameleon, bird, rhino, panda, ox, crab, and centipede. Originally a Fūma clan shinobi defeated by Jiraiya, later replaced by Amegakure kunoichi Ajisai for Pain's Assault on Konoha.",
+      powerContext:
+        "Amplification Summoning Technique, Summoning Rinnegan, seamless summoning of Konan and all other Paths of Pain.",
+      notes: [
+        "First vessel (Fūma shinobi) was killed by Jiraiya and sent to Konoha for autopsy",
+        "Second vessel (Ajisai) led the Diversion Team inside Konohagakure",
+        "Every summon shares Rinnegan vision with all six Paths, turning the battlefield into a surveillance web",
+      ],
+    },
+    {
+      eraLabel: "Preta Path (Gakidō)",
+      ageValue: "Part II",
+      badgeLabel: "Path V · Pod 五 · Chakra Absorption",
+      powerIndex: 80,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/2/20/Preta_Path.png",
+      description:
+        "Created from a Kusagakure shinobi encountered by Jiraiya. Acts as the Six Paths' impregnable defensive shield, erecting a spherical barrier that absorbs any chakra-based ninjutsu regardless of scale or elemental nature — and draining raw chakra directly on physical contact.",
+      powerContext:
+        "Blocking Technique Absorption Seal, direct contact chakra drain, nullification of Sage Art: Giant Rasengan and Rasenshuriken.",
+      notes: [
+        "Neutralised Jiraiya's Sage Art: Goemon and Naruto's Rasenshuriken effortlessly",
+        "Turned to stone after recklessly absorbing excess natural energy from Sage Mode Naruto",
+        "Primary vanguard protector shielding the other Paths from ninjutsu barrages",
+      ],
+    },
+    {
+      eraLabel: "Naraka Path (Jigokudō)",
+      ageValue: "Part II",
+      badgeLabel: "Path VI · Pod 六 · King of Hell",
+      powerIndex: 74,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/8/81/Naraka_Path.png",
+      description:
+        "Formed from a priest Jiraiya once met in a wartorn village. Summons the King of Hell — an enormous spectral head visible only to its targets — to judge interrogated foes by ripping out the tongues of liars and, critically, to swallow and restore destroyed Paths of Pain completely unscathed.",
+      powerContext:
+        "King of Hell summoning, lethal truth interrogation, full corporeal restoration of fallen Paths of Pain.",
+      notes: [
+        "Backbone of Pain's attrition strategy — revived the Asura and Preta Paths mid-battle",
+        "Famously stunned by young Konohamaru Sarutobi's surprise Rasengan during Konoha's invasion",
+        "Targeted first once Naruto deduced its resurrection role in the formation",
+      ],
+    },
+  ],
+
   Nagato: [
     {
       eraLabel: "Ame Orphans — Jiraiya's Student",
