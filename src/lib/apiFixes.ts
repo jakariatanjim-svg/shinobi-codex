@@ -214,6 +214,46 @@ export const API_JUTSU_FIXES: Record<string, string[]> = {
   Kitsuchi: ["Earth Release: Opening Earth Rising Excavation"],
   Mabui: ["Heavenly Transfer Technique"],
   // Akatsuki
+  Nagato: [
+    "Amplification Summoning Technique",
+    "Animal Path",
+    "Asura Attack",
+    "Asura Path",
+    "Banshō Ten'in",
+    "Black Receiver",
+    "Blocking Technique Absorption Seal",
+    "Chakra Disguise",
+    "Chibaku Tensei",
+    "Deva Path",
+    "Earth Release: Earth-Style Wall (Anime only)",
+    "Five-Seal Barrier",
+    "Flaming Arrow Warhead",
+    "Flaming Arrow of Amazing Ability",
+    "Genjutsu Protect",
+    "Hidden Doorway Technique",
+    "Human Path",
+    "Magic Lantern Body Technique",
+    "Mirrored Sudden Attacker Technique",
+    "Naraka Path",
+    "Outer Path",
+    "Outer Path — Samsara of Heavenly Life Technique",
+    "Preta Path",
+    "Rain Tiger at Will Technique",
+    "Sealing Technique: Phantom Dragons Nine Consuming Seals",
+    "Sensing Technique",
+    "Shadow Clone Technique (Anime only)",
+    "Shapeshifting Technique",
+    "Shinra Tensei",
+    "Six Paths Technique",
+    "Six Paths of Pain",
+    "Summoning Rinnegan",
+    "Summoning Technique (Demonic Statue of the Outer Path, Konan)",
+    "Summoning: Demonic Statue of the Outer Path",
+    "Water Release: Exploding Water Colliding Wave (Anime only)",
+    "Water Release: Wild Water Wave",
+    "Wind Release: Air Bullets (Anime only)",
+    "Wind Release: Gale Palm",
+  ],
   Kakuzu: [
     "Earth Grudge Fear",
     "Earth Release: Earth Spear",
@@ -363,4 +403,30 @@ export function applyApiJutsuFix(character: Character): Character {
   const fix = API_JUTSU_FIXES[character.name];
   if (!fix || (character.jutsu?.length ?? 0) > 0) return character;
   return { ...character, jutsu: fix };
+}
+
+/**
+ * Canonical epithets/titles missing from the Dattebayo scrape. Only applied
+ * when the API returned no titles at all.
+ */
+export const API_TITLE_FIXES: Record<string, string[]> = {
+  Nagato: [
+    "長門",
+    "Pain",
+    "Third Six Paths",
+    "Child of the Prophecy",
+    "Saviour of this World",
+  ],
+};
+
+export function applyApiTitleFix(character: Character): Character {
+  const titles = API_TITLE_FIXES[character.name];
+  if (!titles || (character.personal?.titles?.length ?? 0) > 0) return character;
+  return {
+    ...character,
+    personal: {
+      ...(character.personal ?? {}),
+      titles,
+    },
+  };
 }

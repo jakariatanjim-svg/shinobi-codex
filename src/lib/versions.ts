@@ -620,4 +620,64 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       ],
     },
   ],
+
+  Nagato: [
+    {
+      eraLabel: "Ame Orphans — Jiraiya's Student",
+      ageValue: "7–10",
+      powerIndex: 52,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/5/53/Young_Ame_Orphans.png",
+      description:
+        "Orphaned during the Second Shinobi World War after secretly receiving Madara Uchiha's transplanted Rinnegan. Trained for three years by Jiraiya alongside Yahiko and Konan, mastering every basic elemental nature transformation by age ten.",
+      powerContext: "Awakened Rinnegan, all five basic nature transformations, Wind Release: Gale Palm, Water Release.",
+      notes: [
+        "Uzumaki clan descendant capable of wielding dual Rinnegan from childhood",
+        "Trained under Jiraiya alongside Yahiko and Konan in Amegakure",
+        "Believed by Jiraiya to be the Child of the Prophecy",
+      ],
+    },
+    {
+      eraLabel: "Early Akatsuki — Demonic Statue Awakening",
+      ageValue: "15",
+      powerIndex: 78,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/0/06/Nagato_Early_Akatsuki.png",
+      description:
+        "Co-founded the original pacifist Akatsuki with Yahiko and Konan to bring peace to Amegakure. After Hanzō of the Salamander and Danzō Shimura ambushed them and Yahiko sacrificed himself to save Konan, Nagato summoned the Demonic Statue of the Outer Path — annihilating Hanzō's men at the cost of his legs and emaciated frame.",
+      powerContext: "Summoning: Demonic Statue of the Outer Path, Phantom Dragons, early Shinra Tensei.",
+      notes: [
+        "Co-founder of the original Akatsuki",
+        "Legs crippled by Hanzō's explosive tags while rescuing Konan",
+        "Impaled by black chakra receivers linking him to the Demonic Statue",
+      ],
+    },
+    {
+      eraLabel: "Akatsuki Leader — Behind the Six Paths",
+      ageValue: "35",
+      powerIndex: 93,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/4/46/Nagato.png",
+      description:
+        "Immobilised in a mechanical walker atop Amegakure's tallest tower, Nagato adopted the alias Pain and puppeteered the Six Paths of Pain through Yahiko's corpse and five other bodies. Overthrew Hanzō, defeated Jiraiya, and levelled Konohagakure before Naruto Uzumaki's vow to break the cycle of hatred moved him to sacrifice his life via Samsara of Heavenly Life to revive everyone he killed in Konoha.",
+      powerContext: "Remote Six Paths of Pain control, Rain Tiger at Will, Outer Path — Samsara of Heavenly Life.",
+      notes: [
+        "Led Akatsuki and ruled Amegakure as Pain alongside Konan",
+        "Sacrificed his life to revive Konohagakure's fallen villagers",
+        "Entrusted Jiraiya's dream of peace to Naruto Uzumaki",
+      ],
+    },
+    {
+      eraLabel: "Edo Tensei — Restored Vitality",
+      ageValue: "35 (Reincarnated)",
+      powerIndex: 97,
+      imageUrl: "https://static.wikia.nocookie.net/naruto/images/8/84/Nagato%27s_War_Attire.png",
+      description:
+        "Reincarnated by Kabuto Yakushi during the Fourth Shinobi World War alongside Itachi Uchiha. After absorbing Killer B's Version 2 Eight-Tails chakra through the Preta Path, Nagato regained his youthful red hair and physical vitality — wielding all Six Paths abilities solo to overpower Naruto and Killer B until Itachi sealed him with Susanoo's Sword of Totsuka.",
+      powerContext:
+        "All Six Paths techniques channelled through one body with zero delay — Chibaku Tensei, Shinra Tensei, Asura Path, Human Path, Preta Path, Animal Path.",
+      notes: [
+        "Absorbed Eight-Tails chakra to restore his youth and mobility",
+        "Simultaneously immobilised Nine-Tails Chakra Mode Naruto and Killer B",
+        "Required Naruto, Killer B, and Edo Itachi together to shatter Chibaku Tensei and seal him",
+      ],
+    },
+  ],
 };

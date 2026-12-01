@@ -147,6 +147,8 @@ export const EXTRA_IMAGES: Record<string, string[]> = {
     "https://static.wikia.nocookie.net/naruto/images/8/84/Nagato%27s_War_Attire.png",
     "https://static.wikia.nocookie.net/naruto/images/4/46/Nagato.png",
     "https://static.wikia.nocookie.net/naruto/images/0/06/Nagato_Early_Akatsuki.png",
+    "https://static.wikia.nocookie.net/naruto/images/5/53/Young_Ame_Orphans.png",
+    "https://static.wikia.nocookie.net/naruto/images/8/82/Nagato_using_the_Asura_Path.png",
   ],
   Konan: [
     "https://static.wikia.nocookie.net/naruto/images/5/58/Konan_Infobox.png",

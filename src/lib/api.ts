@@ -1,6 +1,6 @@
 /* Shinobi Codex v1.0 — Dattebayo API client with an IndexedDB offline cache */
 
-import { applyApiJutsuFix, sanitizeCharacter } from "./apiFixes";
+import { applyApiJutsuFix, applyApiTitleFix, sanitizeCharacter } from "./apiFixes";
 import type { Character, CollectionKey, Dataset, Group } from "./types";
 
 export const BASE_URL = "https://dattebayo-api.onrender.com";
@@ -212,7 +212,7 @@ export const EMPTY_DATASET: Dataset = {
  *  Dattebayo API never reach the UI — even for snapshots cached earlier.
  *  Records the scraper left with no real jutsu get their curated list back. */
 function cleanCharacterCollection(items: Character[]): Character[] {
-  return items.map((item) => applyApiJutsuFix(sanitizeCharacter(item)));
+  return items.map((item) => applyApiTitleFix(applyApiJutsuFix(sanitizeCharacter(item))));
 }
 
 function shape(
