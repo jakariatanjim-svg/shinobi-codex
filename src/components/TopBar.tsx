@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VIEWS, type ViewId } from "../lib/nav";
 import { cn } from "../utils/cn";
-import { formatNumber, powerOf, primaryVillage, shortName, themeFor } from "../lib/derive";
+import { matchCharacterSearch, normalizeSearch } from "../lib/aliases";
+import { clansOf, formatNumber, powerOf, primaryVillage, shortName, themeFor } from "../lib/derive";
 import { APP_VERSION_LABEL } from "../lib/version";
 import type { Character } from "../lib/types";
 import { SmartImage, IconButton, Kbd } from "./ui";
@@ -64,28 +65,41 @@ export function TopBar({
   }, []);
 
   const results = useMemo<SearchTarget[]>(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query);
     if (q.length < 2) return [];
-    const chars: SearchTarget[] = [];
+    const hits: { character: Character; rank: number; matchedAlias: string | null; score: number; tier: string }[] = [];
     for (const character of characters) {
-      const name = character.name.toLowerCase();
-      if (name.startsWith(q) || name.includes(q)) {
-        chars.push({
-          kind: "character",
-          label: character.name,
-          id: character.id,
-          sub: `${character.personal?.clan ?? "Unknown clan"} · ${powerOf(character).tier}`,
-          image: character.images?.[0] ?? null,
-        });
-        if (chars.length >= 7) break;
-      }
+      const match = matchCharacterSearch(character, q);
+      if (!match) continue;
+      const power = powerOf(character);
+      hits.push({
+        character,
+        rank: match.rank,
+        matchedAlias: match.matchedAlias,
+        score: power.score,
+        tier: power.tier,
+      });
     }
+    hits.sort(
+      (a, b) => a.rank - b.rank || b.score - a.score || a.character.name.localeCompare(b.character.name),
+    );
+    const chars: SearchTarget[] = hits.slice(0, 7).map(({ character, matchedAlias, tier }) => {
+      const clanLabel = clansOf(character)[0] ?? "Unknown clan";
+      const subParts = matchedAlias ? [`aka ${matchedAlias}`, clanLabel, tier] : [clanLabel, tier];
+      return {
+        kind: "character",
+        label: character.name,
+        id: character.id,
+        sub: subParts.join(" · "),
+        image: character.images?.[0] ?? null,
+      };
+    });
     const clans: SearchTarget[] = clanNames
-      .filter((name) => name.toLowerCase().includes(q))
+      .filter((name) => normalizeSearch(name).includes(q))
       .slice(0, 3)
       .map((name, index) => ({ kind: "clan" as const, label: name, id: index, sub: "Clan", image: null }));
     const villages: SearchTarget[] = villageNames
-      .filter((name) => name.toLowerCase().includes(q))
+      .filter((name) => normalizeSearch(name).includes(q))
       .slice(0, 3)
       .map((name, index) => ({
         kind: "village" as const,
@@ -175,7 +189,7 @@ export function TopBar({
                     setOpen(false);
                   }
                 }}
-                placeholder="Search shinobi, clans, villages…"
+                placeholder="Search shinobi, aliases, clans, villages…"
                 className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none"
               />
               {query ? (

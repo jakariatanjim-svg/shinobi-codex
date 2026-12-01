@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EMPTY_DATASET, loadDataset } from "../lib/api";
+import { aliasesOf, normalizeSearch, PRIMARY_ALIAS_OWNER } from "../lib/aliases";
 import { CURATED_CANON_CHARACTERS } from "../lib/curatedCharacters";
 import { EXTRA_IMAGES } from "../lib/fallbackImages";
 import { TBV_CHARACTER_UPDATES, TBV_NEW_CHARACTERS } from "../lib/tbvData";
@@ -243,6 +244,8 @@ export function useDatabook(): Databook {
 
     const byId = new Map<number, Character>();
     const byName = new Map<string, Character>();
+    const byNormalizedName = new Map<string, Character>();
+    const byAlias = new Map<string, Character>();
     const clanMap = new Map<string, Character[]>();
     const villageMap = new Map<string, Character[]>();
     const kekkeiMap = new Map<string, Character[]>();
@@ -265,6 +268,7 @@ export function useDatabook(): Databook {
     for (const character of characters) {
       byId.set(character.id, character);
       byName.set(character.name.toLowerCase(), character);
+      byNormalizedName.set(normalizeSearch(character.name), character);
       jutsuCount += character.jutsu?.length ?? 0;
       if (character.rank?.ninjaRank || character.rank?.ninjaRegistration) classified++;
       if (character.personal?.status?.toLowerCase().includes("deceas")) deceased++;
@@ -287,6 +291,18 @@ export function useDatabook(): Databook {
     decorated.sort((a, b) => b.power - a.power || a.character.name.localeCompare(b.character.name));
     const powerById = new Map(decorated.map((entry) => [entry.character.id, entry.power]));
     const ranked = decorated.map((entry) => entry.character);
+
+    // Populate alias lookup (canonical primary owners first, then ranked fallback)
+    for (const [aliasKey, ownerName] of Object.entries(PRIMARY_ALIAS_OWNER)) {
+      const target = byName.get(ownerName.toLowerCase()) ?? byNormalizedName.get(normalizeSearch(ownerName));
+      if (target) byAlias.set(aliasKey, target);
+    }
+    for (const character of ranked) {
+      for (const alias of aliasesOf(character)) {
+        const key = normalizeSearch(alias);
+        if (key && !byAlias.has(key)) byAlias.set(key, character);
+      }
+    }
 
     tbvCharacters.sort((a, b) => (powerById.get(b.id) ?? 0) - (powerById.get(a.id) ?? 0));
 
@@ -379,6 +395,8 @@ export function useDatabook(): Databook {
       enrichedDataset,
       byId,
       byName,
+      byNormalizedName,
+      byAlias,
       clanStats,
       villageStats,
       kekkeiStats,
@@ -408,7 +426,13 @@ export function useDatabook(): Databook {
   }, [run]);
 
   const findCharacter = useCallback(
-    (name: string) => indexed.byName.get(name.trim().toLowerCase()),
+    (name: string) => {
+      const trimmed = name.trim().toLowerCase();
+      const exact = indexed.byName.get(trimmed);
+      if (exact) return exact;
+      const normalized = normalizeSearch(name);
+      return indexed.byNormalizedName.get(normalized) ?? indexed.byAlias.get(normalized);
+    },
     [indexed],
   );
 

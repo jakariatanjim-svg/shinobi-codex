@@ -1,5 +1,6 @@
 /* Shinobi Codex v1.0 — faceted search & sorting engine */
 
+import { aliasesOf, normalizeSearch } from "./aliases";
 import {
   affiliations,
   classifications,
@@ -66,18 +67,19 @@ export function dimensionValues(character: Character, dimension: Dimension): str
 }
 
 export function searchHaystack(character: Character): string {
-  return [
-    character.name,
-    clansOf(character).join(" "),
-    affiliations(character).join(" "),
-    kekkeiOf(character).join(" "),
-    classifications(character).join(" "),
-    natureList(character).join(" "),
-    teamList(character).join(" "),
-    (character.jutsu ?? []).join(" "),
-  ]
-    .join(" ")
-    .toLowerCase();
+  return normalizeSearch(
+    [
+      character.name,
+      aliasesOf(character).join(" "),
+      clansOf(character).join(" "),
+      affiliations(character).join(" "),
+      kekkeiOf(character).join(" "),
+      classifications(character).join(" "),
+      natureList(character).join(" "),
+      teamList(character).join(" "),
+      (character.jutsu ?? []).join(" "),
+    ].join(" "),
+  );
 }
 
 const haystackCache = new WeakMap<Character, string>();
@@ -101,8 +103,8 @@ export function matches(character: Character, filter: CharacterFilter, power: nu
     if (!values.some((entry) => entry.toLowerCase() === value.toLowerCase())) return false;
   }
 
-  const query = filter.query.trim().toLowerCase();
-  if (query && !character.name.toLowerCase().includes(query) && !haystack(character).includes(query)) return false;
+  const query = normalizeSearch(filter.query);
+  if (query && !normalizeSearch(character.name).includes(query) && !haystack(character).includes(query)) return false;
 
   return true;
 }

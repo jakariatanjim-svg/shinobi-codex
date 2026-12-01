@@ -5,6 +5,7 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import type { Character } from "../lib/types";
+import { matchCharacterSearch, normalizeSearch } from "../lib/aliases";
 import { currentAge, formatNumber, powerOf, primaryVillage, shortName, themeFor } from "../lib/derive";
 import { eraCountLabel, hasAuthoredTimeline, timelineFor } from "../lib/eras";
 import { useMultiSourceImages } from "../lib/imageSources";
@@ -40,12 +41,12 @@ export function VersionsView({ characters, ranked, selected, onSelect, onOpen }:
   }, [characters]);
 
   const results = useMemo(() => {
-    const needle = deferredQuery.trim().toLowerCase();
+    const needle = normalizeSearch(deferredQuery);
     // Rank order keeps the recognisable cast at the top of an unfiltered list.
     let pool = ranked.length === characters.length ? ranked : characters;
     if (scope === "authored") pool = pool.filter(hasAuthoredTimeline);
     if (scope === "multi") pool = pool.filter((character) => timelineFor(character).length > 1);
-    if (needle) pool = pool.filter((character) => character.name.toLowerCase().includes(needle));
+    if (needle) pool = pool.filter((character) => matchCharacterSearch(character, needle) !== null);
     return pool;
   }, [deferredQuery, scope, ranked, characters]);
 
@@ -68,7 +69,7 @@ export function VersionsView({ characters, ranked, selected, onSelect, onOpen }:
             setQuery(event.target.value);
             setVisible(PAGE);
           }}
-          placeholder="Search any shinobi…"
+          placeholder="Search any shinobi or alias…"
           className="w-full rounded-full border border-white/10 bg-ink-900/70 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-chakra-500/60 focus:outline-none sm:max-w-sm"
         />
         <div className="flex flex-wrap gap-2">
