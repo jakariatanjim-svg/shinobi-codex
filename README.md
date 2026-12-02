@@ -4,7 +4,7 @@
 
 **Character Databook for *Naruto*, *Naruto Shippūden*, and *Boruto: Two Blue Vortex***
 
-[![Open Shinobi Codex](https://img.shields.io/badge/Open_Live_Site-Shinobi_Codex-F38020?style=for-the-badge)](https://shinobicodex.jakariatanjim.workers.dev/)
+[![Open Shinobi Codex](https://img.shields.io/badge/Open_Live_Site-Shinobi_Codex-F38020?style=for-the-badge)](https://shinobicodex.pages.dev/)
 
 </div>
 
@@ -34,7 +34,7 @@ Browse every recorded character, explore clans and hidden villages, trace era-by
 
 ### Open in Your Browser
 
-Visit **[shinobicodex.jakariatanjim.workers.dev](https://shinobicodex.jakariatanjim.workers.dev/)** directly from any phone, tablet, or computer — no sign-up or download needed.
+Visit **[shinobicodex.pages.dev](https://shinobicodex.pages.dev/)** directly from any phone, tablet, or computer — no sign-up or download needed.
 
 ### Install to Your Home Screen or Desktop (Optional)
 
