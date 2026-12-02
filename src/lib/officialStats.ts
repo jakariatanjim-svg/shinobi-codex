@@ -1,20 +1,20 @@
 /* Shinobi Codex — Official Databook stats, fetched LIVE from the official
  * series wiki. Values are the printed numbers from the three official Naruto
- * databooks (Rin no Sho, Sha no Sho, Tō no Sho — published by Shueisha).
+ * databooks (Rin no Sho, Tō no Sho, Sha no Sho — published by Shueisha).
  * No fan-made guesses, no AI generation, no hardcoded per-character scores:
  * every number is read at runtime from the official-source data pages. */
 
 const API = "https://naruto.fandom.com/api.php";
 
 /** Highest stat total ever printed in the official databooks — 35.5
- *  (Itachi Uchiha and Jiraiya, Third Databook / Tō no Sho). Published fact;
+ *  (Itachi Uchiha and Jiraiya, Third Databook / Sha no Sho). Published fact;
  *  used only to normalise the index to 0–100. */
 export const OFFICIAL_MAX_TOTAL = 35.5;
 
-const BOOK_TITLES = ["Rin no Sho", "Sha no Sho", "Tō no Sho"] as const;
+const BOOK_TITLES = ["Rin no Sho", "Tō no Sho", "Sha no Sho"] as const;
 const BOOK_LABELS = ["First Databook", "Second Databook", "Third Databook"] as const;
 
-const CACHE_KEY = "codex-official-stats-v1";
+const CACHE_KEY = "codex-official-stats-v2";
 const CACHE_CAP = 600;
 const REQUEST_TIMEOUT = 15000;
 
@@ -37,7 +37,7 @@ export interface OfficialStats {
   latest: DatabookRow;
   /** latest official total normalised 0–100 against the published record */
   chakraIndex: number;
-  /** e.g. "Tō no Sho · Third Databook" */
+  /** e.g. "Sha no Sho · Third Databook" */
   sourceBook: string;
 }
 
