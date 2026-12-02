@@ -1,8 +1,7 @@
-/* Shinobi Codex — Official Databook stats, fetched LIVE from the official
- * series wiki. Values are the printed numbers from the three official Naruto
- * databooks (Rin no Sho, Tō no Sho, Sha no Sho — published by Shueisha).
- * No fan-made guesses, no AI generation, no hardcoded per-character scores:
- * every number is read at runtime from the official-source data pages. */
+/* Shinobi Codex — official databook stats, fetched live from the Naruto Wiki
+ * (hosted on Fandom). Its pages transcribe numbers from the official Shueisha
+ * databooks (Rin no Sho, Tō no Sho, Sha no Sho); this app does not fetch from
+ * Shueisha directly or hardcode per-character scores. */
 
 const API = "https://naruto.fandom.com/api.php";
 

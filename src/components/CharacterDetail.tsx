@@ -754,7 +754,7 @@ export function CharacterDetail({
 
           <DetailCard id="official" title="Official Databook Stats" kanji="帳">
             {officialLoading && !official ? (
-              <p className="text-sm text-slate-500">Consulting the official databook…</p>
+              <p className="text-sm text-slate-500">Loading printed databook stats…</p>
             ) : !official ? (
               <p className="text-sm text-slate-500">
                 No printed databook coverage for this shinobi — official stats exist only for characters featured in
