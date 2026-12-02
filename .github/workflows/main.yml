@@ -1,5 +1,5 @@
-# Manually builds the production website and uploads a static asset artifact
-# for the Cloudflare Workers asset deployment configured in wrangler.toml.
+# Manually builds the production website and uploads a Cloudflare Pages-compatible artifact.
+# Deployment is intentionally manual and is never performed by this workflow.
 # The version comes from the optional override, or continues from a private
 # version ref (the first build starts at 1.0).
 # Does NOT deploy, create tags, GitHub Releases, or release assets.
@@ -19,7 +19,6 @@ permissions:
   contents: write
 
 concurrency:
-  # Versioned builds must run one at a time so the stored baseline stays ordered.
   group: website-build-artifact
   cancel-in-progress: false
 
@@ -72,7 +71,7 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.version }}
         run: npm run build
 
-      - name: Verify Workers asset output
+      - name: Verify Cloudflare Pages output
         shell: bash
         run: |
           set -euo pipefail
@@ -80,12 +79,18 @@ jobs:
             echo "::error::dist/index.html is missing or empty. Check the Vite build configuration."
             exit 1
           fi
+          for file in _redirects _headers; do
+            if [ ! -f "dist/${file}" ]; then
+              echo "::error::dist/${file} is missing. Ensure public/${file} exists."
+              exit 1
+            fi
+          done
 
-      - name: Upload Workers asset artifact
+      - name: Upload Cloudflare Pages artifact
         id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: shinobi-codex-${{ steps.version.outputs.label }}-workers-assets
+          name: shinobi-codex-${{ steps.version.outputs.label }}-pages
           path: dist/
           if-no-files-found: error
           retention-days: 7
@@ -97,9 +102,6 @@ jobs:
         run: |
           set -euo pipefail
           ref="refs/shinobi-codex/version"
-
-          # A private ref stores the baseline without creating a tag, release,
-          # deployment, or a version-bump commit in the source history.
           blob="$(printf '%s\n' "$VERSION" | git hash-object -w --stdin)"
           if ! git push origin "+${blob}:${ref}"; then
             echo "::error::Could not save the version baseline to ${ref}. Ensure this workflow has contents: write permission."
@@ -116,11 +118,11 @@ jobs:
           PREVIOUS: ${{ steps.version.outputs.previous }}
           VERSION_SOURCE: ${{ steps.version.outputs.source }}
           SHORT_SHA: ${{ github.sha }}
-          ARTIFACT_NAME: shinobi-codex-${{ steps.version.outputs.label }}-workers-assets
+          ARTIFACT_NAME: shinobi-codex-${{ steps.version.outputs.label }}-pages
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
           {
-            echo "### Workers Asset Artifact Ready — ${VERSION_LABEL}"
+            echo "### Cloudflare Pages Artifact Ready — ${VERSION_LABEL}"
             echo ""
             echo "| Field | Value |"
             echo "| --- | --- |"
@@ -137,5 +139,5 @@ jobs:
             echo "| Stored version baseline | \`${VERSION}\` |"
             echo "| Retention | 7 days |"
             echo ""
-            echo "This workflow only builds and uploads the static assets; it does not deploy them."
+            echo "Build and artifact only. Deploy to Cloudflare Pages manually."
           } >> "$GITHUB_STEP_SUMMARY"
