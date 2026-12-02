@@ -290,8 +290,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     ],
     debut: {
       manga: "Boruto Chapter 75",
-      anime: "Boruto Episode 288",
-      appearsIn: "Anime, Manga (Two Blue Vortex)",
+      appearsIn: "Manga (Boruto)",
     },
     jutsu: [
       "Omnipotence (Shinjutsu)",
