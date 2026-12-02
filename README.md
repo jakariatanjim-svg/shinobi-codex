@@ -24,7 +24,7 @@ Browse every recorded character, explore clans and hidden villages, trace era-by
 - **Advanced Character Browser** — Filter the full roster by village, clan, ninja rank, nature transformation, kekkei genkai, team, organization, status, and Chakra Index.
 - **Complete Character Dossiers** — Open full profiles with biographies, filterable jutsu lists, nature types, tools, clickable family links, debuts, voice actors, and multi-image artwork galleries.
 - **Era Timelines** — Track how characters evolve from their earliest appearances to their peak forms, with era-matched visuals, notes, and power growth.
-- **Official Databook Stats & Chakra Index** — View printed stats from the official Shueisha Naruto databooks (*Rin no Sho*, *Sha no Sho*, and *Tō no Sho*) where available, alongside a unified Chakra Index.
+- **Official Databook Stats & Chakra Index** — View printed stats from the official Shueisha Naruto databooks (*Rin no Sho*, *Tō no Sho*, and *Sha no Sho*) where available, alongside a unified Chakra Index.
 - **Clans, Villages & Factions** — Browse clan leaderboards, hidden village strength reports, bloodline limits (kekkei genkai), squad rosters, tailed beasts, Akatsuki, and Kara & Shinju.
 - **Fast Repeat Visits & Offline Access** — After loading once, the databook stays saved locally in your browser so later visits open immediately and remain browsable even when offline.
 
@@ -63,7 +63,7 @@ You can also install Shinobi Codex like an app for quick, full-screen access:
 ## Credits & Disclaimer
 
 - **Character archive:** [Dattebayo API](https://dattebayo-api.onrender.com)
-- **Official databook figures & artwork references:** Naruto Wiki (*Rin no Sho*, *Sha no Sho*, *Tō no Sho*) and AniList
+- **Official databook figures & artwork references:** Naruto Wiki (*Rin no Sho*, *Tō no Sho*, *Sha no Sho*) and AniList
 - **Franchise:** *Naruto*, *Naruto Shippūden*, *Boruto: Naruto Next Generations*, and *Boruto: Two Blue Vortex* belong to Masashi Kishimoto, Mikio Ikemoto, Shueisha, TV Tokyo, and Studio Pierrot.
 
 Shinobi Codex is an unofficial, non-commercial fan project made for fans of the series and is not affiliated with or endorsed by the rights holders.

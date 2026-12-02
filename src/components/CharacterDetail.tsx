@@ -758,7 +758,7 @@ export function CharacterDetail({
             ) : !official ? (
               <p className="text-sm text-slate-500">
                 No printed databook coverage for this shinobi — official stats exist only for characters featured in
-                Rin no Sho, Sha no Sho or Tō no Sho. The Chakra Index falls back to the estimate above.
+                Rin no Sho, Tō no Sho or Sha no Sho. The Chakra Index falls back to the estimate above.
               </p>
             ) : (
               <>

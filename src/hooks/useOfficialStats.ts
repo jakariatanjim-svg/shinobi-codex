@@ -1,4 +1,4 @@
-/* Shinobi Codex — live official databook stats hook (Rin/Sha/Tō no Sho) */
+/* Shinobi Codex — live official databook stats hook (Rin/Tō/Sha no Sho) */
 
 import { useEffect, useState } from "react";
 import { fetchOfficialStats, peekOfficialStats, type OfficialStats } from "../lib/officialStats";
