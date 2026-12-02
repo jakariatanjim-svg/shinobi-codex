@@ -132,7 +132,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
         "Defies Omnipotence out of trust in his daughter Sarada, flees Konoha with Boruto and trains him in every Uchiha sword and lightning technique before sacrificing himself against Code and the Claw Grimes — spawning Hidari. Remains sealed in a Divine Tree through Chapter 39, though Hidari's unexpected intervention to protect Sarada hints that traces of Sasuke's will may linger.",
       powerContext: "Mastered kenjutsu and single-eye Eternal Mangekyō; passed his Kusanagi sword to Boruto.",
       notes: [
-        "Trained Boruto for 1+ year",
+        "Trained Boruto for one year",
         "Slashed Code's left eye while defending Boruto",
         "Still trapped in a Divine Tree through TBV Chapter 39 while Hidari remains active",
       ],
@@ -176,7 +176,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 98,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/8/8c/Rasengan_Uzuhiko.png",
       description:
-        "Returns to Konoha after three years of training under Sasuke Uchiha and Kashin Koji (using Ten Directions future sight). Overwhelms Limitless Code with Rasengan Uzuhiko, rescues Konohamaru in the Land of Wind by cutting down Matsuri, and confronts Jura directly — surviving even after Jura neutralizes Uzuhiko before escaping alongside Kawaki.",
+        "Returns to Konoha after the three-year timeskip: he trained under Sasuke Uchiha for one year, then continued under Kashin Koji, who used Ten Directions to teach techniques from possible futures. He overwhelms Limitless Code with Rasengan Uzuhiko, rescues Konohamaru in the Land of Wind by cutting down Matsuri, and confronts Jura directly — surviving even after Jura neutralizes Uzuhiko before escaping alongside Kawaki.",
       powerContext: "Rasengan Uzuhiko (planetary rotation chakra), Flying Thunder God, Purple Lightning, Uchiha Kenjutsu.",
       notes: [
         "Defeated Code and slew Matsuri in the Land of Wind",
