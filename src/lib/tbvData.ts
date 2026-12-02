@@ -274,7 +274,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     ],
     personal: {
       sex: "Male",
-      age: { "Part I": "10", "Two Blue Vortex": "13" },
       status: "Alive",
       classification: ["S-rank", "Two Blue Vortex"],
       affiliation: ["Kara", "Konohagakure"],
