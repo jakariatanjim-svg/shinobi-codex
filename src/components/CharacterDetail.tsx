@@ -212,7 +212,7 @@ export function CharacterDetail({
                 <Monogram name={character.name} className="absolute inset-0" />
               )}
 
-              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-ink-950/80 to-transparent p-2.5">
+              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 bg-linear-to-b from-ink-950/80 to-transparent p-2.5">
                 <span className="inline-flex h-5 items-center rounded border border-line bg-ink-950/85 px-1.5 text-[11px] text-paper-300">
                   {currentGalleryItem?.source ?? "Artwork"}
                 </span>
