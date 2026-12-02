@@ -1,4 +1,4 @@
-/* Shinobi Codex v2.0 — Era Timeline explorer.
+/* Shinobi Codex — Era Timeline explorer.
    Every character in the databook has a timeline; the major cast have
    hand-authored ones, everyone else gets a timeline derived from their own
    recorded age brackets, ranks and measurements. */

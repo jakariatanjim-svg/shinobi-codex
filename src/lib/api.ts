@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — Dattebayo API client with an IndexedDB offline cache */
+/* Shinobi Codex — Dattebayo API client with an IndexedDB offline cache */
 
 import { applyApiJutsuFix, sanitizeCharacter } from "./apiFixes";
 import type { Character, CollectionKey, Dataset, Group } from "./types";

@@ -294,7 +294,7 @@ select {
 }
 
 /* ------------------------------------------------------------------ */
-/* v3.6 — polish, accessibility & QoL layer                            */
+/* Polish, accessibility & QoL layer                                   */
 /* ------------------------------------------------------------------ */
 
 :root {
@@ -384,7 +384,7 @@ img[decoding="async"] {
 }
 
 /* ------------------------------------------------------------------ */
-/* v4.0 — GPU acceleration & compositing layer                         */
+/* GPU acceleration & compositing layer                                */
 /* ------------------------------------------------------------------ */
 
 /* Promote animated/blurred surfaces to their own GPU layer so scrolling and

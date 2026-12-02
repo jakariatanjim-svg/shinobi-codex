@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.5 — Universal Era Timelines with Era-Matched Imagery */
+/* Shinobi Codex — Universal Era Timelines with Era-Matched Imagery */
 
 import { VERSION_TIMELINES } from "./versions";
 import { highestRank, kekkeiOf, powerOf, stripNote, toList, uniq } from "./derive";

@@ -1,4 +1,4 @@
-/* Shinobi Codex v4.0 — application shell (Cloudflare Pages, slash URLs, GPU polish) */
+/* Shinobi Codex — application shell (Cloudflare Pages, slash URLs, GPU polish) */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LoadingScreen } from "./components/LoadingScreen";
@@ -34,7 +34,7 @@ export default function App() {
 
   const ready = data.characters.length > 0;
 
-  /* ------------------------------------------------- routing (v4.0 · slash URLs) */
+  /* ------------------------------------------------- routing (slash URLs) */
   const applyRoute = useCallback((route: Route) => {
     setOpenId(route.characterId);
     if (route.characterId === null) setView(route.view);
@@ -70,7 +70,7 @@ export default function App() {
     setOpenId(character.id);
   }, []);
 
-  /* v3.7+: summon a random shinobi from the full databook. */
+  /* Summon a random shinobi from the full databook. */
   const pickRandom = useCallback(() => {
     const list = data.characters;
     if (!list.length) return;

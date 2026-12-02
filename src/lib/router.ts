@@ -1,4 +1,4 @@
-/* Shinobi Codex v4.0 — History API router (clean slash URLs, Cloudflare Pages ready).
+/* Shinobi Codex — History API router (clean slash URLs, Cloudflare Pages ready).
  * Replaces the legacy "#/..." hash routing with real paths:
  *   /                 → dashboard
  *   /characters       → a view

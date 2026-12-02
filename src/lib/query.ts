@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — faceted search & sorting engine */
+/* Shinobi Codex — faceted search & sorting engine */
 
 import {
   affiliations,

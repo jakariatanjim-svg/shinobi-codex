@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — databook derivations (ranks, ages, power index, theming) */
+/* Shinobi Codex — databook derivations (ranks, ages, power index, theming) */
 
 import type { Character, MaybeArray } from "./types";
 
@@ -237,9 +237,9 @@ const MONTHS: Record<string, number> = {
 };
 
 /**
- * Zodiac output was removed in v2.0 — sign names such as "Gemini" read as
- * unrelated noise next to a databook birthdate, so we now surface the raw
- * canonical birthdate only.
+ * Zodiac output was removed — sign names such as "Gemini" read as unrelated
+ * noise next to a databook birthdate, so we now surface the raw canonical
+ * birthdate only.
  */
 export function cleanBirthdate(birthdate: string | undefined): string | null {
   const clean = sanitizeBirthdate(birthdate);
