@@ -2,23 +2,16 @@
 
 import { useMemo, useState } from "react";
 import { DIMENSIONS, SORT_OPTIONS, activeFacetCount, type CharacterFilter, type Dimension } from "../lib/filters";
-import {
-  clansOf,
-  formatNumber,
-  highestRank,
-  powerOf,
-  primaryVillage,
-  rankColor,
-  shortName,
-  themeFor,
-} from "../lib/derive";
+import { clansOf, formatNumber, highestRank, powerOf, primaryVillage, rankColor, shortName } from "../lib/derive";
 import { facetOptions, runQuery } from "../lib/query";
 import type { Character } from "../lib/types";
 import { cn } from "../utils/cn";
 import { CharacterCard } from "./CharacterCard";
-import { Chip, EmptyState, Meter, SmartImage, SortSelect, Toggle } from "./ui";
+import { Icon } from "./icons";
+import { Button, Chip, EmptyState, Meter, SmartImage, SortSelect, Stamp, Toggle } from "./ui";
 
 const PAGE = 24;
+const BAR_NEUTRAL = "#303748";
 
 interface CharactersViewProps {
   characters: Character[];
@@ -51,62 +44,53 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
   };
 
   const activeValue = filter.facets[dimension];
-  const theme = themeFor(dimension === "village" ? activeValue : null);
-
   const activeCount = activeFacetCount(filter);
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
+    <div className="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
       {/* ------------------------------------------------ filters */}
-      <aside className="xl:sticky xl:top-[7.4rem] xl:self-start">
-        {/* Mobile/Tablet toggle button */}
-        <div className="mb-4 xl:hidden">
-          <button
-            type="button"
+      <aside className="xl:sticky xl:top-[120px] xl:self-start">
+        <div className="mb-3 xl:hidden">
+          <Button
+            className="w-full justify-between"
             onClick={() => setFiltersOpen(!filtersOpen)}
-            className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3 text-left font-display text-xs font-bold uppercase tracking-[0.2em] text-white transition-all hover:border-chakra-500/50"
+            aria-expanded={filtersOpen}
           >
             <span className="flex items-center gap-2">
-              <span>🎛️ {filtersOpen ? "Hide Filter Options" : "Show Filters & Sorting"}</span>
-              {activeCount > 0 && (
-                <span className="rounded-full bg-chakra-500 px-2 py-0.5 font-sans text-[10px] font-bold text-ink-950">
-                  {activeCount} active
-                </span>
-              )}
+              <Icon name="sliders" />
+              Filters
+              {activeCount > 0 && <span className="tabular font-mono text-xs text-ember-300">{activeCount} active</span>}
             </span>
-            <span className="text-slate-500">{filtersOpen ? "▲" : "▼"}</span>
-          </button>
+            <Icon name="chevron-down" className={cn("transition-transform", filtersOpen && "rotate-180")} />
+          </Button>
         </div>
 
-        {/* Collapsible panel container */}
-        <div className={cn("glass rounded-2xl p-4 transition-all duration-300", !filtersOpen && "hidden xl:block")}>
+        <div className={cn("card p-4", !filtersOpen && "hidden xl:block")}>
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-sm font-bold uppercase tracking-[0.28em] text-white">Filters</h3>
+            <h3 className="text-sm font-medium text-paper-100">Filters</h3>
             {activeCount > 0 && (
               <button
                 type="button"
                 onClick={() => onChange({ ...filter, facets: {}, query: "", minPower: 0, artworkOnly: false })}
-                className="text-[0.68rem] uppercase tracking-[0.2em] text-slate-500 transition-colors hover:text-blood-500"
+                className="cursor-pointer text-xs text-paper-500 transition-colors hover:text-negative"
               >
                 Reset
               </button>
             )}
           </div>
 
-          <label className="mt-3 flex items-center gap-2 rounded-full border border-white/10 bg-ink-900/70 px-3 py-2 focus-within:border-chakra-500/60">
-            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.6-3.6" />
-            </svg>
+          <label className="mt-3 flex h-9 items-center gap-2 rounded-lg border border-line bg-ink-900 px-3 transition-colors focus-within:border-ember-400/50">
+            <Icon name="search" size={14} className="shrink-0 text-paper-500" />
             <input
               value={filter.query}
               onChange={(event) => onChange({ ...filter, query: event.target.value })}
-              placeholder="Name, jutsu, clan…"
-              className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none"
+              placeholder="Name, jutsu, clan"
+              aria-label="Filter by name, jutsu or clan"
+              className="w-full bg-transparent text-sm text-paper-100 placeholder:text-paper-500 focus:outline-none"
             />
           </label>
 
-          <div className="mt-4 space-y-1.5">
+          <div className="mt-3">
             <Toggle
               label="Official artwork only"
               checked={filter.artworkOnly}
@@ -115,9 +99,9 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
           </div>
 
           <div className="mt-4">
-            <div className="flex items-center justify-between text-[0.62rem] uppercase tracking-[0.2em] text-slate-500">
+            <div className="flex items-center justify-between text-xs text-paper-500">
               <span>Min chakra index</span>
-              <span className="tabular text-chakra-400">{filter.minPower}</span>
+              <span className="tabular font-mono text-paper-300">{filter.minPower}</span>
             </div>
             <input
               type="range"
@@ -125,11 +109,12 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
               max={95}
               value={filter.minPower}
               onChange={(event) => onChange({ ...filter, minPower: Number(event.target.value) })}
-              className="mt-2 w-full accent-chakra-500"
+              aria-label="Minimum chakra index"
+              className="mt-2 w-full accent-ember-400"
             />
           </div>
 
-          <div className="mt-5 space-y-2.5">
+          <div className="mt-4">
             {DIMENSIONS.map((item) => (
               <FilterSection
                 key={item.id}
@@ -146,94 +131,65 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
 
       {/* ------------------------------------------------ categories + grid */}
       <section className="min-w-0">
-        <div className="scroll-rail -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+        <div className="scroll-rail -mx-1 flex gap-1 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Filter dimension">
           {DIMENSIONS.map((item) => (
             <button
               key={item.id}
               type="button"
+              role="tab"
+              aria-selected={dimension === item.id}
               onClick={() => setDimension(item.id)}
               className={cn(
-                "shrink-0 rounded-xl border px-3 py-2 text-left transition-all",
-                dimension === item.id
-                  ? "border-chakra-500/70 bg-chakra-500/12"
-                  : "border-white/8 bg-white/3 hover:border-white/20",
+                "flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3",
+                dimension === item.id ? "bg-ink-800 text-paper-100" : "text-paper-300 hover:bg-ink-850 hover:text-paper-100",
               )}
             >
-              <span className="flex items-center gap-2">
-                <span className={cn("font-display text-base", dimension === item.id ? "text-chakra-400" : "text-slate-500")}>
-                  {item.kanji}
-                </span>
-                <span
-                  className={cn(
-                    "font-display text-[0.68rem] font-bold uppercase tracking-[0.22em]",
-                    dimension === item.id ? "text-white" : "text-slate-400",
-                  )}
-                >
-                  {item.label}
-                </span>
-              </span>
+              <Stamp kanji={item.kanji} size={20} active={dimension === item.id} />
+              <span className="text-xs font-medium">{item.label}</span>
             </button>
           ))}
         </div>
 
         <div className="scroll-rail mt-3 flex gap-2 overflow-x-auto pb-2">
           <Chip active={!activeValue} onClick={() => setFacet(dimension, undefined)}>
-            All · {formatNumber(scoped.length)}
+            All · <span className="tabular font-mono">{formatNumber(scoped.length)}</span>
           </Chip>
           {options.slice(0, 40).map((option) => {
-            const optionTheme = themeFor(dimension === "village" ? option.value : null);
             const selected = activeValue === option.value;
             return (
               <Chip
                 key={option.value}
                 active={selected}
-                color={dimension === "village" ? optionTheme.accent : undefined}
                 onClick={() => setFacet(dimension, option.value === activeValue ? undefined : option.value)}
                 title={`${option.value} — ${option.count} shinobi`}
               >
                 {shorten(option.value)}
-                <span className="tabular opacity-60">{option.count}</span>
+                <span className="tabular font-mono text-paper-500">{option.count}</span>
               </Chip>
             );
           })}
         </div>
 
-        <div
-          key={`${dimension}-${activeValue ?? "all"}`}
-          className="animate-rise relative mt-4 overflow-hidden rounded-2xl border p-5"
-          style={{
-            borderColor: activeValue ? `${theme.accent}40` : "rgba(255,255,255,0.08)",
-            background: `linear-gradient(120deg, ${theme.deep}e6 0%, rgba(8,11,18,0.9) 55%, rgba(8,11,18,0.75) 100%)`,
-          }}
-        >
-          <div
-            className="absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-30 blur-3xl"
-            style={{ background: theme.accent }}
-          />
-          <div className="relative flex flex-wrap items-start justify-between gap-4">
+        <div key={`${dimension}-${activeValue ?? "all"}`} className="card animate-rise mt-4 p-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p
-                className="font-display text-[0.62rem] font-semibold uppercase tracking-[0.4em]"
-                style={{ color: theme.accent }}
-              >
-                {DIMENSIONS.find((item) => item.id === dimension)?.label}
-              </p>
-              <h2 className="font-display text-2xl font-bold uppercase tracking-[0.06em] text-white sm:text-3xl">
+              <p className="text-xs text-paper-500">{DIMENSIONS.find((item) => item.id === dimension)?.label}</p>
+              <h2 className="mt-0.5 text-xl font-medium text-paper-100 sm:text-2xl">
                 {activeValue ?? "Every recorded shinobi"}
               </h2>
-              <p className="mt-1 max-w-xl text-sm text-slate-400">{banner.summary}</p>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-paper-300">{banner.summary}</p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <MiniStat label="Shinobi" value={formatNumber(results.length)} accent={theme.accent} />
-              <MiniStat label="Avg index" value={String(banner.average)} accent={theme.accent} />
-              <MiniStat label="Clans" value={String(banner.clans)} accent={theme.accent} />
-              <MiniStat label="Villages" value={String(banner.villages)} accent={theme.accent} />
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <MiniStat label="Shinobi" value={formatNumber(results.length)} />
+              <MiniStat label="Avg index" value={String(banner.average)} />
+              <MiniStat label="Clans" value={String(banner.clans)} />
+              <MiniStat label="Villages" value={String(banner.villages)} />
             </div>
           </div>
 
           {banner.strongest && (
-            <div className="relative mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-white/8 bg-black/25 p-3">
-              <div className="h-14 w-14 overflow-hidden rounded-lg border" style={{ borderColor: `${theme.accent}55` }}>
+            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-ink-900 p-3">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-md border border-line">
                 <SmartImage
                   src={banner.strongest.images?.[0]}
                   name={banner.strongest.name}
@@ -243,26 +199,33 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-[0.6rem] uppercase tracking-[0.3em] text-slate-500">Strongest on record</p>
+                <p className="text-xs text-paper-500">Strongest on record</p>
                 <button
                   type="button"
                   onClick={() => onOpen(banner.strongest!)}
-                  className="truncate font-display text-lg font-bold uppercase tracking-wide text-white transition-colors hover:text-chakra-400"
+                  className="cursor-pointer truncate text-sm font-medium text-paper-100 transition-colors hover:text-ember-300"
                 >
                   {banner.strongest.name}
                 </button>
-                <p className="text-[0.7rem] text-slate-400">
+                <p className="text-xs text-paper-500">
                   Chakra index {powerOf(banner.strongest).score} · {powerOf(banner.strongest).tier}
                 </p>
               </div>
               <div className="ml-auto hidden min-w-[180px] flex-1 gap-2 sm:block">
-                {banner.rankMix.slice(0, 4).map((entry) => (
+                {banner.rankMix.slice(0, 4).map((entry, index) => (
                   <div key={entry.label} className="mb-1.5">
-                    <div className="flex justify-between text-[0.6rem] uppercase tracking-[0.18em] text-slate-500">
-                      <span>{entry.label}</span>
-                      <span className="tabular">{entry.count}</span>
+                    <div className="flex justify-between text-xs text-paper-500">
+                      <span className="flex items-center gap-1.5">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: rankColor(entry.label) }} />
+                        {entry.label}
+                      </span>
+                      <span className="tabular font-mono">{entry.count}</span>
                     </div>
-                    <Meter value={(entry.count / Math.max(1, results.length)) * 100} color={rankColor(entry.label)} height={4} />
+                    <Meter
+                      value={(entry.count / Math.max(1, results.length)) * 100}
+                      color={index === 0 ? "#ff9d3d" : BAR_NEUTRAL}
+                      height={4}
+                    />
                   </div>
                 ))}
               </div>
@@ -271,23 +234,14 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <p className="text-xs uppercase tracking-[0.24em] text-slate-500">
-            <span className="tabular text-white">{formatNumber(results.length)}</span> results
+          <p className="text-xs text-paper-500">
+            <span className="tabular font-mono text-paper-100">{formatNumber(results.length)}</span> results
           </p>
           <div className="ml-auto flex flex-wrap items-center gap-2">
-            <SortSelect
-              label="Sort"
-              value={filter.sort}
-              options={SORT_OPTIONS}
-              onChange={(sort) => onChange({ ...filter, sort })}
-            />
-            <button
-              type="button"
-              onClick={() => setDense((prev) => !prev)}
-              className="rounded-full border border-white/10 bg-white/3 px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-slate-300 transition-colors hover:border-chakra-500/60"
-            >
+            <SortSelect label="Sort" value={filter.sort} options={SORT_OPTIONS} onChange={(sort) => onChange({ ...filter, sort })} />
+            <Button onClick={() => setDense((prev) => !prev)} aria-pressed={dense}>
               {dense ? "Comfortable" : "Dense"}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -297,7 +251,7 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
               .filter(([, value]) => Boolean(value))
               .map(([key, value]) => (
                 <Chip key={key} active onClick={() => setFacet(key as Dimension, undefined)}>
-                  {shorten(String(value))} ✕
+                  {shorten(String(value))} <Icon name="x" size={12} />
                 </Chip>
               ))}
           </div>
@@ -305,7 +259,7 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
 
         {results.length === 0 ? (
           <div className="mt-6">
-            <EmptyState title="No shinobi match this seal" hint="Try clearing a filter or lowering the chakra index." />
+            <EmptyState title="No shinobi match these filters" hint="Try clearing a filter or lowering the chakra index." />
           </div>
         ) : (
           <>
@@ -325,13 +279,9 @@ export function CharactersView({ characters, powerById, filter, onChange, onOpen
 
             {visible < results.length && (
               <div className="mt-8 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setVisible((prev) => prev + PAGE * 2)}
-                  className="rounded-full border border-chakra-500/50 bg-chakra-500/10 px-7 py-2.5 font-display text-sm uppercase tracking-[0.24em] text-chakra-400 transition-all hover:bg-chakra-500/25"
-                >
-                  Summon {Math.min(PAGE * 2, results.length - visible)} more
-                </button>
+                <Button size="lg" onClick={() => setVisible((prev) => prev + PAGE * 2)}>
+                  Show {Math.min(PAGE * 2, results.length - visible)} more
+                </Button>
               </div>
             )}
           </>
@@ -345,13 +295,11 @@ function shorten(value: string): string {
   return value.length > 22 ? `${value.slice(0, 21)}…` : value;
 }
 
-function MiniStat({ label, value, accent }: { label: string; value: string; accent: string }) {
+function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-[86px] rounded-xl border border-white/8 bg-black/30 px-3 py-2">
-      <p className="text-[0.58rem] uppercase tracking-[0.24em] text-slate-500">{label}</p>
-      <p className="tabular font-display text-lg font-bold leading-tight" style={{ color: accent }}>
-        {value}
-      </p>
+    <div>
+      <p className="text-xs text-paper-500">{label}</p>
+      <p className="tabular font-mono text-lg font-medium text-paper-100">{value}</p>
     </div>
   );
 }
@@ -376,14 +324,16 @@ function FilterSection({
   const shown = expanded ? filtered : filtered.slice(0, 6);
 
   return (
-    <div className="rounded-xl border border-white/6 bg-white/2 p-2.5">
-      <button type="button" onClick={() => setExpanded((prev) => !prev)} className="flex w-full items-center gap-2 text-left">
-        <span className="font-display text-sm text-chakra-500/80">{kanji}</span>
-        <span className="font-display text-[0.68rem] font-bold uppercase tracking-[0.2em] text-slate-300">{label}</span>
-        {active && <span className="ml-auto max-w-[110px] truncate text-[0.62rem] text-chakra-400">{active}</span>}
-        <span className={cn("ml-auto text-[0.6rem] text-slate-500 transition-transform", active && "ml-1", expanded && "rotate-180")}>
-          ▾
-        </span>
+    <div className="border-b border-line py-3 last:border-0">
+      <button type="button" onClick={() => setExpanded((prev) => !prev)} className="flex w-full cursor-pointer items-center gap-2 text-left">
+        <Stamp kanji={kanji} size={20} />
+        <span className="text-xs font-medium text-paper-300">{label}</span>
+        {active && <span className="ml-auto max-w-[110px] truncate text-[11px] text-ember-300">{active}</span>}
+        <Icon
+          name="chevron-down"
+          size={14}
+          className={cn("shrink-0 text-paper-500 transition-transform", active ? "ml-1" : "ml-auto", expanded && "rotate-180")}
+        />
       </button>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {shown.map((item) => (
@@ -391,14 +341,15 @@ function FilterSection({
             key={item.value}
             type="button"
             onClick={() => onSelect(item.value)}
+            aria-pressed={active === item.value}
             className={cn(
-              "rounded-full border px-2 py-0.5 text-[0.62rem] font-semibold uppercase tracking-wider transition-colors",
+              "inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border px-2 text-[11px] whitespace-nowrap",
               active === item.value
-                ? "border-chakra-500/70 bg-chakra-500/20 text-white"
-                : "border-white/8 bg-white/3 text-slate-400 hover:border-white/25 hover:text-slate-200",
+                ? "border-ember-400/40 bg-ember-400/10 text-ember-300"
+                : "border-line bg-ink-800 text-paper-300 hover:border-line-strong hover:text-paper-100",
             )}
           >
-            {shorten(item.value)} <span className="tabular opacity-55">{item.count}</span>
+            {shorten(item.value)} <span className="tabular font-mono text-paper-500">{item.count}</span>
           </button>
         ))}
       </div>
@@ -406,15 +357,16 @@ function FilterSection({
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder={`Filter ${label.toLowerCase()}…`}
-          className="mt-2 w-full rounded-full border border-white/10 bg-ink-900/70 px-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-600 focus:border-chakra-500/50 focus:outline-none"
+          placeholder={`Filter ${label.toLowerCase()}`}
+          aria-label={`Filter ${label.toLowerCase()} options`}
+          className="mt-2 h-8 w-full rounded-lg border border-line bg-ink-900 px-3 text-xs text-paper-100 placeholder:text-paper-500 focus:border-ember-400/50 focus:outline-none"
         />
       )}
       {filtered.length > 6 && (
         <button
           type="button"
           onClick={() => setExpanded((prev) => !prev)}
-          className="mt-2 text-[0.62rem] uppercase tracking-[0.2em] text-slate-500 hover:text-chakra-400"
+          className="mt-2 cursor-pointer text-xs text-paper-500 transition-colors hover:text-ember-300"
         >
           {expanded ? "Show less" : `Show all ${filtered.length}`}
         </button>
