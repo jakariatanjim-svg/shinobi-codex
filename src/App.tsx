@@ -16,7 +16,6 @@ import { type ViewId } from "./lib/nav";
 import { currentRoute, hasLegacyHash, pushRoute, replaceRoute, type Route } from "./lib/router";
 import { runQuery } from "./lib/query";
 import { useHorizontalScroll } from "./lib/useHorizontalScroll";
-import { APP_VERSION_LABEL } from "./lib/version";
 import type { Character } from "./lib/types";
 
 const CATEGORY_DIMENSIONS: Dimension[] = ["clan", "village", "team", "kekkei", "classification", "rank", "org", "nature", "status", "blood", "sex"];
@@ -258,7 +257,7 @@ export default function App() {
       <footer className="mt-16 border-t border-white/6 py-8 text-center text-xs text-slate-500">
         <div className="mx-auto flex max-w-[1700px] flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
           <p className="font-display uppercase tracking-[0.28em] text-slate-400">
-            Shinobi Codex · {APP_VERSION_LABEL} — Naruto, Shippūden & Boruto: Two Blue Vortex Databook
+            Shinobi Codex — Naruto, Shippūden & Boruto: Two Blue Vortex Databook
           </p>
           <p className="text-[0.68rem] text-slate-600">
             Multi-Source Visual Archive (Fandom MediaWiki · AniList · Dattebayo) · Offline IndexedDB Cache
