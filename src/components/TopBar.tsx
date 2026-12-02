@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { VIEWS, type ViewId } from "../lib/nav";
 import { cn } from "../utils/cn";
 import { formatNumber, powerOf, primaryVillage, shortName, themeFor } from "../lib/derive";
-import { APP_VERSION_LABEL } from "../lib/version";
 import type { Character } from "../lib/types";
 import { SmartImage, IconButton, Kbd } from "./ui";
 
@@ -136,7 +135,7 @@ export function TopBar({
                 Shinobi Codex
               </span>
               <span className="block text-[0.62rem] uppercase tracking-[0.34em] text-slate-500">
-                Naruto & Two Blue Vortex · {APP_VERSION_LABEL}
+                Naruto & Two Blue Vortex
               </span>
             </span>
           </button>

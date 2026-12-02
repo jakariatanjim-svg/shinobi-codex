@@ -5,7 +5,6 @@ import { EMPTY_DATASET, loadDataset } from "../lib/api";
 import { EXTRA_IMAGES } from "../lib/fallbackImages";
 import { TBV_CHARACTER_UPDATES, TBV_NEW_CHARACTERS } from "../lib/tbvData";
 import { affiliations, clansOf, kekkeiOf, powerOf, primaryVillage, toList, uniq } from "../lib/derive";
-import { APP_VERSION_LABEL } from "../lib/version";
 import type { Character, Dataset, LoadState } from "../lib/types";
 
 export interface ClanStat {
@@ -61,7 +60,7 @@ export interface Databook {
 const INITIAL_STATE: LoadState = {
   phase: "idle",
   progress: 0,
-  message: `Opening the Hokage's databook ${APP_VERSION_LABEL}…`,
+  message: `Opening the Hokage's databook…`,
   fromCache: false,
   error: null,
   counts: {
@@ -90,7 +89,7 @@ export function useDatabook(): Databook {
         ...INITIAL_STATE,
         counts: { ...INITIAL_STATE.counts },
         phase: "fetching",
-        message: `Re-summoning the databook ${APP_VERSION_LABEL}…`,
+        message: `Re-summoning the databook…`,
       });
     }
     setState((prev) => ({ ...prev, phase: "fetching", error: null }));
@@ -130,7 +129,7 @@ export function useDatabook(): Databook {
         ...prev,
         phase: "ready",
         progress: 1,
-        message: `Databook ${APP_VERSION_LABEL} online`,
+        message: `Databook online`,
         fromCache: false,
         counts: {
           characters: dataset.characters.length,
