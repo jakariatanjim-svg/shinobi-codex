@@ -1,4 +1,6 @@
-/* Shinobi Codex — Full-Page Shinobi Dossier, Official Databook Stats, Gallery & Era Timeline */
+/* Shinobi Codex — full-page shinobi dossier: official databook stats,
+   multi-source gallery and era timeline. The artwork and the printed
+   stats are the moments; the chrome stays quiet ink. */
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { CategoryDimension } from "../lib/actions";
@@ -33,11 +35,12 @@ import { OFFICIAL_MAX_TOTAL, type DatabookRow } from "../lib/officialStats";
 import { useOfficialStats } from "../hooks/useOfficialStats";
 import type { Character } from "../lib/types";
 import { cn } from "../utils/cn";
-import { InfoRow, Meter, Monogram, Pill, SmartImage } from "./ui";
+import { Icon } from "./icons";
+import { Button, InfoRow, Meter, Monogram, Pill, SmartImage, Stamp } from "./ui";
 
 const TABS = [
-  { id: "timeline", label: "Era Timeline", kanji: "版" },
-  { id: "gallery", label: "Multi-Image Gallery", kanji: "画" },
+  { id: "timeline", label: "Era timeline", kanji: "版" },
+  { id: "gallery", label: "Gallery", kanji: "画" },
   { id: "dossier", label: "Dossier", kanji: "帳" },
   { id: "service", label: "Service", kanji: "務" },
   { id: "power", label: "Power", kanji: "力" },
@@ -49,6 +52,8 @@ const TABS = [
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
+
+const BAR_ACCENT = "#ff9d3d";
 
 interface CharacterDetailProps {
   character: Character;
@@ -149,74 +154,51 @@ export function CharacterDetail({
   };
 
   return (
-    <div className="animate-fade-in space-y-8 pb-10">
-      {/* ------------------------------------------------ Full-Page Top Navigation Bar */}
-      <div className="glass sticky top-[4.5rem] z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-lg shadow-black/50 sm:top-[5.2rem]">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex items-center gap-2 rounded-full border border-chakra-500/60 bg-chakra-500/15 px-4 py-1.5 font-display text-xs font-bold uppercase tracking-[0.22em] text-chakra-400 transition-all hover:bg-chakra-500/30"
-          >
-            ← Back to Archive
-          </button>
-          <span className="hidden text-xs text-slate-600 sm:inline">/</span>
-          <span className="hidden font-display text-xs uppercase tracking-[0.2em] text-slate-400 sm:inline">
+    <div className="animate-fade space-y-6 pb-10">
+      {/* ------------------------------------------------ dossier navigation */}
+      <div className="card sticky top-[120px] z-30 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+          <Button variant="ghost" icon="arrow-left" onClick={onClose}>
+            Back
+          </Button>
+          <span className="hidden text-xs text-paper-500 sm:inline">/</span>
+          <span className="hidden truncate text-xs text-paper-500 sm:inline">
             {village ? shortName(village) : "Shinobi"}
           </span>
-          <span className="hidden text-xs text-slate-600 sm:inline">/</span>
-          <span className="font-display text-sm font-bold uppercase tracking-[0.12em] text-white">{character.name}</span>
-          {isTbv && (
-            <span className="rounded-full border border-shinobi-400/50 bg-shinobi-500/15 px-2.5 py-0.5 font-display text-[0.62rem] font-bold uppercase tracking-[0.18em] text-shinobi-400">
-              Two Blue Vortex
-            </span>
-          )}
+          <span className="hidden text-xs text-paper-500 sm:inline">/</span>
+          <span className="truncate text-sm font-medium text-paper-100">{character.name}</span>
+          {isTbv && <Pill>Two Blue Vortex</Pill>}
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Button
+            icon="chevron-left"
             disabled={position <= 0}
             onClick={() => siblings[position - 1] && onOpen(siblings[position - 1])}
-            className="rounded-full border border-white/10 bg-white/4 px-3.5 py-1.5 font-display text-xs uppercase tracking-[0.18em] text-slate-300 transition-colors hover:border-chakra-500/50 hover:text-chakra-400 disabled:opacity-30"
+            aria-label="Previous shinobi"
           >
-            ← Prev
-          </button>
-          <span className="tabular hidden text-[0.68rem] uppercase tracking-[0.2em] text-slate-500 md:inline">
-            {position >= 0 ? `${position + 1} / ${siblings.length}` : "Full Page"}
+            Prev
+          </Button>
+          <span className="tabular hidden font-mono text-xs text-paper-500 md:inline">
+            {position >= 0 ? `${position + 1} / ${siblings.length}` : "—"}
           </span>
-          <button
-            type="button"
+          <Button
+            iconRight="chevron-right"
             disabled={position < 0 || position >= siblings.length - 1}
             onClick={() => siblings[position + 1] && onOpen(siblings[position + 1])}
-            className="rounded-full border border-white/10 bg-white/4 px-3.5 py-1.5 font-display text-xs uppercase tracking-[0.18em] text-slate-300 transition-colors hover:border-chakra-500/50 hover:text-chakra-400 disabled:opacity-30"
+            aria-label="Next shinobi"
           >
-            Next →
-          </button>
+            Next
+          </Button>
         </div>
       </div>
 
-      {/* ------------------------------------------------ Full-Page Hero Banner & Multi-Source Showcase */}
-      <div
-        className="relative overflow-hidden rounded-3xl border border-white/10 bg-ink-950/95 shadow-2xl"
-        style={{ boxShadow: `0 0 0 1px ${theme.accent}22, 0 36px 100px -40px ${theme.accent}55` }}
-      >
-        <div
-          className="absolute inset-0"
-          style={{ background: `linear-gradient(125deg, ${theme.deep} 0%, rgba(5,7,11,0.96) 62%)` }}
-        />
-        <div
-          className="absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-25 blur-3xl"
-          style={{ background: theme.accent }}
-        />
-
-        <div className="relative grid gap-6 p-5 sm:p-8 lg:grid-cols-[380px_minmax(0,1fr)]">
-          {/* Multi-Source Image Showcase Column */}
+      {/* ------------------------------------------------ identity + showcase */}
+      <div className="card animate-rise overflow-hidden">
+        <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+          {/* Artwork column — the bright moment of the page. */}
           <div>
-            <div
-              className="group relative aspect-3/4 w-full overflow-hidden rounded-2xl border"
-              style={{ borderColor: `${theme.accent}55`, background: theme.deep }}
-            >
+            <div className="relative aspect-3/4 w-full overflow-hidden rounded-lg border border-line bg-ink-900">
               {currentImg ? (
                 <SmartImage
                   src={sized(currentImg, 800)}
@@ -230,52 +212,46 @@ export function CharacterDetail({
                 <Monogram name={character.name} className="absolute inset-0" />
               )}
 
-              {/* Source & Counter Overlay */}
-              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-black/75 via-black/30 to-transparent p-3">
-                <span
-                  className="rounded-full border px-2.5 py-0.5 font-display text-[0.6rem] font-bold uppercase tracking-[0.16em] backdrop-blur-md"
-                  style={{ borderColor: `${theme.accent}66`, background: "rgba(5,7,11,0.75)", color: theme.accent }}
-                >
-                  {currentGalleryItem?.source ?? "Multi-Source Art"}
+              <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 bg-gradient-to-b from-ink-950/80 to-transparent p-2.5">
+                <span className="inline-flex h-5 items-center rounded border border-line bg-ink-950/85 px-1.5 text-[11px] text-paper-300">
+                  {currentGalleryItem?.source ?? "Artwork"}
                 </span>
-                <span className="tabular rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[0.62rem] font-semibold text-slate-200 backdrop-blur-md">
+                <span className="tabular inline-flex h-5 items-center rounded border border-line bg-ink-950/85 px-1.5 font-mono text-[11px] text-paper-300">
                   {gallery.length > 0 ? `${safeIndex + 1} / ${gallery.length}` : "1 / 1"}
                 </span>
               </div>
 
-              {/* Prev / Next Image Controls */}
               {gallery.length > 1 && (
                 <>
                   <button
                     type="button"
                     onClick={() => setImageIndex((prev) => (prev - 1 + gallery.length) % gallery.length)}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white opacity-85 transition-all hover:border-chakra-500 hover:bg-black/90"
+                    className="absolute top-1/2 left-2.5 grid h-8 w-8 -translate-y-1/2 cursor-pointer place-items-center rounded-md border border-line bg-ink-950/85 text-paper-100 hover:bg-ink-800"
                     title="Previous artwork"
+                    aria-label="Previous artwork"
                   >
-                    ‹
+                    <Icon name="chevron-left" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setImageIndex((prev) => (prev + 1) % gallery.length)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white opacity-85 transition-all hover:border-chakra-500 hover:bg-black/90"
+                    className="absolute top-1/2 right-2.5 grid h-8 w-8 -translate-y-1/2 cursor-pointer place-items-center rounded-md border border-line bg-ink-950/85 text-paper-100 hover:bg-ink-800"
                     title="Next artwork"
+                    aria-label="Next artwork"
                   >
-                    ›
+                    <Icon name="chevron-right" />
                   </button>
                 </>
               )}
 
-              <div className="portrait-scrim absolute inset-x-0 bottom-0 p-3.5">
-                <p className="truncate font-display text-xs font-bold uppercase tracking-[0.14em] text-white">
-                  {currentGalleryItem?.caption ?? character.name}
-                </p>
-                <p className="text-[0.6rem] uppercase tracking-[0.24em] text-slate-400">
-                  {loadingExtra ? "Syncing Fandom & AniList multi-source gallery…" : `${gallery.length} visuals available`}
+              <div className="portrait-scrim absolute inset-x-0 bottom-0 p-3">
+                <p className="truncate text-xs font-medium text-paper-100">{currentGalleryItem?.caption ?? character.name}</p>
+                <p className="text-[11px] text-paper-300">
+                  {loadingExtra ? "Syncing the Fandom & AniList gallery" : `${gallery.length} visuals available`}
                 </p>
               </div>
             </div>
 
-            {/* Multi-Image Thumbnail Strip */}
             {gallery.length > 1 && (
               <div className="scroll-rail mt-3 flex gap-2 overflow-x-auto pb-1">
                 {gallery.map((item, idx) => (
@@ -284,62 +260,50 @@ export function CharacterDetail({
                     type="button"
                     onClick={() => setImageIndex(idx)}
                     title={`${item.caption} (${item.source})`}
+                    aria-label={`Show artwork ${idx + 1}: ${item.caption}`}
+                    aria-current={idx === safeIndex}
                     className={cn(
-                      "relative h-16 w-14 shrink-0 overflow-hidden rounded-xl border transition-all",
-                      idx === safeIndex
-                        ? "border-chakra-500 ring-2 ring-chakra-500/40"
-                        : "border-white/10 opacity-60 hover:opacity-100",
+                      "relative h-16 w-14 shrink-0 cursor-pointer overflow-hidden rounded-md border",
+                      idx === safeIndex ? "border-ember-400/60" : "border-line opacity-60 hover:opacity-100",
                     )}
                   >
-                    <SmartImage
-                      src={item.url}
-                      name={character.name}
-                      alt={`${character.name} ${idx + 1}`}
-                      width={140}
-                      className="h-full w-full"
-                    />
+                    <SmartImage src={item.url} name={character.name} alt={`${character.name} ${idx + 1}`} width={140} className="h-full w-full" />
                   </button>
                 ))}
               </div>
             )}
 
-            {/* Chakra Index Card */}
-            <div className="mt-4 rounded-2xl border border-white/8 bg-black/35 p-4">
-              <div className="flex items-end justify-between">
+            {/* Chakra index */}
+            <div className="mt-4 rounded-lg border border-line bg-ink-900 p-4">
+              <div className="flex items-end justify-between gap-3">
                 <div>
-                  <p className="flex items-center gap-2 text-[0.58rem] uppercase tracking-[0.3em] text-slate-500">
+                  <p className="flex items-center gap-2 text-xs text-paper-500">
                     Chakra index
-                    {official && (
-                      <span className="rounded border border-emerald-400/40 bg-emerald-400/10 px-1 py-0.5 text-[0.52rem] font-bold tracking-[0.18em] text-emerald-300">
-                        OFFICIAL
-                      </span>
-                    )}
+                    {official && <Pill color="#4cc38a">Official</Pill>}
                   </p>
-                  <p className="tabular font-display text-4xl font-bold leading-none" style={{ color: theme.accent }}>
-                    {displayScore}
-                  </p>
+                  <p className="tabular mt-1 font-mono text-3xl font-medium leading-none text-ember-300">{displayScore}</p>
                 </div>
-                <Pill color={theme.accent}>{power.tier}</Pill>
+                <Pill>{power.tier}</Pill>
               </div>
-              <div className="mt-2">
-                <Meter value={displayScore} color={theme.accent} />
+              <div className="mt-3">
+                <Meter value={displayScore} color={BAR_ACCENT} />
               </div>
-              <p className="mt-2 text-[0.68rem] leading-relaxed text-slate-500">
+              <p className="mt-2.5 text-xs leading-relaxed text-paper-500">
                 {official
                   ? `Printed official stats — ${official.sourceBook}. Total ${official.latest.total}/${OFFICIAL_MAX_TOTAL} (official record max).`
                   : officialLoading
-                    ? "Consulting the official databook…"
+                    ? "Consulting the official databook"
                     : `Estimated from ${jutsuList.length} recorded techniques, ${natures.length} nature transformations, ${kekkei.length} kekkei genkai and their highest ninja rank (no official databook coverage).`}
               </p>
             </div>
           </div>
 
-          {/* Character Identity & Navigation Column */}
-          <div className="min-w-0 flex flex-col justify-between">
+          {/* Identity column */}
+          <div className="flex min-w-0 flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {village && (
-                  <button type="button" onClick={() => onCategory("village", village)}>
+                  <button type="button" className="cursor-pointer" onClick={() => onCategory("village", village)}>
                     <Pill color={theme.accent}>{village}</Pill>
                   </button>
                 )}
@@ -352,10 +316,10 @@ export function CharacterDetail({
                   <Pill
                     color={
                       character.personal.status.toLowerCase().includes("deceas")
-                        ? "#ff4d5e"
+                        ? "#e5484d"
                         : character.personal.status.toLowerCase().includes("incapacitat")
-                          ? "#ffb347"
-                          : "#6fd3ff"
+                          ? "#ff9d3d"
+                          : "#4cc38a"
                     }
                   >
                     {character.personal.status}
@@ -363,12 +327,10 @@ export function CharacterDetail({
                 )}
               </div>
 
-              <h1 className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-tight text-white sm:text-6xl">
-                {character.name}
-              </h1>
+              <h1 className="mt-3 text-3xl font-medium leading-tight text-paper-100 sm:text-4xl">{character.name}</h1>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-400">
-                {jpName && <span className="font-display text-xl tracking-[0.3em] text-chakra-400/90">{jpName}</span>}
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-paper-300">
+                {jpName && <span className="text-base text-paper-500">{jpName}</span>}
                 {character.personal?.clan && (
                   <button
                     type="button"
@@ -380,7 +342,7 @@ export function CharacterDetail({
                           : String(character.personal?.clan),
                       )
                     }
-                    className="font-semibold uppercase tracking-[0.2em] text-slate-300 transition-colors hover:text-chakra-400"
+                    className="cursor-pointer font-medium transition-colors hover:text-ember-300"
                   >
                     {Array.isArray(character.personal.clan)
                       ? character.personal.clan.join(" · ")
@@ -390,32 +352,25 @@ export function CharacterDetail({
                 )}
                 {age !== null && <span>Age {age}</span>}
                 {character.personal?.bloodType && <span>Blood {character.personal.bloodType}</span>}
-                {character.rank?.ninjaRegistration && <span className="tabular">Reg. {character.rank.ninjaRegistration}</span>}
+                {character.rank?.ninjaRegistration && <span className="tabular font-mono text-xs">Reg. {character.rank.ninjaRegistration}</span>}
               </div>
 
               {titles.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {titles.map((title) => (
-                    <span
-                      key={title}
-                      className="rounded-full border border-white/8 bg-white/4 px-3 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-slate-300"
-                    >
-                      “{title}”
-                    </span>
+                    <Pill key={title}>“{title}”</Pill>
                   ))}
                 </div>
               )}
 
-              {/* Key Metrics Grid */}
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <QuickMetric label="Jutsu Arsenal" value={formatNumber(jutsuList.length)} accent={theme.accent} />
-                <QuickMetric label="Nature Types" value={String(natures.length)} accent="#7fd6a5" />
-                <QuickMetric label="Kekkei Genkai" value={String(kekkei.length)} accent="#c4a0ff" />
-                <QuickMetric label="Eras Charted" value={String(timeline.length)} accent="#6fd3ff" />
+                <QuickMetric label="Jutsu" value={formatNumber(jutsuList.length)} />
+                <QuickMetric label="Nature types" value={String(natures.length)} />
+                <QuickMetric label="Kekkei genkai" value={String(kekkei.length)} />
+                <QuickMetric label="Eras charted" value={String(timeline.length)} />
               </div>
 
-              {/* Section Jump Bar */}
-              <nav className="scroll-rail mt-6 flex gap-2 overflow-x-auto pb-1">
+              <nav aria-label="Dossier sections" className="scroll-rail mt-6 flex gap-1 overflow-x-auto pb-1">
                 {TABS.map((tab) => {
                   const count =
                     tab.id === "timeline"
@@ -438,15 +393,13 @@ export function CharacterDetail({
                         document.getElementById(`detail-${tab.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
                       }}
                       className={cn(
-                        "flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 transition-all",
-                        activeTab === tab.id
-                          ? "border-chakra-500/60 bg-chakra-500/15 text-white"
-                          : "border-white/8 bg-white/3 text-slate-400 hover:text-slate-200",
+                        "flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3",
+                        activeTab === tab.id ? "bg-ink-800 text-paper-100" : "text-paper-300 hover:bg-ink-850 hover:text-paper-100",
                       )}
                     >
-                      <span className="font-display text-sm text-chakra-500/80">{tab.kanji}</span>
-                      <span className="font-display text-[0.68rem] font-bold uppercase tracking-[0.2em]">{tab.label}</span>
-                      {count !== null && count > 0 && <span className="tabular text-[0.62rem] text-slate-400">{count}</span>}
+                      <Stamp kanji={tab.kanji} size={20} active={activeTab === tab.id} />
+                      <span className="text-xs font-medium">{tab.label}</span>
+                      {count !== null && count > 0 && <span className="tabular font-mono text-[11px] text-paper-500">{count}</span>}
                     </button>
                   );
                 })}
@@ -454,42 +407,37 @@ export function CharacterDetail({
             </div>
 
             {onTimeline && (
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => onTimeline(character)}
-                  className="flex items-center justify-center gap-2 rounded-xl border px-5 py-2.5 font-display text-xs font-bold uppercase tracking-[0.24em] transition-all hover:brightness-110"
-                  style={{ borderColor: `${theme.accent}66`, background: `${theme.accent}18`, color: theme.accent }}
-                >
-                  版 Open Dedicated Timeline View ({eraCountLabel(timeline.length)}) →
-                </button>
+              <div className="mt-6">
+                <Button iconRight="arrow-right" onClick={() => onTimeline(character)}>
+                  Open dedicated timeline ({eraCountLabel(timeline.length)})
+                </Button>
               </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* ------------------------------------------------ Embedded Era Timeline with Era Images */}
-      <section id="detail-timeline" className="glass rounded-3xl p-5 sm:p-7">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/8 pb-4">
-          <div>
-            <p className="font-display text-[0.66rem] font-semibold uppercase tracking-[0.42em] text-chakra-500">
-              版 Chronological Evolution {authored && "· Full Canon Lore"}
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.08em] text-white sm:text-3xl">
-              {character.name} — Era & Transformation Timeline
-            </h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Every recorded form and era of {character.name} with era-matched artwork and Chakra Index progression. Click any era portrait to inspect it in the main viewer.
-            </p>
+      {/* ------------------------------------------------ era timeline */}
+      <section id="detail-timeline" className="card scroll-mt-[180px] p-5 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+          <div className="flex items-start gap-3">
+            <Stamp kanji="版" size={32} className="mt-0.5" />
+            <div>
+              <p className="text-xs text-paper-500">Chronological evolution{authored && " · full canon lore"}</p>
+              <h2 className="mt-0.5 text-xl font-medium text-paper-100 sm:text-2xl">{character.name} — era timeline</h2>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-paper-300">
+                Every recorded form and era, with era-matched artwork and Chakra Index progression. Select an era portrait to
+                inspect it in the main viewer.
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
-            <Pill color={theme.accent}>{eraCountLabel(timeline.length)}</Pill>
-            <Pill color="#7fd6a5">Peak Index {peakPower}</Pill>
+            <Pill>{eraCountLabel(timeline.length)}</Pill>
+            <Pill>Peak index {peakPower}</Pill>
           </div>
         </div>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {timeline.map((entry, idx) => {
             const score = entry.powerIndex ?? power.score;
             const prev = idx > 0 ? timeline[idx - 1].powerIndex ?? power.score : null;
@@ -497,69 +445,60 @@ export function CharacterDetail({
             const eraImage = entry.imageUrl || urls[idx % Math.max(1, urls.length)];
 
             return (
-              <article
-                key={`${entry.eraLabel}-${idx}`}
-                className="shinobi-card flex flex-col overflow-hidden"
-              >
-                {/* Era Image Header */}
+              <article key={`${entry.eraLabel}-${idx}`} className="flex flex-col overflow-hidden rounded-lg border border-line bg-ink-900">
                 <button
                   type="button"
                   onClick={() => selectImageUrl(eraImage)}
-                  className="group/img relative aspect-16/10 w-full overflow-hidden bg-ink-900 text-left"
-                  title="Click to preview this era's artwork in the main showcase"
+                  className="group/img relative aspect-16/10 w-full cursor-pointer overflow-hidden text-left"
+                  title="Preview this era's artwork in the main showcase"
                 >
                   <SmartImage
                     src={eraImage}
                     name={`${character.name} ${entry.eraLabel}`}
                     alt={`${character.name} — ${entry.eraLabel}`}
                     width={560}
-                    className="h-full w-full transition-transform duration-500 group-hover/img:scale-105"
+                    className="h-full w-full"
                   />
                   <div className="portrait-scrim absolute inset-0" />
-                  <div className="absolute left-3 top-3 flex items-center gap-2">
-                    <span
-                      className="tabular flex h-7 w-7 items-center justify-center rounded-lg border font-display text-xs font-bold backdrop-blur-md"
-                      style={{ borderColor: `${theme.accent}66`, background: "rgba(5,7,11,0.75)", color: theme.accent }}
-                    >
-                      0{idx + 1}
+                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <span className="tabular inline-flex h-5 items-center rounded border border-line bg-ink-950/85 px-1.5 font-mono text-[11px] text-paper-300">
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-slate-200 backdrop-blur-md">
+                    <span className="inline-flex h-5 items-center rounded border border-line bg-ink-950/85 px-1.5 text-[11px] text-paper-300">
                       Age {entry.ageValue}
                     </span>
                   </div>
-                  <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-2.5 py-1 backdrop-blur-md">
-                    <span className="tabular font-display text-base font-bold leading-none" style={{ color: theme.accent }}>
-                      {score}
-                    </span>
+                  <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded border border-line bg-ink-950/85 px-1.5 py-0.5">
+                    <span className="tabular font-mono text-xs text-paper-100">{score}</span>
                     {delta !== null && delta !== 0 && (
-                      <span className={cn("tabular text-[0.6rem] font-bold", delta > 0 ? "text-emerald-400" : "text-blood-500")}>
+                      <span className={cn("tabular font-mono text-[11px]", delta > 0 ? "text-positive" : "text-negative")}>
                         {delta > 0 ? `+${delta}` : delta}
                       </span>
                     )}
                   </div>
                   <div className="absolute inset-x-3 bottom-2.5">
-                    <h3 className="font-display text-lg font-bold uppercase leading-tight tracking-[0.06em] text-white group-hover/img:text-chakra-400">
+                    <h3 className="text-sm font-medium text-paper-100 transition-colors group-hover/img:text-ember-300">
                       {entry.eraLabel}
                     </h3>
                   </div>
                 </button>
 
                 <div className="flex flex-1 flex-col p-4">
-                  <Meter value={(score / Math.max(1, peakPower)) * 100} color={theme.accent} height={5} />
-                  <p className="mt-3 text-[0.82rem] leading-relaxed text-slate-300">{entry.description}</p>
+                  <Meter value={(score / Math.max(1, peakPower)) * 100} color={BAR_ACCENT} height={4} />
+                  <p className="mt-3 text-sm leading-relaxed text-paper-300">{entry.description}</p>
 
                   {entry.powerContext && (
-                    <div className="mt-3 rounded-xl border border-white/8 bg-black/30 px-3 py-2">
-                      <p className="text-[0.54rem] uppercase tracking-[0.28em] text-slate-500">Era Power Profile</p>
-                      <p className="mt-0.5 text-xs text-slate-200">{entry.powerContext}</p>
+                    <div className="mt-3 rounded-md border border-line bg-ink-850 px-3 py-2">
+                      <p className="text-xs text-paper-500">Era power profile</p>
+                      <p className="mt-0.5 text-xs text-paper-100">{entry.powerContext}</p>
                     </div>
                   )}
 
                   {entry.notes && entry.notes.length > 0 && (
-                    <ul className="mt-3 space-y-1 text-[0.72rem] text-slate-400">
+                    <ul className="mt-3 space-y-1 text-xs text-paper-300">
                       {entry.notes.map((note) => (
                         <li key={note} className="flex gap-2">
-                          <span style={{ color: theme.accent }}>▸</span>
+                          <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-paper-500" />
                           <span>{note}</span>
                         </li>
                       ))}
@@ -572,18 +511,12 @@ export function CharacterDetail({
         </div>
       </section>
 
-      {/* ------------------------------------------------ Multi-Source Gallery Grid */}
+      {/* ------------------------------------------------ gallery */}
       {gallery.length > 1 && (
-        <section id="detail-gallery" className="glass rounded-3xl p-5 sm:p-7">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/8 pb-4">
-            <div>
-              <p className="font-display text-[0.66rem] font-semibold uppercase tracking-[0.42em] text-chakra-500">
-                画 Multi-Source Visual Archive
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.08em] text-white">
-                {character.name} — Multi-Image Gallery ({gallery.length})
-              </h2>
-            </div>
+        <section id="detail-gallery" className="card scroll-mt-[180px] p-5 sm:p-6">
+          <div className="flex items-center gap-3 border-b border-line pb-4">
+            <Stamp kanji="画" size={32} />
+            <h2 className="text-xl font-medium text-paper-100">Gallery ({gallery.length})</h2>
           </div>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {gallery.map((item, idx) => (
@@ -595,23 +528,17 @@ export function CharacterDetail({
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
                 className={cn(
-                  "shinobi-card group relative aspect-4/5 overflow-hidden text-left",
-                  idx === safeIndex && "ring-2 ring-chakra-500",
+                  "group relative aspect-4/5 cursor-pointer overflow-hidden rounded-lg border text-left",
+                  idx === safeIndex ? "border-ember-400/60" : "border-line hover:border-line-strong",
                 )}
               >
-                <SmartImage
-                  src={item.url}
-                  name={character.name}
-                  alt={item.caption}
-                  width={360}
-                  className="h-full w-full transition-transform duration-500 group-hover:scale-105"
-                />
+                <SmartImage src={item.url} name={character.name} alt={item.caption} width={360} className="h-full w-full" />
                 <div className="portrait-scrim absolute inset-0" />
-                <span className="absolute left-2 top-2 rounded-full border border-white/15 bg-black/70 px-2 py-0.5 text-[0.55rem] font-semibold uppercase tracking-wider text-chakra-400 backdrop-blur-sm">
+                <span className="absolute top-2 left-2 inline-flex h-5 items-center rounded border border-line bg-ink-950/85 px-1.5 text-[11px] text-paper-300">
                   {item.source}
                 </span>
                 <div className="absolute inset-x-2.5 bottom-2">
-                  <p className="truncate text-xs font-semibold text-white">{item.caption}</p>
+                  <p className="truncate text-xs font-medium text-paper-100">{item.caption}</p>
                 </div>
               </button>
             ))}
@@ -619,10 +546,10 @@ export function CharacterDetail({
         </section>
       )}
 
-      {/* ------------------------------------------------ Full-Page Two-Column Dossier Details */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="space-y-6">
-          <DetailCard id="dossier" title="Personal Dossier" kanji="帳">
+      {/* ------------------------------------------------ dossier columns */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="space-y-4">
+          <DetailCard id="dossier" title="Personal dossier" kanji="帳">
             <dl>
               <InfoRow label="Birthday">{birthdate ?? "Unknown"}</InfoRow>
               {eras(character).map((era) => (
@@ -636,17 +563,17 @@ export function CharacterDetail({
               <InfoRow label={physical.era ? `Weight · ${physical.era}` : "Weight"}>{physical.weight ?? "Unknown"}</InfoRow>
               <InfoRow label="Species">{character.personal?.species ?? "Human"}</InfoRow>
               <InfoRow label="Registration">
-                <span className="tabular">{character.rank?.ninjaRegistration ?? "—"}</span>
+                <span className="tabular font-mono text-xs">{character.rank?.ninjaRegistration ?? "—"}</span>
               </InfoRow>
             </dl>
           </DetailCard>
 
-          <DetailCard id="service" title="Service Record" kanji="務">
+          <DetailCard id="service" title="Service record" kanji="務">
             <dl>
               <InfoRow label="Affiliation">
                 <span className="flex flex-wrap justify-end gap-1">
                   {affiliations(character).map((entry) => (
-                    <button key={entry} type="button" onClick={() => onCategory("village", entry)}>
+                    <button key={entry} type="button" className="cursor-pointer" onClick={() => onCategory("village", entry)}>
                       <Pill color={themeFor(entry).accent}>{shortName(entry)}</Pill>
                     </button>
                   ))}
@@ -667,8 +594,8 @@ export function CharacterDetail({
               <InfoRow label="Teams">
                 <span className="flex flex-wrap justify-end gap-1">
                   {toList(character.personal?.team).map((team) => (
-                    <button key={team} type="button" onClick={() => onCategory("team", team)}>
-                      <Pill color="#6fd3ff">{team}</Pill>
+                    <button key={team} type="button" className="cursor-pointer" onClick={() => onCategory("team", team)}>
+                      <Pill>{team}</Pill>
                     </button>
                   ))}
                   {toList(character.personal?.team).length === 0 && "—"}
@@ -677,9 +604,7 @@ export function CharacterDetail({
               <InfoRow label="Classification">
                 <span className="flex flex-wrap justify-end gap-1">
                   {classifications(character).map((entry) => (
-                    <Pill key={entry} color="#ffb347">
-                      {entry}
-                    </Pill>
+                    <Pill key={entry}>{entry}</Pill>
                   ))}
                   {classifications(character).length === 0 && "—"}
                 </span>
@@ -688,25 +613,25 @@ export function CharacterDetail({
             </dl>
           </DetailCard>
 
-          <DetailCard id="power" title="Combat Chakra Breakdown" kanji="力">
+          <DetailCard id="power" title="Combat chakra breakdown" kanji="力">
             <div className="space-y-3">
               {power.parts.map((part) => (
                 <div key={part.label}>
-                  <div className="flex items-baseline justify-between text-[0.66rem] uppercase tracking-[0.18em]">
-                    <span className="text-slate-400">{part.label}</span>
-                    <span className="tabular text-slate-300">+{part.value}</span>
+                  <div className="flex items-baseline justify-between text-xs">
+                    <span className="text-paper-300">{part.label}</span>
+                    <span className="tabular font-mono text-paper-100">+{part.value}</span>
                   </div>
                   <div className="mt-1">
-                    <Meter value={(part.value / 30) * 100} color={theme.accent} height={5} />
+                    <Meter value={(part.value / 30) * 100} color={BAR_ACCENT} height={4} />
                   </div>
-                  <p className="mt-1 text-[0.64rem] text-slate-500">{part.note}</p>
+                  <p className="mt-1 text-xs text-paper-500">{part.note}</p>
                 </div>
               ))}
             </div>
 
             {natures.length > 0 && (
               <div className="mt-5">
-                <p className="text-[0.62rem] uppercase tracking-[0.3em] text-slate-500">Nature transformations</p>
+                <p className="text-xs text-paper-500">Nature transformations</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {natures.map((nature) => (
                     <Pill key={nature} color={natureColor(nature)}>
@@ -719,31 +644,29 @@ export function CharacterDetail({
 
             {kekkei.length > 0 && (
               <div className="mt-4">
-                <p className="text-[0.62rem] uppercase tracking-[0.3em] text-slate-500">Kekkei genkai</p>
+                <p className="text-xs text-paper-500">Kekkei genkai</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {kekkei.map((entry) => (
-                    <Pill key={entry} color="#c4a0ff">
-                      {entry}
-                    </Pill>
+                    <Pill key={entry}>{entry}</Pill>
                   ))}
                 </div>
               </div>
             )}
 
             {character.personal?.tailedBeast && (
-              <div className="mt-4 rounded-xl border border-chakra-500/25 bg-chakra-500/8 p-3">
-                <p className="text-[0.62rem] uppercase tracking-[0.3em] text-chakra-400">Tailed beast</p>
-                <p className="mt-1 text-sm text-slate-200">{stripNote(character.personal.tailedBeast)}</p>
+              <div className="mt-4 rounded-lg border border-line bg-ink-900 p-3">
+                <p className="text-xs text-paper-500">Tailed beast</p>
+                <p className="mt-1 text-sm text-paper-100">{stripNote(character.personal.tailedBeast)}</p>
               </div>
             )}
 
             {(character.uniqueTraits?.length ?? 0) > 0 && (
               <div className="mt-4">
-                <p className="text-[0.62rem] uppercase tracking-[0.3em] text-slate-500">Unique traits</p>
-                <ul className="mt-2 space-y-1 text-sm text-slate-300">
+                <p className="text-xs text-paper-500">Unique traits</p>
+                <ul className="mt-2 space-y-1 text-sm text-paper-300">
                   {character.uniqueTraits?.map((trait) => (
                     <li key={trait} className="flex gap-2">
-                      <span className="text-chakra-500">▸</span>
+                      <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-paper-500" />
                       {trait}
                     </li>
                   ))}
@@ -752,25 +675,25 @@ export function CharacterDetail({
             )}
           </DetailCard>
 
-          <DetailCard id="official" title="Official Databook Stats" kanji="帳">
+          <DetailCard id="official" title="Official databook stats" kanji="公">
             {officialLoading && !official ? (
-              <p className="text-sm text-slate-500">Loading printed databook stats…</p>
+              <p className="text-sm text-paper-500">Loading printed databook stats</p>
             ) : !official ? (
-              <p className="text-sm text-slate-500">
-                No printed databook coverage for this shinobi — official stats exist only for characters featured in
-                Rin no Sho, Tō no Sho or Sha no Sho. The Chakra Index falls back to the estimate above.
+              <p className="text-sm leading-relaxed text-paper-300">
+                No printed databook coverage for this shinobi — official stats exist only for characters featured in Rin no
+                Sho, Tō no Sho or Sha no Sho. The Chakra Index falls back to the estimate above.
               </p>
             ) : (
               <>
-                <div className="overflow-x-auto scroll-rail">
+                <div className="scroll-rail overflow-x-auto">
                   <table className="w-full min-w-[540px] border-collapse text-left">
                     <thead>
-                      <tr className="text-[0.6rem] uppercase tracking-[0.16em] text-slate-500">
-                        <th className="pb-2 pr-3 font-semibold">Attribute</th>
+                      <tr className="text-xs text-paper-500">
+                        <th className="pb-2 pr-3 font-medium">Attribute</th>
                         {official.rows.map((row) => (
-                          <th key={row.book} className="pb-2 pr-2 font-semibold">
+                          <th key={row.book} className="pb-2 pr-2 font-medium">
                             <span className="block">{row.book}</span>
-                            <span className="block text-[0.55rem] normal-case tracking-normal text-slate-600">{row.bookTitle}</span>
+                            <span className="block text-[11px] font-normal text-paper-500">{row.bookTitle}</span>
                           </th>
                         ))}
                       </tr>
@@ -788,14 +711,14 @@ export function CharacterDetail({
                           ["Hand seals", "seals"],
                         ] as [string, keyof DatabookRow][]
                       ).map(([label, key]) => (
-                        <tr key={key} className="border-t border-white/5">
-                          <td className="py-1.5 pr-3 text-[0.68rem] uppercase tracking-[0.14em] text-slate-400">{label}</td>
+                        <tr key={key} className="border-t border-line">
+                          <td className="py-1.5 pr-3 text-xs text-paper-300">{label}</td>
                           {official.rows.map((row) => (
                             <td key={row.book} className="py-1.5 pr-2">
-                              <span className="tabular text-sm text-slate-200">{row[key]}</span>
-                              <span className="ml-2 inline-block h-1 w-14 rounded-full bg-white/8 align-middle">
+                              <span className="tabular font-mono text-sm text-paper-100">{row[key]}</span>
+                              <span className="ml-2 inline-block h-1 w-14 rounded-full bg-ink-700 align-middle">
                                 <span
-                                  className="block h-full rounded-full bg-gradient-to-r from-chakra-600 to-chakra-400"
+                                  className="block h-full rounded-full bg-ember-400"
                                   style={{ width: `${(Number(row[key]) / 5) * 100}%` }}
                                 />
                               </span>
@@ -803,19 +726,19 @@ export function CharacterDetail({
                           ))}
                         </tr>
                       ))}
-                      <tr className="border-t border-chakra-500/25">
-                        <td className="py-2 pr-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-chakra-400">Total</td>
+                      <tr className="border-t border-line-strong">
+                        <td className="py-2 pr-3 text-xs font-medium text-ember-300">Total</td>
                         {official.rows.map((row) => (
                           <td key={row.book} className="py-2 pr-2">
-                            <span className="tabular font-display text-base font-bold text-white">{row.total}</span>
-                            <span className="text-[0.6rem] text-slate-600"> /{OFFICIAL_MAX_TOTAL} max</span>
+                            <span className="tabular font-mono text-base font-medium text-paper-100">{row.total}</span>
+                            <span className="text-xs text-paper-500"> /{OFFICIAL_MAX_TOTAL} max</span>
                           </td>
                         ))}
                       </tr>
                     </tbody>
                   </table>
                 </div>
-                <p className="mt-3 text-[0.68rem] leading-relaxed text-slate-500">
+                <p className="mt-3 text-xs leading-relaxed text-paper-500">
                   Printed values from the official Shueisha databooks ({official.rows.map((row) => row.bookTitle).join(", ")}),
                   fetched live from the official series wiki — the Chakra Index is the latest total normalised against the
                   published record of {OFFICIAL_MAX_TOTAL}.
@@ -825,60 +748,54 @@ export function CharacterDetail({
           </DetailCard>
         </div>
 
-        <div className="space-y-6">
-          <DetailCard id="jutsu" title={`Jutsu Arsenal · ${formatNumber(jutsuList.length)}`} kanji="術">
+        <div className="space-y-4">
+          <DetailCard id="jutsu" title={`Jutsu arsenal · ${formatNumber(jutsuList.length)}`} kanji="術">
             {jutsuList.length === 0 ? (
-              <p className="text-sm text-slate-500">No techniques logged for this shinobi.</p>
+              <p className="text-sm text-paper-500">No techniques logged for this shinobi.</p>
             ) : (
               <>
                 <input
                   value={jutsuFilter}
                   onChange={(event) => setJutsuFilter(event.target.value)}
-                  placeholder="Filter techniques…"
-                  className="mb-3 w-full rounded-full border border-white/10 bg-ink-900/70 px-3.5 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:border-chakra-500/50 focus:outline-none"
+                  placeholder="Filter techniques"
+                  aria-label="Filter techniques"
+                  className="mb-3 h-9 w-full rounded-lg border border-line bg-ink-900 px-3 text-sm text-paper-100 placeholder:text-paper-500 focus:border-ember-400/50 focus:outline-none"
                 />
                 <div className="max-h-96 overflow-y-auto pr-1">
                   <ul className="grid gap-1.5 sm:grid-cols-2">
                     {filteredJutsu.map((jutsu) => (
-                      <li
-                        key={jutsu}
-                        className="flex items-start gap-2 rounded-lg border border-white/5 bg-white/2 px-2.5 py-2 text-[0.78rem] text-slate-300"
-                      >
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: theme.accent }} />
+                      <li key={jutsu} className="flex items-start gap-2 rounded-md border border-line bg-ink-900 px-2.5 py-2 text-xs text-paper-300">
+                        <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-paper-500" />
                         <span>{jutsu}</span>
                       </li>
                     ))}
-                    {filteredJutsu.length === 0 && <li className="text-sm text-slate-500">No match.</li>}
+                    {filteredJutsu.length === 0 && <li className="text-sm text-paper-500">No match.</li>}
                   </ul>
                 </div>
               </>
             )}
           </DetailCard>
 
-          <DetailCard id="arsenal" title="Tools & Equipment" kanji="具">
+          <DetailCard id="arsenal" title="Tools & equipment" kanji="具">
             {(character.tools?.length ?? 0) === 0 ? (
-              <p className="text-sm text-slate-500">No tools recorded.</p>
+              <p className="text-sm text-paper-500">No tools recorded.</p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
                 {character.tools?.map((tool) => (
-                  <Pill key={tool} color="#9fb2c9">
-                    {tool}
-                  </Pill>
+                  <Pill key={tool}>{tool}</Pill>
                 ))}
               </div>
             )}
           </DetailCard>
 
-          <DetailCard id="family" title="Family & Lineage" kanji="家">
+          <DetailCard id="family" title="Family & lineage" kanji="家">
             {family.length === 0 ? (
-              <p className="text-sm text-slate-500">No relatives listed in the databook.</p>
+              <p className="text-sm text-paper-500">No relatives listed in the databook.</p>
             ) : (
               <div className="space-y-2">
                 {family.map((entry) => (
-                  <div key={entry.relation} className="rounded-xl border border-white/6 bg-white/2 p-2.5">
-                    <p className="text-[0.6rem] uppercase tracking-[0.28em] text-slate-500">
-                      {entry.relation.replace(/([A-Z])/g, " $1").trim()}
-                    </p>
+                  <div key={entry.relation} className="rounded-lg border border-line bg-ink-900 p-2.5">
+                    <p className="text-xs text-paper-500">{entry.relation.replace(/([A-Z])/g, " $1").trim()}</p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {entry.names.map((name) => {
                         const found = findCharacter(name);
@@ -887,26 +804,18 @@ export function CharacterDetail({
                             key={name}
                             type="button"
                             onClick={() => onOpen(found)}
-                            className="chip chip-button"
                             title={`Open ${found.name}`}
+                            className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md border border-line bg-ink-800 px-2 text-xs text-paper-300 hover:border-line-strong hover:text-paper-100"
                           >
                             {found.images?.[0] ? (
-                              <SmartImage
-                                src={found.images[0]}
-                                name={found.name}
-                                alt={found.name}
-                                width={60}
-                                className="-ml-1 h-5 w-5 rounded-full"
-                              />
+                              <SmartImage src={found.images[0]} name={found.name} alt={found.name} width={60} className="h-4 w-4 rounded-full" />
                             ) : (
-                              <span className="font-display text-[0.6rem] text-chakra-400">{initials(found.name)}</span>
+                              <span className="font-mono text-[11px] text-paper-500">{initials(found.name)}</span>
                             )}
                             {found.name}
                           </button>
                         ) : (
-                          <span key={name} className="chip">
-                            {name}
-                          </span>
+                          <Pill key={name}>{name}</Pill>
                         );
                       })}
                     </div>
@@ -916,7 +825,7 @@ export function CharacterDetail({
             )}
           </DetailCard>
 
-          <DetailCard id="debut" title="Debut & Media" kanji="初">
+          <DetailCard id="debut" title="Debut & media" kanji="初">
             <dl>
               {(
                 [
@@ -934,16 +843,16 @@ export function CharacterDetail({
             {(character.voiceActors?.japanese || character.voiceActors?.english) && (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="text-[0.6rem] uppercase tracking-[0.28em] text-slate-500">Japanese voice</p>
-                  <ul className="mt-1 space-y-0.5 text-sm text-slate-300">
+                  <p className="text-xs text-paper-500">Japanese voice</p>
+                  <ul className="mt-1 space-y-0.5 text-sm text-paper-300">
                     {toList(character.voiceActors?.japanese).map((actor) => (
                       <li key={actor}>{actor}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="text-[0.6rem] uppercase tracking-[0.28em] text-slate-500">English voice</p>
-                  <ul className="mt-1 space-y-0.5 text-sm text-slate-300">
+                  <p className="text-xs text-paper-500">English voice</p>
+                  <ul className="mt-1 space-y-0.5 text-sm text-paper-300">
                     {toList(character.voiceActors?.english).map((actor) => (
                       <li key={actor}>{actor}</li>
                     ))}
@@ -954,16 +863,14 @@ export function CharacterDetail({
 
             {character.personal?.titles && character.personal.titles.length > 0 && (
               <div className="mt-4">
-                <p className="text-[0.6rem] uppercase tracking-[0.28em] text-slate-500">Databook epithets</p>
+                <p className="text-xs text-paper-500">Databook epithets</p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {character.personal.titles
                     .map((raw) => cleanTitle(raw))
                     .filter((title): title is string => Boolean(title))
                     .slice(0, 8)
                     .map((title) => (
-                      <Pill key={title} color="#ffb347">
-                        {title}
-                      </Pill>
+                      <Pill key={title}>{title}</Pill>
                     ))}
                 </div>
               </div>
@@ -975,35 +882,23 @@ export function CharacterDetail({
   );
 }
 
-function DetailCard({
-  id,
-  title,
-  kanji,
-  children,
-}: {
-  id: string;
-  title: string;
-  kanji: string;
-  children: ReactNode;
-}) {
+function DetailCard({ id, title, kanji, children }: { id: string; title: string; kanji: string; children: ReactNode }) {
   return (
-    <section id={`detail-${id}`} className="glass rounded-2xl p-4 sm:p-5">
-      <div className="mb-3 flex items-center gap-2 border-b border-white/8 pb-2">
-        <span className="font-display text-lg leading-none text-chakra-500">{kanji}</span>
-        <h3 className="font-display text-sm font-bold uppercase tracking-[0.26em] text-white">{title}</h3>
+    <section id={`detail-${id}`} className="card scroll-mt-[180px] p-4 sm:p-5">
+      <div className="mb-3 flex items-center gap-2.5 border-b border-line pb-2.5">
+        <Stamp kanji={kanji} size={24} />
+        <h3 className="text-sm font-medium text-paper-100">{title}</h3>
       </div>
       {children}
     </section>
   );
 }
 
-function QuickMetric({ label, value, accent }: { label: string; value: string; accent: string }) {
+function QuickMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-white/8 bg-black/25 px-3 py-2">
-      <p className="text-[0.58rem] uppercase tracking-[0.26em] text-slate-500">{label}</p>
-      <p className="tabular font-display text-2xl font-bold leading-tight" style={{ color: accent }}>
-        {value}
-      </p>
+    <div className="rounded-lg border border-line bg-ink-900 px-3 py-2.5">
+      <p className="text-xs text-paper-500">{label}</p>
+      <p className="tabular mt-0.5 font-mono text-xl font-medium text-paper-100">{value}</p>
     </div>
   );
 }
