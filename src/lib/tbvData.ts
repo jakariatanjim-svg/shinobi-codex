@@ -254,7 +254,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     ],
     debut: {
       manga: "Boruto Chapter 59",
-      anime: "Boruto Episode 291",
+      anime: "Boruto Episode 289",
       appearsIn: "Anime, Manga (Two Blue Vortex)",
     },
     family: {
