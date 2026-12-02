@@ -2,68 +2,66 @@
 
 # Shinobi Codex
 
-**Character Databook for *Naruto*, *Naruto Shippūden*, and *Boruto: Two Blue Vortex***
+A searchable character databook for the *Naruto* universe.
 
-[![Open Shinobi Codex](https://img.shields.io/badge/Open_Live_Site-Shinobi_Codex-F38020?style=for-the-badge)](https://shinobicodex.pages.dev/)
+[Open the live app](https://shinobicodex.pages.dev/)
 
 </div>
 
 ---
 
-## About
+## Overview
 
-**Shinobi Codex** is a fan-made interactive databook covering the entire Naruto universe — from the Academy days of Part I and the Fourth Shinobi World War to the *Boruto: Two Blue Vortex* era.
+Shinobi Codex is an unofficial, browser-based reference for *Naruto*, *Naruto Shippūden*, *Boruto: Naruto Next Generations*, and *Boruto: Two Blue Vortex*. Search the character archive, explore clans and factions, and follow characters across their story eras.
 
-Browse every recorded character, explore clans and hidden villages, trace era-by-era character timelines, and inspect official databook stats — all directly in your browser.
+## Features
 
----
+- **Search and filter:** Find characters by name, village, clan, rank, team, status, nature type, kekkei genkai, and affiliation.
+- **Character profiles:** Review personal details, jutsu, tools, family links, voice cast, and image galleries.
+- **Era timelines:** Compare character histories, forms, notes, and power progression across the series.
+- **World index:** Browse clans, villages, teams, tailed beasts, Akatsuki, Kara, and the Shinju.
+- **Databook statistics:** View printed stat tables and their source book when available.
+- **Chakra Index:** Compare characters using a project-calculated score based on recorded abilities and classifications. It is not an official or canon statistic.
+- **Local data cache:** Archive data is cached in your browser for faster repeat visits. An internet connection is needed to sync public data and load remote artwork.
 
-## Key Features
+## Run locally
 
-- **Instant Global Search & Discovery** — Search characters, clans, and hidden villages from anywhere on the site (press `/` on a keyboard to focus search, or use the dice button to jump to a random shinobi).
-- **Advanced Character Browser** — Filter the full roster by village, clan, ninja rank, nature transformation, kekkei genkai, team, organization, status, and Chakra Index.
-- **Complete Character Dossiers** — Open full profiles with biographies, filterable jutsu lists, nature types, tools, clickable family links, debuts, voice actors, and multi-image artwork galleries.
-- **Era Timelines** — Track how characters evolve from their earliest appearances to their peak forms, with era-matched visuals, notes, and power growth.
-- **Official Databook Stats & Chakra Index** — View printed stats from the official Shueisha Naruto databooks (*Rin no Sho*, *Tō no Sho*, and *Sha no Sho*) where available, alongside a unified Chakra Index.
-- **Clans, Villages & Factions** — Browse clan leaderboards, hidden village strength reports, bloodline limits (kekkei genkai), squad rosters, tailed beasts, Akatsuki, and Kara & Shinju.
-- **Fast Repeat Visits & Offline Access** — After loading once, the databook stays saved locally in your browser so later visits open immediately and remain browsable even when offline.
+### Requirements
 
----
+- Node.js `20.19+` or `22.12+`
+- npm
 
-## How to Open & Install
+### Start the development server
 
-### Open in Your Browser
+```bash
+git clone https://github.com/jakariatanjim-svg/shinobi-codex.git
+cd shinobi-codex
+npm ci
+npm run dev
+```
 
-Visit **[shinobicodex.pages.dev](https://shinobicodex.pages.dev/)** directly from any phone, tablet, or computer — no sign-up or download needed.
+Vite prints the local development URL in the terminal.
 
-### Install to Your Home Screen or Desktop (Optional)
+### Other commands
 
-You can also install Shinobi Codex like an app for quick, full-screen access:
+```bash
+npm run typecheck  # Check TypeScript
+npm run build      # Create a production build in dist/
+npm run preview    # Preview the production build locally
+```
 
-- **Android / Desktop (Chrome or Edge):** Open the live site, then click the **Install** icon in the address bar (or open the browser menu and select **Install app** / **Add to Home screen**).
-- **iPhone / iPad (Safari):** Open the live site, tap the **Share** button, and choose **Add to Home Screen**.
+Run `npm run build` before `npm run preview`.
 
----
+## Data and attribution
 
-## Requirements
+- **Character archive:** [Dattebayo API](https://dattebayo-api.onrender.com), supplemented with curated project data.
+- **Databook statistics:** Retrieved from Naruto Wiki pages on Fandom, which transcribe figures from Shueisha’s *Rin no Sho*, *Tō no Sho*, and *Sha no Sho*. Shinobi Codex does not fetch these figures directly from Shueisha.
+- **Artwork:** Public image sources include Fandom MediaWiki and AniList.
 
-- Any modern web browser (Chrome, Safari, Firefox, or Edge) on mobile, tablet, or desktop.
-- An internet connection on your first visit to load character data and artwork.
+The archive cache is stored locally in IndexedDB; databook-stat cache is stored in the browser’s local storage. The app requests data or images from the public sources above as needed.
 
----
+## Disclaimer
 
-## Privacy
+Shinobi Codex is an unofficial, non-commercial fan project. It is not affiliated with or endorsed by Shueisha, TV Tokyo, Studio Pierrot, Masashi Kishimoto, Mikio Ikemoto, or other rights holders. *Naruto* and *Boruto* and their characters remain the property of their respective owners.
 
-- **No account required:** Shinobi Codex does not ask for logins, accounts, or personal information.
-- **Local browser cache:** Databook entries and stats are stored locally in your browser solely to speed up return visits and support offline browsing. You can clear this stored data at any time in your browser settings.
-- **External data & artwork:** When syncing data or loading images, your browser fetches public anime/manga information and artwork from third-party archives (Dattebayo API, Naruto Wiki, and AniList).
-
----
-
-## Credits & Disclaimer
-
-- **Character archive:** [Dattebayo API](https://dattebayo-api.onrender.com)
-- **Official databook figures & artwork references:** Naruto Wiki (*Rin no Sho*, *Tō no Sho*, *Sha no Sho*) and AniList
-- **Franchise:** *Naruto*, *Naruto Shippūden*, *Boruto: Naruto Next Generations*, and *Boruto: Two Blue Vortex* belong to Masashi Kishimoto, Mikio Ikemoto, Shueisha, TV Tokyo, and Studio Pierrot.
-
-Shinobi Codex is an unofficial, non-commercial fan project made for fans of the series and is not affiliated with or endorsed by the rights holders.
+For corrections or suggestions, [open an issue](https://github.com/jakariatanjim-svg/shinobi-codex/issues).
