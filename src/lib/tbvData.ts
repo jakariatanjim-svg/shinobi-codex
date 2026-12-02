@@ -638,13 +638,13 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
     rankUpdate: { "Two Blue Vortex": "Genin" },
   },
   "Naruto Uzumaki": {
-    statusUpdate: "Sealed in Daikokuten",
+    statusUpdate: "Incapacitated — sealed in Daikokuten",
   },
   "Hinata Hyūga": {
-    statusUpdate: "Sealed in Daikokuten",
+    statusUpdate: "Incapacitated — sealed in Daikokuten",
   },
   "Sasuke Uchiha": {
-    statusUpdate: "Trapped in a Divine Tree",
+    statusUpdate: "Incapacitated — trapped in a Divine Tree",
   },
   Kurama: {
     extraClassifications: ["Two Blue Vortex"],
