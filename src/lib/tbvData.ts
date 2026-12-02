@@ -190,7 +190,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     uniqueTraits: [
       "Evolved from Bug after he was devoured by a Claw Grime in Kara's hideout",
       "Target of obsession is Eida (Ada); capable of autonomous body division",
-      "Invaded Konohagakure ahead of schedule with up to 200 chakra-masked clones to force Eida to expose herself via Senrigan before being overcome by Konoha's forces and Boruto (Ch. 28–34)",
+      "Invaded Konohagakure ahead of schedule with chakra-masked clones, using his Division to force Eida to expose herself via Senrigan before being overcome by Konoha's forces and Boruto (Ch. 28–34)",
     ],
     personal: {
       species: "Divine Tree (Shinju)",
@@ -231,7 +231,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       "Transplanted with the DNA of Shibai Ōtsutsuki by Amado",
       "Senrigan can observe any event currently happening anywhere in the world or dimensions, and any event in the past up to her birth",
       "Omnipotence rewrote the memories of humanity, swapping Boruto Uzumaki and Kawaki's lives",
-      "Deduced that Mamushi could trace her location whenever she observed him through the Senrigan, surviving his 200-clone assault on Konoha with Daemon's protection (Ch. 28–34)",
+      "Deduced that Mamushi could trace her location whenever she observed him through the Senrigan, surviving his clone invasion of Konoha with Daemon's protection (Ch. 28–34)",
     ],
     personal: {
       sex: "Female",
@@ -270,7 +270,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
     uniqueTraits: [
       "Instantly and automatically reflects any attack or killing intent back onto the attacker when his palms touch another person",
       "Surpasses Jigen and Limitless Code in raw hand-to-hand speed and physical force",
-      "Unleashed at full strength by Shikamaru to defend Eida during Mamushi's 200-clone invasion of Konohagakure (Ch. 31–33)",
+      "Unleashed at full strength by Shikamaru to defend Eida during Mamushi's clone invasion of Konohagakure (Ch. 31–33)",
     ],
     personal: {
       sex: "Male",
@@ -702,7 +702,7 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
     extraClassifications: ["Sensor Type", "Two Blue Vortex"],
     extraTraits: [
       "Developed Mind Body Transmission Formation under Kashin Koji's guidance, turning linked allies into vibration-sensing receivers able to detect Mamushi's chakra-suppressed clones (Ch. 27–31)",
-      "Survived a fatal injury from Jura thanks to Himawari's Kurama healing and played a decisive sensory role defending Konoha during Mamushi's 200-clone raid",
+      "Survived a fatal injury from Jura thanks to Himawari's Kurama healing and played a decisive sensory role defending Konoha during Mamushi's clone invasion",
     ],
     ageUpdate: { "Two Blue Vortex": "15" },
     rankUpdate: { "Two Blue Vortex": "Chūnin" },

@@ -190,7 +190,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 99,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/c/c5/Jura_Kicks_Boruto.png",
       description:
-        "Recognizing that Jura cannot be defeated alone, Boruto strikes a desperate pact with Momoshiki — offering his body once Jura falls — and consciously reactivates Karma alongside a Scientific Ninja Katana rebuilt by Sumire Kakei to auto-sustain Uchiha Style Kenjutsu: Hagoromo against Mamushi's 200-clone invasion of Konoha. After Code exposes his trap and abducts Sarada, Boruto storms the Shinju hideout, slashes Code's face, lands Uzuhiko, and teleports Sarada to safety moments before Jura returns.",
+        "Recognizing that Jura cannot be defeated alone, Boruto strikes a desperate pact with Momoshiki — offering his body once Jura falls — and consciously reactivates Karma alongside a Scientific Ninja Katana rebuilt by Sumire Kakei to auto-sustain Uchiha Style Kenjutsu: Hagoromo against Mamushi's clone invasion of Konoha. After Code exposes his trap and abducts Sarada, Boruto storms the Shinju hideout, slashes Code's face, lands Uzuhiko, and teleports Sarada to safety moments before Jura returns.",
       powerContext:
         "Deliberate Karma activation via Momoshiki pact, Sumire-upgraded Hagoromo katana, Flying Thunder God, Rasengan Uzuhiko.",
       notes: [
@@ -273,7 +273,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 92,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/8/86/Himawari_Part_II.png",
       description:
-        "Discovers that Kurama reincarnated directly inside her body, healing Inojin's lethal wound and clashing with Jura during his first raid on Konoha. Following the Land of Wind crisis, she trains closely with Kurama to master her nature as a chakra incarnation (Ch. 25), fights alongside Team 10 during Mamushi's 200-clone assault on Konoha (Ch. 28–33), and stands firm in her faith in Boruto during a tense dinner with Kawaki (Ch. 38–39).",
+        "Discovers that Kurama reincarnated directly inside her body, healing Inojin's lethal wound and clashing with Jura during his first raid on Konoha. Following the Land of Wind crisis, she trains closely with Kurama to master her nature as a chakra incarnation (Ch. 25), fights alongside Team 10 against Mamushi's clones in Konoha (Ch. 28–33), and stands firm in her faith in Boruto during a tense dinner with Kawaki (Ch. 38–39).",
       powerContext: "Reincarnated Kurama link, Tailed Beast Ball, instantaneous regeneration of self and allies.",
       notes: [
         "Reincarnated Nine-Tails Jinchūriki; fought Jura 1-on-1",
@@ -334,12 +334,12 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 97,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/4/4b/Ada_Using_Omnipotence.png",
       description:
-        "Unleashes Omnipotence in response to Kawaki's wish, rewriting global human memory. Warned by Kashin Koji that Mamushi is hunting her (Ch. 25), she deduces Mamushi can trace her location whenever she watches him through the Senrigan and endures Shikamaru's high-risk bait strategy as Daemon and Konoha repel Mamushi's 200-clone invasion (Ch. 28–34).",
+        "Unleashes Omnipotence in response to Kawaki's wish, rewriting global human memory. Warned by Kashin Koji that Mamushi is hunting her (Ch. 25), she deduces Mamushi can trace her location whenever she watches him through the Senrigan and endures Shikamaru's high-risk bait strategy as Daemon and Konoha repel Mamushi's clone invasion (Ch. 28–34).",
       powerContext: "Omnipotence (planet-scale reality/memory rewrite), Senrigan.",
       notes: [
         "Rewrote global human memory",
         "Deduced Mamushi's eye-contact counter to her Senrigan (Ch. 31)",
-        "Survived Mamushi's 200-clone assault on Konoha with Daemon's protection (Ch. 28–34)",
+        "Survived Mamushi's clone invasion in Konoha with Daemon's protection (Ch. 28–34)",
       ],
     },
   ],
@@ -584,7 +584,7 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 76,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/5/55/Shikamaru_Part_III.png",
       description:
-        "Assumes leadership of Konohagakure as Acting Eighth Hokage after Naruto's disappearance, refusing formal inauguration while holding out hope for his friend. Uses pure deduction to pierce Eida's Omnipotence, secretly works with Boruto and Kashin Koji against the Shinju, orchestrates the bait-and-Daemon counterattack against Mamushi's 200-clone raid, and defends Konoha's covert strategy against Daimyo proxy Lord Kobu (Ch. 1–39).",
+        "Assumes leadership of Konohagakure as Acting Eighth Hokage after Naruto's disappearance, refusing formal inauguration while holding out hope for his friend. Uses pure deduction to pierce Eida's Omnipotence, secretly works with Boruto and Kashin Koji against the Shinju, orchestrates the bait-and-Daemon counterattack against Mamushi's clone invasion, and defends Konoha's covert strategy against Daimyo proxy Lord Kobu (Ch. 1–39).",
       powerContext: "Acting Eighth Hokage command, refined Nara shadow arts, unparalleled strategic deduction.",
       notes: [
         "Acting Eighth Hokage of Konohagakure",
