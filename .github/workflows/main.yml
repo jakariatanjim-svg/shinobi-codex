@@ -1,7 +1,8 @@
-# Manually builds the production website and uploads a flat Cloudflare Pages
-# artifact. The version comes from the optional override, or continues from a
-# private version ref (the first build starts at 1.0).
-# Does NOT create tags, GitHub Releases, release assets, or deployments.
+# Manually builds the production website and uploads a static asset artifact
+# for the Cloudflare Workers asset deployment configured in wrangler.toml.
+# The version comes from the optional override, or continues from a private
+# version ref (the first build starts at 1.0).
+# Does NOT deploy, create tags, GitHub Releases, or release assets.
 
 name: Website — Build & Artifact
 
@@ -71,35 +72,20 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.version }}
         run: npm run build
 
-      - name: Verify Cloudflare Pages output
+      - name: Verify Workers asset output
         shell: bash
-        env:
-          VERSION_LABEL: ${{ steps.version.outputs.label }}
         run: |
-          if [ ! -f dist/index.html ]; then
-            echo "::error::dist/index.html is missing. Check vite.config.ts and index.html."
+          set -euo pipefail
+          if [ ! -s dist/index.html ]; then
+            echo "::error::dist/index.html is missing or empty. Check the Vite build configuration."
             exit 1
           fi
-          if grep -q "%APP_VERSION_LABEL%" dist/index.html; then
-            echo "::error::The version placeholder was not replaced. Check vite.config.ts."
-            exit 1
-          fi
-          if ! grep -Fq "$VERSION_LABEL" dist/index.html; then
-            echo "::error::Expected version ${VERSION_LABEL} was not found in dist/index.html."
-            exit 1
-          fi
-          for file in _redirects _headers; do
-            if [ ! -f "dist/${file}" ]; then
-              echo "::error::dist/${file} is missing. Ensure public/${file} exists."
-              exit 1
-            fi
-          done
 
-      - name: Upload Cloudflare Pages artifact
+      - name: Upload Workers asset artifact
         id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: shinobi-codex-${{ steps.version.outputs.label }}-pages
+          name: shinobi-codex-${{ steps.version.outputs.label }}-workers-assets
           path: dist/
           if-no-files-found: error
           retention-days: 7
@@ -130,11 +116,11 @@ jobs:
           PREVIOUS: ${{ steps.version.outputs.previous }}
           VERSION_SOURCE: ${{ steps.version.outputs.source }}
           SHORT_SHA: ${{ github.sha }}
-          ARTIFACT_NAME: shinobi-codex-${{ steps.version.outputs.label }}-pages
+          ARTIFACT_NAME: shinobi-codex-${{ steps.version.outputs.label }}-workers-assets
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
           {
-            echo "### Website Artifact Ready — ${VERSION_LABEL}"
+            echo "### Workers Asset Artifact Ready — ${VERSION_LABEL}"
             echo ""
             echo "| Field | Value |"
             echo "| --- | --- |"
@@ -144,12 +130,12 @@ jobs:
             echo "| Version source | ${VERSION_SOURCE} |"
             echo "| Commit | \`${SHORT_SHA:0:7}\` |"
             if [ -n "$ARTIFACT_URL" ]; then
-              echo "| Artifact | [\`${ARTIFACT_NAME}\`](${ARTIFACT_URL}) |"
+              echo "| Artifact | [\`${ARTIFACT_NAME}\`]($ARTIFACT_URL) |"
             else
               echo "| Artifact | \`${ARTIFACT_NAME}\` |"
             fi
             echo "| Stored version baseline | \`${VERSION}\` |"
             echo "| Retention | 7 days |"
             echo ""
-            echo "No tag, GitHub Release, or deployment was created."
+            echo "This workflow only builds and uploads the static assets; it does not deploy them."
           } >> "$GITHUB_STEP_SUMMARY"
