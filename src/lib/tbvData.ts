@@ -518,7 +518,7 @@ export const TBV_CHARACTER_UPDATES: Record<string, TbvCharacterUpdate> = {
     extraKekkei: ["Jōgan", "Byakugan (Karma)"],
     extraClassifications: ["S-rank", "Missing-nin", "Two Blue Vortex"],
     extraTraits: [
-      "Trained for two years by Sasuke Uchiha and subsequently by Kashin Koji using Ten Directions foresight",
+      "Trained under Sasuke Uchiha for one year, then continued under Kashin Koji, who used Ten Directions to teach techniques from possible futures",
       "Channels the planetary rotation of the Earth itself into Rasengan Uzuhiko for permanent equilibrium disruption",
       "Teleports across dimensions and battlefields via custom metal badges marked with Flying Thunder God formulae",
       "Slew Matsuri in the Land of Wind and clashed 1-on-1 with Jura before escaping with Kawaki (Ch. 21–24)",
