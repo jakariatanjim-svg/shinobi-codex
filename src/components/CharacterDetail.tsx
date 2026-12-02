@@ -156,7 +156,7 @@ export function CharacterDetail({
   return (
     <div className="animate-fade space-y-6 pb-10">
       {/* ------------------------------------------------ dossier navigation */}
-      <div className="card sticky top-[120px] z-30 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+      <div className="card z-30 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:sticky sm:top-[120px]">
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
           <Button variant="ghost" icon="arrow-left" onClick={onClose}>
             Back
