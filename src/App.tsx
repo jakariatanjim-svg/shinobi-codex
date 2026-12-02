@@ -1,4 +1,4 @@
-/* Shinobi Codex — application shell (Cloudflare Pages, slash URLs, GPU polish) */
+/* Shinobi Codex — application shell (Cloudflare Pages, slash URLs) */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { LoadingScreen } from "./components/LoadingScreen";
@@ -129,15 +129,12 @@ export default function App() {
 
   return (
     <div className="codex-shell">
-      <div className="aurora h-96 w-96 animate-drift bg-chakra-600/12" style={{ top: "-8%", right: "-6%" }} />
-      <div
-        className="aurora h-[30rem] w-[30rem] animate-drift bg-shinobi-500/10"
-        style={{ top: "38%", left: "-10%", animationDelay: "-8s" }}
-      />
-      <div
-        className="aurora h-80 w-80 animate-drift bg-blood-500/8"
-        style={{ bottom: "-6%", right: "12%", animationDelay: "-13s" }}
-      />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-paper-100 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ink-950"
+      >
+        Skip to content
+      </a>
 
       <TopBar
         view={view}
@@ -155,7 +152,7 @@ export default function App() {
         syncing={syncing}
       />
 
-      <main className="mx-auto max-w-[1700px] px-4 py-7 sm:px-6 lg:px-8">
+      <main id="main" className="mx-auto max-w-[1600px] px-4 py-8 sm:px-6 lg:px-8">
         {openCharacterRecord ? (
           <CharacterDetail
             character={openCharacterRecord}
@@ -254,14 +251,10 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-16 border-t border-white/6 py-8 text-center text-xs text-slate-500">
-        <div className="mx-auto flex max-w-[1700px] flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <p className="font-display uppercase tracking-[0.28em] text-slate-400">
-            Shinobi Codex — Naruto, Shippūden & Boruto: Two Blue Vortex Databook
-          </p>
-          <p className="text-[0.68rem] text-slate-600">
-            Multi-Source Visual Archive (Fandom MediaWiki · AniList · Dattebayo) · Offline IndexedDB Cache
-          </p>
+      <footer className="mt-16 border-t border-line py-8">
+        <div className="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-2 px-4 text-xs text-paper-500 sm:flex-row sm:px-6 lg:px-8">
+          <p>Shinobi Codex — a fan-made Naruto, Shippūden & Boruto: Two Blue Vortex databook</p>
+          <p>Records: Dattebayo · Artwork: Fandom & AniList · Cached locally for repeat visits</p>
         </div>
       </footer>
     </div>

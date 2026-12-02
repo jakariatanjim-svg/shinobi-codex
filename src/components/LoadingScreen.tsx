@@ -1,7 +1,8 @@
-/* Shinobi Codex — summoning sequence */
+/* Shinobi Codex — boot screen: a quiet desk while the archive opens */
 
 import { formatNumber } from "../lib/derive";
 import type { LoadState } from "../lib/types";
+import { Button } from "./ui";
 
 const TIPS = [
   "Every databook entry is streamed live from the Dattebayo archive.",
@@ -17,31 +18,21 @@ export function LoadingScreen({ state, onRetry }: { state: LoadState; onRetry: (
 
   return (
     <div className="codex-shell flex min-h-screen flex-col items-center justify-center px-6 text-center">
-      <div className="aurora h-72 w-72 bg-chakra-600/25 animate-drift" style={{ top: "12%", left: "18%" }} />
-      <div className="aurora h-80 w-80 bg-shinobi-500/20 animate-drift" style={{ bottom: "10%", right: "14%", animationDelay: "-6s" }} />
+      <svg viewBox="0 0 48 48" className="h-14 w-14 text-ember-400" aria-hidden="true">
+        <path
+          d="M24 5l5 15.5L44 24l-15 3.5L24 43l-5-15.5L4 24l15-3.5z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+      </svg>
 
-      <div className="relative mb-10 h-48 w-48">
-        <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full seal-ring text-chakra-500/70">
-          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="6 12" opacity="0.5" />
-          <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="34 18" />
-        </svg>
-        <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full seal-ring-reverse text-shinobi-400/50">
-          <circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="18 10" />
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-display text-6xl font-bold text-white text-glow animate-pulse-soft">
-            {failed ? "封" : "忍"}
-          </span>
-        </div>
-      </div>
-
-      <p className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.5em] text-chakra-500">
-        Shinobi Codex
-      </p>
-      <h1 className="mt-3 font-display text-3xl font-bold uppercase tracking-[0.12em] text-white sm:text-4xl">
-        {failed ? "Summoning failed" : "Unsealing the databook"}
+      <p className="mt-6 text-xs text-paper-500">Shinobi Codex</p>
+      <h1 className="mt-1 text-2xl font-medium text-paper-100 sm:text-3xl">
+        {failed ? "Couldn't open the databook" : "Opening the databook"}
       </h1>
-      <p className="mt-2 max-w-md text-sm text-slate-400">
+      <p className="mt-2 max-w-md text-sm leading-relaxed text-paper-300" role="status">
         {failed
           ? state.error ?? "The Dattebayo archive could not be reached."
           : state.counts.characters > 0
@@ -50,34 +41,26 @@ export function LoadingScreen({ state, onRetry }: { state: LoadState; onRetry: (
       </p>
 
       {!failed && (
-        <div className="mt-7 w-full max-w-md">
-          <div className="meter h-2">
-            <span
-              style={{
-                width: `${Math.max(4, pct)}%`,
-                background: "linear-gradient(90deg,#f2760f,#ffb35c,#ff4d5e)",
-                boxShadow: "0 0 18px rgba(255,157,61,0.65)",
-              }}
-            />
+        <div className="mt-8 w-full max-w-md">
+          <div className="meter h-1.5">
+            <span style={{ width: `${Math.max(4, pct)}%`, background: "#ff9d3d" }} />
           </div>
-          <div className="tabular mt-2 flex justify-between text-[0.7rem] uppercase tracking-[0.24em] text-slate-500">
-            <span>Chakra transfer</span>
-            <span className="text-chakra-400">{pct}%</span>
+          <div className="mt-2 flex justify-between font-mono text-xs text-paper-500">
+            <span>Loading records</span>
+            <span className="tabular text-paper-300">{pct}%</span>
           </div>
         </div>
       )}
 
       {failed && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="mt-7 rounded-full border border-chakra-500/60 bg-chakra-500/15 px-6 py-2.5 font-display text-sm uppercase tracking-[0.24em] text-chakra-400 transition-all hover:bg-chakra-500/30"
-        >
-          Retry summoning
-        </button>
+        <Button variant="primary" size="lg" icon="refresh" className="mt-8" onClick={onRetry}>
+          Try again
+        </Button>
       )}
 
-      <p className="mt-10 max-w-sm text-[0.72rem] text-slate-600">{TIPS[Math.floor(state.progress * TIPS.length) % TIPS.length]}</p>
+      <p className="mt-10 max-w-sm text-xs leading-relaxed text-paper-500">
+        {TIPS[Math.floor(state.progress * TIPS.length) % TIPS.length]}
+      </p>
     </div>
   );
 }

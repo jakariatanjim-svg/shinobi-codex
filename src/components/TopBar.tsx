@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VIEWS, type ViewId } from "../lib/nav";
 import { cn } from "../utils/cn";
-import { formatNumber, powerOf, primaryVillage, shortName, themeFor } from "../lib/derive";
+import { formatNumber, powerOf, shortName } from "../lib/derive";
 import type { Character } from "../lib/types";
-import { SmartImage, IconButton, Kbd } from "./ui";
+import { Icon } from "./icons";
+import { IconButton, Kbd, SmartImage, Stamp } from "./ui";
 
 export interface SearchTarget {
   kind: "character" | "clan" | "village";
@@ -22,7 +23,7 @@ interface TopBarProps {
   clanNames: string[];
   villageNames: string[];
   onPick: (target: SearchTarget) => void;
-  onRandom?: () => void;   // random character picker
+  onRandom?: () => void;
   onRefresh: () => void;
   count: number;
   syncing: boolean;
@@ -114,52 +115,57 @@ export function TopBar({
     setOpen(false);
   };
 
+  const listOpen = open && results.length > 0;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-white/8 bg-ink-950/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1700px] flex-col gap-3 px-3 py-3 sm:px-4 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
-          <button type="button" onClick={() => onView("dashboard")} className="group flex items-center gap-3 text-left">
-            <span className="relative flex h-11 w-11 items-center justify-center">
-              <svg viewBox="0 0 48 48" className="absolute h-full w-full text-chakra-500/80 seal-ring">
-                <path
-                  d="M24 3l4.6 15.1L43 24l-14.4 5.9L24 45l-4.6-15.1L5 24l14.4-5.9z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-              </svg>
-              <span className="font-display text-base font-bold text-white">忍</span>
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-xl font-bold uppercase tracking-[0.16em] text-white transition-colors group-hover:text-chakra-400">
+    <header className="sticky top-0 z-40 border-b border-line bg-ink-950">
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap">
+          <button
+            type="button"
+            onClick={() => onView("dashboard")}
+            className="group flex shrink-0 cursor-pointer items-center gap-3 text-left"
+            aria-label="Shinobi Codex — overview"
+          >
+            {/* Flat registry mark: one ember shuriken, no spin, no glow. */}
+            <svg viewBox="0 0 48 48" className="h-8 w-8 text-ember-400" aria-hidden="true">
+              <path
+                d="M24 5l5 15.5L44 24l-15 3.5L24 43l-5-15.5L4 24l15-3.5z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="leading-tight">
+              <span className="block text-base font-semibold text-paper-100 transition-colors group-hover:text-ember-300">
                 Shinobi Codex
               </span>
-              <span className="block text-[0.62rem] uppercase tracking-[0.34em] text-slate-500">
-                Naruto & Two Blue Vortex
-              </span>
+              <span className="block text-xs text-paper-500">Naruto & Boruto databook</span>
             </span>
           </button>
 
           <div ref={boxRef} className="relative order-3 w-full sm:order-none sm:ml-4 sm:max-w-md sm:flex-1">
-            <div
-              className={cn(
-                "flex items-center gap-2 rounded-full border px-4 py-2 transition-colors",
-                open ? "border-chakra-500/60 bg-ink-850" : "border-white/10 bg-ink-900/70",
-              )}
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.6-3.6" />
-              </svg>
+            <div className="flex h-10 items-center gap-2 rounded-lg border border-line bg-ink-850 px-3 transition-colors focus-within:border-ember-400/50">
+              <Icon name="search" className="shrink-0 text-paper-500" />
               <input
                 ref={inputRef}
                 value={query}
+                role="combobox"
+                aria-expanded={listOpen}
+                aria-controls="global-search-listbox"
+                aria-activedescendant={listOpen ? `search-option-${cursor}` : undefined}
+                aria-label="Search the databook"
                 onChange={(event) => {
                   setQuery(event.target.value);
                   setOpen(true);
                 }}
                 onFocus={() => setOpen(true)}
                 onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setOpen(false);
+                    return;
+                  }
                   if (!results.length) return;
                   if (event.key === "ArrowDown") {
                     event.preventDefault();
@@ -170,12 +176,10 @@ export function TopBar({
                   } else if (event.key === "Enter") {
                     event.preventDefault();
                     choose(results[cursor]);
-                  } else if (event.key === "Escape") {
-                    setOpen(false);
                   }
                 }}
-                placeholder="Search shinobi, clans, villages…"
-                className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none"
+                placeholder="Search the databook"
+                className="w-full bg-transparent text-sm text-paper-100 placeholder:text-paper-500 focus:outline-none"
               />
               {query ? (
                 <button
@@ -185,104 +189,83 @@ export function TopBar({
                     setQuery("");
                     setOpen(false);
                   }}
-                  className="grid h-5 w-5 shrink-0 place-items-center rounded-full text-xs text-slate-500 transition-colors hover:bg-white/10 hover:text-white"
+                  className="grid h-6 w-6 shrink-0 cursor-pointer place-items-center rounded text-paper-500 hover:bg-ink-700 hover:text-paper-100"
                 >
-                  ✕
+                  <Icon name="x" size={14} />
                 </button>
               ) : (
                 <Kbd>/</Kbd>
               )}
             </div>
 
-            {open && results.length > 0 && (
-              <div className="glass absolute left-0 right-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-2xl p-2 shadow-2xl shadow-black/70">
+            {listOpen && (
+              <div
+                id="global-search-listbox"
+                role="listbox"
+                aria-label="Search results"
+                className="absolute inset-x-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-xl border border-line bg-ink-850 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
+              >
                 {results.map((target, index) => (
                   <button
                     key={`${target.kind}-${target.label}-${index}`}
+                    id={`search-option-${index}`}
                     type="button"
+                    role="option"
+                    aria-selected={index === cursor}
                     onMouseEnter={() => setCursor(index)}
                     onClick={() => choose(target)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors",
-                      index === cursor ? "bg-white/8" : "hover:bg-white/5",
+                      "flex w-full cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-left",
+                      index === cursor ? "bg-ink-800" : "hover:bg-ink-800/60",
                     )}
                   >
-                    <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-white/10">
+                    <span className="h-9 w-9 shrink-0 overflow-hidden rounded-md border border-line">
                       <SmartImage src={target.image} name={target.label} alt={target.label} width={120} className="h-full w-full" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold text-white">{target.label}</span>
-                      <span className="block truncate text-[0.7rem] text-slate-500">{target.sub}</span>
+                      <span className="block truncate text-sm font-medium text-paper-100">{target.label}</span>
+                      <span className="block truncate text-xs text-paper-500">{target.sub}</span>
                     </span>
-                    <span className="chip shrink-0 text-[0.6rem]">{target.kind}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-paper-500">{target.kind}</span>
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          <div className="ml-auto flex items-center gap-2">
-            <span className="hidden items-center gap-2 rounded-full border border-white/8 bg-white/3 px-3 py-1.5 text-[0.65rem] uppercase tracking-[0.2em] text-slate-400 sm:flex">
-              <span className={cn("h-1.5 w-1.5 rounded-full", syncing ? "bg-chakra-500 animate-pulse-soft" : "bg-emerald-400")} />
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <span className="hidden items-center gap-2 font-mono text-xs text-paper-500 md:flex">
+              <span className={cn("h-1.5 w-1.5 rounded-full", syncing ? "bg-ember-400" : "bg-positive")} />
               {syncing ? "Syncing" : `${formatNumber(count)} records`}
             </span>
             {onRandom && (
-              <IconButton title="Summon a random shinobi" onClick={onRandom}>
-                {/* dice icon */}
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3.5" />
-                  <circle cx="8.2" cy="8.2" r="1.35" fill="currentColor" stroke="none" />
-                  <circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none" />
-                  <circle cx="15.8" cy="15.8" r="1.35" fill="currentColor" stroke="none" />
-                </svg>
+              <IconButton title="Open a random shinobi" onClick={onRandom}>
+                <Icon name="dice" />
               </IconButton>
             )}
-            <IconButton title="Re-sync with the Dattebayo archive" onClick={onRefresh} busy={syncing}>
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M21 12a9 9 0 11-3.2-6.9" />
-                <path d="M21 3v6h-6" />
-              </svg>
+            <IconButton title="Sync with the Dattebayo archive" onClick={onRefresh} busy={syncing}>
+              <Icon name="refresh" />
             </IconButton>
           </div>
         </div>
 
-        <nav className="flex flex-wrap items-stretch gap-x-1 gap-y-1.5">
+        <nav aria-label="Databook sections" className="scroll-rail -mx-1 flex items-center gap-1 overflow-x-auto px-1">
           {VIEWS.map((item) => {
             const active = item.id === view;
-            const theme = themeFor(item.id === "akatsuki" ? "Akatsuki" : item.id === "kara" ? "Kara" : null);
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onView(item.id)}
-                title={item.label}
-                aria-label={item.label}
+                title={item.blurb}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 transition-all sm:rounded-xl sm:px-2.5 sm:py-2",
-                  active ? "bg-white/8" : "hover:bg-white/4",
+                  "flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-2.5",
+                  active ? "bg-ink-800 text-paper-100" : "text-paper-300 hover:bg-ink-850 hover:text-paper-100",
                 )}
               >
-                <span
-                  className="font-display text-[0.95rem] leading-none sm:text-base"
-                  style={{ color: active ? theme.accent : "rgba(148,163,184,0.75)" }}
-                >
-                  {item.kanji}
-                </span>
-                <span
-                  className={cn(
-                    "hidden truncate font-display text-[0.66rem] font-semibold uppercase tracking-[0.14em] min-[400px]:inline sm:text-[0.7rem] sm:tracking-[0.18em]",
-                    active ? "text-white" : "text-slate-400 group-hover:text-slate-200",
-                  )}
-                >
-                  {item.label}
-                </span>
-                {active && (
-                  <span
-                    className="absolute inset-x-1.5 -bottom-0.5 h-0.5 rounded-full"
-                    style={{ background: `linear-gradient(90deg, transparent, ${theme.accent}, transparent)` }}
-                  />
-                )}
+                <Stamp kanji={item.kanji} size={20} active={active} />
+                <span className="text-[13px] font-medium">{item.label}</span>
               </button>
             );
           })}
@@ -290,9 +273,4 @@ export function TopBar({
       </div>
     </header>
   );
-}
-
-export function villageLabel(character: Character): string {
-  const village = primaryVillage(character);
-  return village ? shortName(village) : "—";
 }
