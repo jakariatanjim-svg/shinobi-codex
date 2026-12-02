@@ -99,9 +99,9 @@ export const VERSION_TIMELINES: Record<string, CharacterVersion[]> = {
       powerIndex: 78,
       imageUrl: "https://static.wikia.nocookie.net/naruto/images/1/13/Sasuke_Part_2.png",
       description:
-        "Defeats Orochimaru and later battles Itachi, who dies at the end of their fight. He learns the truth of the Uchiha massacre, forms Taka, and awakens the Mangekyō Sharingan with Amaterasu and Susanoo.",
+        "Overcomes Orochimaru and strikes out on his own. During his later duel with Itachi, Orochimaru reemerges and is sealed by Itachi's Totsuka Blade; Itachi then dies after pushing his illness-ridden body past its limits. Sasuke learns the truth of the Uchiha massacre, forms Taka, and awakens the Mangekyō Sharingan with Amaterasu and Susanoo.",
       powerContext: "Mangekyō Sharingan — Amaterasu, Blaze Release, incomplete Susanoo, Kirin.",
-      notes: ["Defeated Orochimaru; Itachi died after their final battle", "Mangekyō awakened", "Kirin used against Itachi"],
+      notes: ["Orochimaru reemerged and was sealed by Itachi's Totsuka Blade; Itachi died after their duel", "Mangekyō awakened", "Kirin used against Itachi"],
     },
     {
       eraLabel: "Eternal Mangekyō",
