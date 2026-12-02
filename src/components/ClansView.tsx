@@ -5,7 +5,9 @@ import type { CodexActions } from "../lib/actions";
 import { formatNumber, initials, kekkeiOf, powerOf, primaryVillage, shortName, themeFor, uniq } from "../lib/derive";
 import type { ClanStat } from "../hooks/useDatabook";
 import type { Character } from "../lib/types";
-import { Chip, EmptyState, Meter, SectionTitle, SmartImage, SortSelect, Toggle } from "./ui";
+import { cn } from "../utils/cn";
+import { Icon } from "./icons";
+import { Button, Chip, EmptyState, Meter, Pill, SectionTitle, SmartImage, SortSelect, Toggle } from "./ui";
 
 type ClanSort = "strength" | "size" | "peak" | "name";
 
@@ -17,6 +19,9 @@ const SORTS: { value: ClanSort; label: string }[] = [
 ];
 
 const DOJUTSU_LIST = ["Sharingan", "Byakugan", "Rinnegan", "Tenseigan", "Jōgan", "Senrigan", "Ketsuryūgan", "Mangekyō Sharingan", "Ranmaru's Kekkei Genkai"];
+
+const BAR_NEUTRAL = "#303748";
+const BAR_ACCENT = "#ff9d3d";
 
 interface ClansViewProps {
   clanStats: ClanStat[];
@@ -64,37 +69,33 @@ export function ClansView({ clanStats, actions }: ClansViewProps) {
   return (
     <div className="space-y-8">
       <SectionTitle
+        kanji="族"
         kicker="Bloodlines"
         title="Clan archive"
         subtitle={`${formatNumber(clanStats.length)} clans indexed from the Dattebayo databook. Strength is the average Chakra Index of a clan's five strongest members.`}
       />
 
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <CrownCard label="Most powerful" clan={medals.strongest} metric={(clan) => `${clan.strength} index`} accent="#ffd166" onClick={actions.category} />
-        <CrownCard label="Largest clan" clan={medals.largest} metric={(clan) => `${clan.members.length} members`} accent="#6fd3ff" onClick={actions.category} />
-        <CrownCard label="Highest peak" clan={medals.peak} metric={(clan) => `${clan.peak} index`} accent="#ff5a5a" onClick={actions.category} />
-        <CrownCard
-          label="Most widespread"
-          clan={medals.widest}
-          metric={(clan) => `${clan.villages.length} villages`}
-          accent="#5ddc7a"
-          onClick={actions.category}
-        />
+        <CrownCard label="Most powerful" clan={medals.strongest} metric={(clan) => `${clan.strength} index`} onClick={actions.category} />
+        <CrownCard label="Largest clan" clan={medals.largest} metric={(clan) => `${clan.members.length} members`} onClick={actions.category} />
+        <CrownCard label="Highest peak" clan={medals.peak} metric={(clan) => `${clan.peak} index`} onClick={actions.category} />
+        <CrownCard label="Most widespread" clan={medals.widest} metric={(clan) => `${clan.villages.length} villages`} onClick={actions.category} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[290px_minmax(0,1fr)]">
-        <aside className="glass h-fit rounded-2xl p-4 xl:sticky xl:top-[7.4rem]">
-          <h3 className="font-display text-sm font-bold uppercase tracking-[0.28em] text-white">Clan filters</h3>
+      <div className="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
+        <aside className="card h-fit p-4 xl:sticky xl:top-[120px]">
+          <h3 className="text-sm font-medium text-paper-100">Clan filters</h3>
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search clans…"
-            className="mt-3 w-full rounded-full border border-white/10 bg-ink-900/70 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-chakra-500/60 focus:outline-none"
+            placeholder="Search clans"
+            aria-label="Search clans"
+            className="mt-3 h-9 w-full rounded-lg border border-line bg-ink-900 px-3 text-sm text-paper-100 placeholder:text-paper-500 focus:border-ember-400/50 focus:outline-none"
           />
           <div className="mt-4">
-            <div className="flex items-center justify-between text-[0.62rem] uppercase tracking-[0.2em] text-slate-500">
+            <div className="flex items-center justify-between text-xs text-paper-500">
               <span>Minimum members</span>
-              <span className="tabular text-chakra-400">{minMembers}</span>
+              <span className="tabular font-mono text-paper-300">{minMembers}</span>
             </div>
             <input
               type="range"
@@ -102,7 +103,8 @@ export function ClansView({ clanStats, actions }: ClansViewProps) {
               max={30}
               value={minMembers}
               onChange={(event) => setMinMembers(Number(event.target.value))}
-              className="mt-2 w-full accent-chakra-500"
+              aria-label="Minimum members"
+              className="mt-2 w-full accent-ember-400"
             />
           </div>
           <div className="mt-4">
@@ -115,7 +117,7 @@ export function ClansView({ clanStats, actions }: ClansViewProps) {
               </Chip>
             ))}
           </div>
-          <p className="mt-4 text-[0.66rem] leading-relaxed text-slate-500">
+          <p className="mt-4 text-xs leading-relaxed text-paper-500">
             {formatNumber(clans.length)} clans match the current filters, covering{" "}
             {formatNumber(clans.reduce((sum, clan) => sum + clan.members.length, 0))} shinobi.
           </p>
@@ -123,8 +125,8 @@ export function ClansView({ clanStats, actions }: ClansViewProps) {
 
         <section>
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-xs uppercase tracking-[0.24em] text-slate-500">
-              <span className="tabular text-white">{clans.length}</span> clans
+            <p className="text-xs text-paper-500">
+              <span className="tabular font-mono text-paper-100">{clans.length}</span> clans
             </p>
             <div className="ml-auto">
               <SortSelect label="Rank by" value={sort} options={SORTS} onChange={setSort} />
@@ -162,33 +164,19 @@ function CrownCard({
   label,
   clan,
   metric,
-  accent,
   onClick,
 }: {
   label: string;
   clan: ClanStat | null;
   metric: (clan: ClanStat) => string;
-  accent: string;
   onClick: (dimension: "clan", value: string) => void;
 }) {
   if (!clan) return null;
   return (
-    <button
-      type="button"
-      onClick={() => onClick("clan", clan.name)}
-      className="shinobi-card group relative overflow-hidden p-4 text-left"
-    >
-      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-2xl" style={{ background: accent }} />
-      <p className="text-[0.6rem] uppercase tracking-[0.32em] text-slate-500">{label}</p>
-      <p className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.1em] text-white transition-colors group-hover:text-chakra-400">
-        {clan.name}
-      </p>
-      <p className="tabular mt-1 font-display text-lg" style={{ color: accent }}>
-        {metric(clan)}
-      </p>
-      <div className="mt-2">
-        <Meter value={clan.strength} color={accent} height={5} />
-      </div>
+    <button type="button" onClick={() => onClick("clan", clan.name)} className="card card-hover cursor-pointer p-4 text-left">
+      <p className="text-xs text-paper-500">{label}</p>
+      <p className="mt-1 truncate text-lg font-medium text-paper-100">{clan.name}</p>
+      <p className="tabular mt-1 font-mono text-sm text-ember-300">{metric(clan)}</p>
     </button>
   );
 }
@@ -208,111 +196,89 @@ function ClanCard({
   onCategory: CodexActions["category"];
   onCharacter: (character: Character) => void;
 }) {
-  const theme = themeFor(clan.villages[0]);
   const withArt = clan.members.filter((member) => member.images?.length);
+  const leader = rank === 1;
 
   return (
-    <div className="shinobi-card overflow-hidden" style={{ animationDelay: `${Math.min(rank, 10) * 25}ms` }}>
-      <button type="button" onClick={onToggle} className="flex w-full items-center gap-4 p-4 text-left">
-        <span
-          className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border font-display text-lg font-bold"
-          style={{ borderColor: `${theme.accent}55`, background: `${theme.accent}12`, color: theme.accent }}
-        >
+    <div className="card overflow-hidden">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={expanded}
+        className="flex w-full cursor-pointer items-center gap-3 p-4 text-left"
+      >
+        <span className="tabular w-6 shrink-0 font-mono text-xs text-paper-500">{rank}</span>
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-line bg-ink-800 font-mono text-sm text-paper-300">
           {initials(clan.name)}
-          <span className="tabular absolute -bottom-2 -left-2 rounded-full bg-ink-900 px-1.5 text-[0.58rem] text-slate-400">
-            #{rank}
-          </span>
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-baseline gap-2">
-            <span className="font-display text-lg font-bold uppercase tracking-[0.12em] text-white">{clan.name}</span>
-            <span className="text-[0.66rem] uppercase tracking-[0.2em] text-slate-500">
-              {clan.members.length} {clan.members.length === 1 ? "member" : "members"}
-            </span>
-          </span>
-          <span className="mt-1 flex flex-wrap items-center gap-1.5">
-            {clan.villages.slice(0, 3).map((village) => (
-              <span
-                key={village}
-                className="chip"
-                style={{ borderColor: `${themeFor(village).accent}44`, color: themeFor(village).accent }}
-                onClickCapture={(event) => {
-                  event.stopPropagation();
-                  onCategory("village", village);
-                }}
-              >
-                {shortName(village)}
-              </span>
-            ))}
-            {clan.kekkeiGenkai.slice(0, 3).map((kg) => (
-              <span
-                key={kg}
-                className="chip border-violet-400/30 text-violet-200"
-                onClickCapture={(event) => {
-                  event.stopPropagation();
-                  onCategory("kekkei", kg);
-                }}
-              >
-                {kg}
-              </span>
-            ))}
+          <span className="block truncate text-base font-medium text-paper-100">{clan.name}</span>
+          <span className="block text-xs text-paper-500">
+            {clan.members.length} {clan.members.length === 1 ? "member" : "members"}
           </span>
         </span>
 
-        <span className="hidden w-40 shrink-0 sm:block">
-          <span className="flex items-baseline justify-between text-[0.6rem] uppercase tracking-[0.2em] text-slate-500">
-            <span>Clan strength</span>
-            <span className="tabular" style={{ color: theme.accent }}>
-              {clan.strength}
-            </span>
+        <span className="hidden w-36 shrink-0 sm:block">
+          <span className="flex items-baseline justify-between text-xs text-paper-500">
+            <span>Strength</span>
+            <span className={cn("tabular font-mono", leader ? "text-ember-300" : "text-paper-100")}>{clan.strength}</span>
           </span>
           <span className="mt-1 block">
-            <Meter value={clan.strength} color={theme.accent} height={5} />
+            <Meter value={clan.strength} color={leader ? BAR_ACCENT : BAR_NEUTRAL} height={4} />
           </span>
-          <span className="mt-1 flex items-baseline justify-between text-[0.6rem] uppercase tracking-[0.2em] text-slate-500">
-            <span>Peak shinobi</span>
-            <span className="tabular text-slate-300">{clan.peak}</span>
+          <span className="mt-1 flex items-baseline justify-between text-xs text-paper-500">
+            <span>Peak</span>
+            <span className="tabular font-mono text-paper-300">{clan.peak}</span>
           </span>
         </span>
 
-        <span className="ml-2 flex shrink-0 items-center gap-1">
+        <span className="hidden shrink-0 items-center gap-1 lg:flex">
           {withArt.slice(0, 4).map((member) => (
-            <span key={member.id} className="h-9 w-9 overflow-hidden rounded-full border border-white/12">
+            <span key={member.id} className="h-9 w-9 overflow-hidden rounded-full border border-line">
               <SmartImage src={member.images?.[0]} name={member.name} alt={member.name} width={100} className="h-full w-full" />
             </span>
           ))}
         </span>
 
-        <span className={`ml-1 shrink-0 text-slate-500 transition-transform ${expanded ? "rotate-180" : ""}`}>▾</span>
+        <Icon name="chevron-down" className={cn("shrink-0 text-paper-500 transition-transform", expanded && "rotate-180")} />
       </button>
 
+      <div className="-mt-1 flex flex-wrap gap-1.5 px-4 pb-3">
+        {clan.villages.slice(0, 3).map((village) => (
+          <button key={village} type="button" className="cursor-pointer" onClick={() => onCategory("village", village)}>
+            <Pill color={themeFor(village).accent}>{shortName(village)}</Pill>
+          </button>
+        ))}
+        {clan.kekkeiGenkai.slice(0, 3).map((kg) => (
+          <button key={kg} type="button" className="cursor-pointer" onClick={() => onCategory("kekkei", kg)}>
+            <Pill>{kg}</Pill>
+          </button>
+        ))}
+      </div>
+
       {expanded && (
-        <div className="animate-fade-in border-t border-white/8 bg-black/25 p-4">
+        <div className="animate-fade border-t border-line bg-ink-900 p-4">
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-[0.62rem] uppercase tracking-[0.28em] text-slate-500">Roster</p>
-            <button
-              type="button"
-              onClick={() => onCategory("clan", clan.name)}
-              className="chip chip-button ml-auto"
-            >
-              Open in character browser →
-            </button>
+            <p className="text-xs text-paper-500">Roster</p>
+            <Button variant="ghost" className="ml-auto" iconRight="arrow-right" onClick={() => onCategory("clan", clan.name)}>
+              Open in character browser
+            </Button>
           </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {clan.members.slice(0, 18).map((member) => (
               <button
                 key={member.id}
                 type="button"
                 onClick={() => onCharacter(member)}
-                className="flex items-center gap-3 rounded-xl border border-white/6 bg-white/2 p-2 text-left transition-colors hover:border-chakra-500/50"
+                className="card-hover flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-ink-850 p-2 text-left"
               >
-                <span className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-white/10">
+                <span className="h-10 w-10 shrink-0 overflow-hidden rounded-md border border-line">
                   <SmartImage src={member.images?.[0]} name={member.name} alt={member.name} width={120} className="h-full w-full" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-white">{member.name}</span>
-                  <span className="block truncate text-[0.66rem] text-slate-500">
+                  <span className="block truncate text-sm font-medium text-paper-100">{member.name}</span>
+                  <span className="block truncate text-xs text-paper-500">
                     {powerOf(member).score} index · {uniq(kekkeiOf(member)).slice(0, 1).join("") || primaryVillage(member) || "—"}
                   </span>
                 </span>
@@ -320,9 +286,7 @@ function ClanCard({
             ))}
           </div>
           {clan.members.length > 18 && (
-            <p className="mt-3 text-center text-[0.68rem] uppercase tracking-[0.2em] text-slate-500">
-              +{clan.members.length - 18} more in the full browser
-            </p>
+            <p className="mt-3 text-center text-xs text-paper-500">+{clan.members.length - 18} more in the full browser</p>
           )}
         </div>
       )}

@@ -219,6 +219,7 @@ export default function App() {
             {view === "akatsuki" && (
               <OrgView
                 title="Akatsuki"
+                kanji="暁"
                 kicker="Crimson dawn"
                 subtitle="Every recorded Akatsuki member, their partners, status and chakra signature."
                 members={data.akatsuki}
@@ -230,6 +231,7 @@ export default function App() {
             {view === "kara" && (
               <OrgView
                 title="Kara & Shinju"
+                kanji="殻"
                 kicker="The Inner Shell & Sentient Divine Trees"
                 subtitle="Kara operatives and Two Blue Vortex Divine Tree (Shinju) incarnations with affiliations, Shinjutsu and chakra index."
                 members={data.kara}
