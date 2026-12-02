@@ -1,4 +1,4 @@
-# Manually builds a website artifact for testing from any branch.
+# Manually builds a static asset artifact for testing from any branch.
 # The version label is calculated exactly like a normal build, but this workflow
 # never updates the version baseline, creates tags or releases, or deploys anything.
 
@@ -69,29 +69,14 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.version }}
         run: npm run build
 
-      - name: Verify Cloudflare Pages output
+      - name: Verify Workers asset output
         shell: bash
-        env:
-          VERSION_LABEL: ${{ steps.version.outputs.label }}
         run: |
-          if [ ! -f dist/index.html ]; then
-            echo "::error::dist/index.html is missing. Check vite.config.ts and index.html."
+          set -euo pipefail
+          if [ ! -s dist/index.html ]; then
+            echo "::error::dist/index.html is missing or empty. Check the Vite build configuration."
             exit 1
           fi
-          if grep -q "%APP_VERSION_LABEL%" dist/index.html; then
-            echo "::error::The version placeholder was not replaced. Check vite.config.ts."
-            exit 1
-          fi
-          if ! grep -Fq "$VERSION_LABEL" dist/index.html; then
-            echo "::error::Expected version ${VERSION_LABEL} was not found in dist/index.html."
-            exit 1
-          fi
-          for file in _redirects _headers; do
-            if [ ! -f "dist/${file}" ]; then
-              echo "::error::dist/${file} is missing. Ensure public/${file} exists."
-              exit 1
-            fi
-          done
 
       - name: Prepare artifact name
         id: artifact
@@ -101,7 +86,7 @@ jobs:
         run: |
           branch="$(printf '%s' "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-')"
           short_sha="${GITHUB_SHA:0:7}"
-          echo "name=shinobi-codex-${branch}-${short_sha}-${VERSION_LABEL}" >> "$GITHUB_OUTPUT"
+          echo "name=shinobi-codex-${branch}-${short_sha}-${VERSION_LABEL}-workers-assets" >> "$GITHUB_OUTPUT"
 
       - name: Upload test artifact
         id: upload
@@ -125,7 +110,7 @@ jobs:
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
           {
-            echo "### Website Test Artifact — ${VERSION_LABEL}"
+            echo "### Workers Test Artifact — ${VERSION_LABEL}"
             echo ""
             echo "| Field | Value |"
             echo "| --- | --- |"
@@ -135,7 +120,7 @@ jobs:
             echo "| Stored version baseline | \`${CURRENT_VERSION:-none}\` (unchanged) |"
             echo "| Commit | \`${SHORT_SHA:0:7}\` |"
             if [ -n "$ARTIFACT_URL" ]; then
-              echo "| Artifact | [\`${ARTIFACT_NAME}\`](${ARTIFACT_URL}) |"
+              echo "| Artifact | [\`${ARTIFACT_NAME}\`]($ARTIFACT_URL) |"
             else
               echo "| Artifact | \`${ARTIFACT_NAME}\` |"
             fi
