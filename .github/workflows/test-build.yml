@@ -1,0 +1,145 @@
+# Manually builds a website artifact for testing from any branch.
+# The version label is calculated exactly like a normal build, but this workflow
+# never updates the version baseline, creates tags or releases, or deploys anything.
+
+name: Website — Test Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_override:
+        description: "Optional test-only version label (e.g. 4.1). Blank previews the next version; nothing is saved."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-test-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Read version baseline
+        id: baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref="refs/shinobi-codex/version"
+          if git ls-remote --exit-code --refs origin "$ref" >/dev/null 2>&1; then
+            git fetch --quiet --no-tags origin "$ref"
+            version="$(git show FETCH_HEAD | tr -d '\r\n')"
+            echo "version=${version}" >> "$GITHUB_OUTPUT"
+            echo "Found stored version ${version}"
+          else
+            echo "version=" >> "$GITHUB_OUTPUT"
+            echo "No stored version baseline yet"
+          fi
+
+      - name: Resolve test version
+        id: version
+        shell: bash
+        env:
+          VERSION_OVERRIDE: ${{ inputs.version_override }}
+          CURRENT_VERSION: ${{ steps.baseline.outputs.version }}
+        run: node .github/scripts/resolve-version.mjs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: npm run build
+
+      - name: Verify Cloudflare Pages output
+        shell: bash
+        env:
+          VERSION_LABEL: ${{ steps.version.outputs.label }}
+        run: |
+          if [ ! -f dist/index.html ]; then
+            echo "::error::dist/index.html is missing. Check vite.config.ts and index.html."
+            exit 1
+          fi
+          if grep -q "%APP_VERSION_LABEL%" dist/index.html; then
+            echo "::error::The version placeholder was not replaced. Check vite.config.ts."
+            exit 1
+          fi
+          if ! grep -Fq "$VERSION_LABEL" dist/index.html; then
+            echo "::error::Expected version ${VERSION_LABEL} was not found in dist/index.html."
+            exit 1
+          fi
+          for file in _redirects _headers; do
+            if [ ! -f "dist/${file}" ]; then
+              echo "::error::dist/${file} is missing. Ensure public/${file} exists."
+              exit 1
+            fi
+          done
+
+      - name: Prepare artifact name
+        id: artifact
+        shell: bash
+        env:
+          VERSION_LABEL: ${{ steps.version.outputs.label }}
+        run: |
+          branch="$(printf '%s' "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-')"
+          short_sha="${GITHUB_SHA:0:7}"
+          echo "name=shinobi-codex-${branch}-${short_sha}-${VERSION_LABEL}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload test artifact
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Write run summary
+        shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+          VERSION_LABEL: ${{ steps.version.outputs.label }}
+          CURRENT_VERSION: ${{ steps.baseline.outputs.version }}
+          VERSION_SOURCE: ${{ steps.version.outputs.source }}
+          SHORT_SHA: ${{ github.sha }}
+          ARTIFACT_NAME: ${{ steps.artifact.outputs.name }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          {
+            echo "### Website Test Artifact — ${VERSION_LABEL}"
+            echo ""
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Branch | \`${BRANCH}\` |"
+            echo "| Test version | \`${VERSION}\` |"
+            echo "| Version source | ${VERSION_SOURCE} |"
+            echo "| Stored version baseline | \`${CURRENT_VERSION:-none}\` (unchanged) |"
+            echo "| Commit | \`${SHORT_SHA:0:7}\` |"
+            if [ -n "$ARTIFACT_URL" ]; then
+              echo "| Artifact | [\`${ARTIFACT_NAME}\`](${ARTIFACT_URL}) |"
+            else
+              echo "| Artifact | \`${ARTIFACT_NAME}\` |"
+            fi
+            echo "| Retention | 7 days |"
+            echo ""
+            echo "Test only: the version baseline was not changed. No tag, release, or deployment was created."
+          } >> "$GITHUB_STEP_SUMMARY"
