@@ -1,6 +1,5 @@
-# Manually builds a static asset artifact for testing from any branch.
-# The version label is calculated exactly like a normal build, but this workflow
-# never updates the version baseline, creates tags or releases, or deploys anything.
+# Manually builds a Cloudflare Pages-compatible test artifact from any branch.
+# It never updates the version baseline, creates tags or releases, or deploys anything.
 
 name: Website — Test Build
 
@@ -69,7 +68,7 @@ jobs:
           APP_VERSION: ${{ steps.version.outputs.version }}
         run: npm run build
 
-      - name: Verify Workers asset output
+      - name: Verify Cloudflare Pages output
         shell: bash
         run: |
           set -euo pipefail
@@ -77,6 +76,12 @@ jobs:
             echo "::error::dist/index.html is missing or empty. Check the Vite build configuration."
             exit 1
           fi
+          for file in _redirects _headers; do
+            if [ ! -f "dist/${file}" ]; then
+              echo "::error::dist/${file} is missing. Ensure public/${file} exists."
+              exit 1
+            fi
+          done
 
       - name: Prepare artifact name
         id: artifact
@@ -86,9 +91,9 @@ jobs:
         run: |
           branch="$(printf '%s' "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9._-' '-')"
           short_sha="${GITHUB_SHA:0:7}"
-          echo "name=shinobi-codex-${branch}-${short_sha}-${VERSION_LABEL}-workers-assets" >> "$GITHUB_OUTPUT"
+          echo "name=shinobi-codex-${branch}-${short_sha}-${VERSION_LABEL}-pages" >> "$GITHUB_OUTPUT"
 
-      - name: Upload test artifact
+      - name: Upload Cloudflare Pages test artifact
         id: upload
         uses: actions/upload-artifact@v4
         with:
@@ -110,7 +115,7 @@ jobs:
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
           {
-            echo "### Workers Test Artifact — ${VERSION_LABEL}"
+            echo "### Cloudflare Pages Test Artifact — ${VERSION_LABEL}"
             echo ""
             echo "| Field | Value |"
             echo "| --- | --- |"
@@ -126,5 +131,5 @@ jobs:
             fi
             echo "| Retention | 7 days |"
             echo ""
-            echo "Test only: the version baseline was not changed. No tag, release, or deployment was created."
+            echo "Test build only. No tag, release, or Cloudflare Pages deployment was created."
           } >> "$GITHUB_STEP_SUMMARY"
