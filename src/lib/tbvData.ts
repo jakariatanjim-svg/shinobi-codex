@@ -231,6 +231,7 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       "Transplanted with the DNA of Shibai Ōtsutsuki by Amado",
       "Senrigan can observe any event currently happening anywhere in the world or dimensions, and any event in the past up to her birth",
       "Omnipotence rewrote the memories of humanity, swapping Boruto Uzumaki and Kawaki's lives",
+      "Formerly allied with Code before breaking with him and relocating to Konohagakure with Daemon",
       "Deduced that Mamushi could trace her location whenever she observed him through the Senrigan, surviving his clone invasion of Konoha with Daemon's protection (Ch. 28–34)",
     ],
     personal: {
@@ -240,7 +241,6 @@ export const TBV_NEW_CHARACTERS: Character[] = [
       kekkeiGenkai: ["Senrigan"],
       classification: ["S-rank", "Sensor Type", "Two Blue Vortex"],
       affiliation: ["Kara", "Konohagakure"],
-      partner: ["Code (former)"],
       titles: ["エイダ", "All-Knowing Cyborg", "Wielder of Omnipotence"],
     },
   },
