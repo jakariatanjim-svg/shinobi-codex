@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.8 — Full-Page Shinobi Dossier, Official Databook Stats, Gallery & Era Timeline */
+/* Shinobi Codex — Full-Page Shinobi Dossier, Official Databook Stats, Gallery & Era Timeline */
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { CategoryDimension } from "../lib/actions";
@@ -77,7 +77,7 @@ export function CharacterDetail({
 
   const theme = themeFor(primaryVillage(character));
   const power = powerOf(character);
-  /* v3.8: printed official databook stats override the derived estimate when present. */
+  /* Printed official databook stats override the derived estimate when present. */
   const displayScore = official ? official.chakraIndex : power.score;
   const safeIndex = Math.min(imageIndex, Math.max(0, gallery.length - 1));
   const currentGalleryItem = gallery[safeIndex] ?? null;

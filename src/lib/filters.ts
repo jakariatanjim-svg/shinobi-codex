@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — character filter model */
+/* Shinobi Codex — character filter model */
 
 export type Dimension =
   | "village"

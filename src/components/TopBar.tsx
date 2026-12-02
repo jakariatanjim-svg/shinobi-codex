@@ -1,4 +1,4 @@
-/* Shinobi Codex v4.0 — top navigation, global search, random picker & sync state */
+/* Shinobi Codex — top navigation, global search, random picker & sync state */
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VIEWS, type ViewId } from "../lib/nav";
@@ -23,7 +23,7 @@ interface TopBarProps {
   clanNames: string[];
   villageNames: string[];
   onPick: (target: SearchTarget) => void;
-  onRandom?: () => void;   // v3.7+ — random character picker
+  onRandom?: () => void;   // random character picker
   onRefresh: () => void;
   count: number;
   syncing: boolean;
@@ -47,7 +47,7 @@ export function TopBar({
   const boxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  /* v3.6: press "/" anywhere to focus search (skip when typing in a field). */
+  /* Press "/" anywhere to focus search (skip when typing in a field). */
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;

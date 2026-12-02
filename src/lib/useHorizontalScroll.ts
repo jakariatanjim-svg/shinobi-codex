@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.5 — global PC wheel support for horizontal rails.
+/* Shinobi Codex — global PC wheel support for horizontal rails.
  * Mouse users get vertical-wheel → horizontal-scroll inside any
  * .scroll-rail / [data-hrail] strip; touch / trackpad behaviour is untouched. */
 

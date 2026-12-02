@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — collective views (Villages, Kekkei Genkai, Teams, Tailed Beasts, Akatsuki/Kara) */
+/* Shinobi Codex — collective views (Villages, Kekkei Genkai, Teams, Tailed Beasts, Akatsuki/Kara) */
 
 import { useMemo, useState } from "react";
 import type { CodexActions } from "../lib/actions";

@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — clan archive & leaderboards */
+/* Shinobi Codex — clan archive & leaderboards */
 
 import { useMemo, useState } from "react";
 import type { CodexActions } from "../lib/actions";

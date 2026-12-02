@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.0 — Boruto: Two Blue Vortex (TBV) Manga Canon Update & Character Enrichments */
+/* Shinobi Codex — Boruto: Two Blue Vortex (TBV) Manga Canon Update & Character Enrichments */
 
 import type { Character } from "./types";
 

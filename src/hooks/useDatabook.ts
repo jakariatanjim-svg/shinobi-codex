@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.5 — loads the databook once, merges Two Blue Vortex canon & multi-image galleries */
+/* Shinobi Codex — loads the databook once, merges Two Blue Vortex canon & multi-image galleries */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EMPTY_DATASET, loadDataset } from "../lib/api";

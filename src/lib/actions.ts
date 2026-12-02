@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — cross-view actions shared by every screen */
+/* Shinobi Codex — cross-view actions shared by every screen */
 
 import type { ViewId } from "./nav";
 import type { Character } from "./types";

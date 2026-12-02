@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — character card */
+/* Shinobi Codex — character card */
 
 import { type MouseEvent } from "react";
 import {

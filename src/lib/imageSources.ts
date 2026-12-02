@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.0 — Multi-Source Image Engine
+/* Shinobi Codex — Multi-Source Image Engine
  *
  * Combines curated action/TBV art, Dattebayo images, Naruto/Boruto Fandom
  * MediaWiki scene/manga renders and AniList GraphQL CDN portraits into a

@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — databook overview */
+/* Shinobi Codex — databook overview */
 
 import { useMemo } from "react";
 import type { CodexActions } from "../lib/actions";

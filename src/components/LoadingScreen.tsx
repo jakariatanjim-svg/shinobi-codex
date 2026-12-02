@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — summoning sequence */
+/* Shinobi Codex — summoning sequence */
 
 import { formatNumber } from "../lib/derive";
 import { APP_VERSION_LABEL } from "../lib/version";

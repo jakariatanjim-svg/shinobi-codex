@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — navigation map */
+/* Shinobi Codex — navigation map */
 
 export type ViewId =
   | "dashboard"

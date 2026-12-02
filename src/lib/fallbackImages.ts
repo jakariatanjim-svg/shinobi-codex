@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.5 — Verified Multi-Image Era Gallery Archive.
+/* Shinobi Codex — Verified Multi-Image Era Gallery Archive.
  *
  * Every URL below has been verified against the Naruto/Boruto Fandom
  * MediaWiki API. Files are ordered latest-era first so cards default to

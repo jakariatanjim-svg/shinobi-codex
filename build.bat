@@ -1,13 +1,13 @@
 @echo off
 setlocal
 REM ===================================================================
-REM   SHINOBI CODEX v1.0 - production build script (Windows)
+REM   SHINOBI CODEX - production build script (Windows)
 REM   Bundles the single-file databook into dist\index.html
 REM ===================================================================
 
 echo.
 echo  ==========================================
-echo    SHINOBI CODEX - Naruto Databook v1.0
+echo    SHINOBI CODEX - Naruto Databook
 echo  ==========================================
 echo.
 

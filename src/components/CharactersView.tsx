@@ -1,4 +1,4 @@
-/* Shinobi Codex v1.0 — the faceted shinobi browser */
+/* Shinobi Codex — the faceted shinobi browser */
 
 import { useMemo, useState } from "react";
 import { DIMENSIONS, SORT_OPTIONS, activeFacetCount, type CharacterFilter, type Dimension } from "../lib/filters";

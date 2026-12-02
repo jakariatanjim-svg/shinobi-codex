@@ -1,4 +1,4 @@
-/* Shinobi Codex v3.0 — Authored Era Timelines with Era-Specific Visuals & Two Blue Vortex Updates.
+/* Shinobi Codex — Authored Era Timelines with Era-Specific Visuals & Two Blue Vortex Updates.
    Each entry documents a canonical form/era of a character with the Chakra
    Index it commands and its era-specific artwork URL. */
 
